@@ -1,0 +1,52 @@
+---
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const docs = 'https://support.claude.com/en/articles/18325154-use-claude-meetings';
+const anuncio = 'https://claude.com/resources/articles/claude-meetings';
+const indice = [
+{id:'que',label:'Qué es Claude Meetings'},{id:'planes',label:'Quién puede usarlo'},{id:'activar',label:'Cómo agregarlo a Google Meet'},{id:'durante',label:'Qué pedirle durante la reunión'},{id:'despues',label:'Qué recibís al terminar'},{id:'ejemplo',label:'Ejemplo: reunión comercial'},{id:'privacidad',label:'Permisos y privacidad'},{id:'dudas',label:'Preguntas frecuentes'}];
+const prompts = [
+['Plan de trabajo','Claude, prepará un documento con el objetivo, las decisiones tomadas, los próximos pasos, responsables y fechas confirmadas. Marcá lo que todavía no acordamos.'],
+['Línea de tiempo','Claude, creá una pizarra con las etapas del proyecto, dependencias y fechas discutidas. Diferenciá las fechas propuestas de las confirmadas.'],
+['Datos','Claude, buscá en las fuentes conectadas y autorizadas los datos que necesitamos para esta decisión. Indicá la fuente y qué falta verificar.'],
+['Propuesta comercial','Claude, armá un borrador de propuesta con las necesidades del cliente, alcance, entregables y próximos pasos. No inventes precios ni compromisos. Dejá las dudas pendientes.']];
+---
+<RecursoPremium titulo="Claude Meetings: trabajá mientras estás en Google Meet" descripcion="Guía para incorporar Claude a tus videollamadas, preparar documentos en vivo y salir con un plan de acción." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="MEET" chips={['Google Meet','Beta','Team · Enterprise','Paso a paso']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Claude Meetings: <em>trabajá mientras estás en Google Meet</em></Fragment>
+<Fragment slot="lead">Antes terminabas una reunión y recién empezabas a trabajar. Ahora Claude puede acompañar la llamada y ayudarte a preparar materiales mientras conversás. Acá tenés cómo usarlo y qué pedirle para aprovecharlo de verdad.</Fragment>
+<a class="repo" href={anuncio} target="_blank" rel="noopener noreferrer"><span class="repo-ic" aria-hidden="true">✳</span><span class="repo-t"><b>Claude Meetings · anuncio oficial</b><small>Conocé la función directamente desde Anthropic.</small></span><span class="repo-go">Ver el anuncio →</span></a>
+<h2 id="que"><span class="n">1</span>Qué es Claude Meetings</h2>
+<p>Es una función que incorpora Claude a una videollamada como participante visible. Además de documentar lo conversado, puede colaborar en materiales que se preparan durante la conversación.</p>
+<div class="grid2"><div class="mini"><b>Antes</b><p>Reunión → notas → organización → empezar a trabajar.</p></div><div class="mini"><b>Ahora</b><p>Reunión + preparación del trabajo → revisión y próximos pasos.</p></div></div>
+<div class="note"><div><b>La diferencia:</b> no se trata únicamente de resumir. Podés pedir un plan, una línea de tiempo o un borrador mientras la conversación sigue.</div></div>
+<h2 id="planes"><span class="n">2</span>Quién puede usarlo</h2>
+<p>Disponibilidad verificada el 28 de noviembre de 2026. La beta se distribuye gradualmente.</p>
+<table class="t"><thead><tr><th>Plan</th><th>Claude Meetings</th></tr></thead><tbody><tr><td>Team</td><td>Beta; depende de la organización.</td></tr><tr><td>Enterprise</td><td>Beta; requiere habilitación.</td></tr><tr><td>Gratis, Pro y Max</td><td>No incluidos en esta beta.</td></tr></tbody></table>
+<div class="note warn"><div>La documentación indica Google Meet como plataforma inicial. No compres un plan exclusivamente por esta función sin confirmar que aparece en tu cuenta.</div></div>
+<h2 id="activar"><span class="n">3</span>Cómo agregarlo a Google Meet</h2>
+<ul class="check"><li><div><b>Cuenta elegible</b>Comprobá que tu organización tenga Meetings disponible.</div></li><li><div><b>Calendario autorizado</b>Verificá que el administrador permita conectar Google Calendar.</div></li><li><div><b>Consentimiento</b>Confirmá que las personas aceptan la transcripción.</div></li></ul>
+<ol class="steps"><li><div>Entrá a <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a> y abrí Meetings.</div></li><li><div>Vinculá tu calendario de Google.</div></li><li><div>Elegí una reunión programada y seleccioná <b>Add Claude</b>.</div></li><li><div>Si el anfitrión debe admitirlo, autorizá su ingreso. Abrí el enlace que comparte Claude para acceder al espacio de la reunión.</div></li></ol>
+<p>Instrucciones actualizadas: <a href={docs} target="_blank" rel="noopener noreferrer">guía oficial de configuración</a>.</p>
+<h2 id="durante"><span class="n">4</span>Qué pedirle durante la reunión</h2>
+<p>Usá estas instrucciones como punto de partida. En reuniones internas podés dirigirte a Claude por voz o chat. Adaptá los pedidos a tu contexto y verificá sus resultados.</p>
+{prompts.map(([label,prompt])=><Fragment><h3>{label}</h3><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{prompt}</code></pre></div></Fragment>)}
+<h2 id="despues"><span class="n">5</span>Qué recibís al terminar</h2>
+<div class="grid2"><div class="mini"><b>Transcripción</b><p>Registro escrito de lo conversado.</p></div><div class="mini"><b>Resumen</b><p>Ideas centrales y decisiones.</p></div><div class="mini"><b>Pendientes</b><p>Acciones que el equipo debe revisar y asignar.</p></div><div class="mini"><b>Materiales</b><p>Documentos y otros recursos creados durante la llamada.</p></div></div>
+<p>Revisá el espacio de la reunión en Claude. Los participantes internos autorizados pueden consultar y editar el material.</p>
+<h2 id="ejemplo"><span class="n">6</span>Ejemplo: reunión comercial</h2>
+<p>Imaginá una llamada para entender las necesidades de un negocio y preparar una propuesta.</p>
+<ol class="steps"><li><div><b>Antes:</b> definí el objetivo y prepará tus preguntas.</div></li><li><div><b>Durante:</b> pedí que organice los requisitos, las prioridades y las dudas.</div></li><li><div><b>Antes de colgar:</b> solicitá el borrador de propuesta y un listado de próximos pasos.</div></li><li><div><b>Después:</b> revisá alcance, precios y compromisos antes de compartir el documento.</div></li></ol>
+<div class="note ok"><div>El objetivo no es enviar una propuesta sin revisión: es terminar la conversación con el trabajo encaminado.</div></div>
+<h2 id="privacidad"><span class="n">7</span>Permisos y privacidad</h2>
+<ul class="check"><li><div><b>Avisá a todos.</b> No incorpores Claude sin consentimiento para transcribir.</div></li><li><div><b>Revisá los invitados externos.</b> La organización puede restringir su uso y las respuestas públicas en esas llamadas.</div></li><li><div><b>Limitá los accesos.</b> No conectes herramientas o datos que no hagan falta.</div></li><li><div><b>Validá los resultados.</b> Confirmá fechas, cifras, decisiones y responsables.</div></li></ul>
+<p>Claude conserva texto, resumen y descripciones de pantalla, no el audio. Consultá las políticas de tu organización antes de usarlo con clientes.</p>
+<h2 id="dudas"><span class="n">8</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Por qué no me aparece Meetings?</summary><div><p>Puede deberse al plan, al despliegue gradual o a los permisos de tu organización.</p></div></details>
+<details><summary>¿Tiene costo adicional?</summary><div><p>Las notas y transcripciones están incluidas en los planes elegibles durante la beta. El uso de herramientas conectadas puede generar consumo. Consultá las condiciones vigentes en la documentación oficial.</p></div></details>
+<details><summary>¿Puedo usarlo con clientes externos?</summary><div><p>Depende de los permisos de la organización. En llamadas externas hay restricciones de interacción y los invitados no reciben automáticamente el espacio interno ni su recapitulación.</p></div></details>
+<details><summary>¿Qué hago si tengo Pro o Max?</summary><div><p>Podés trabajar con una transcripción obtenida con consentimiento y pedirle a Claude que organice las decisiones y prepare un borrador. No equivale a la integración en vivo.</p></div></details>
+<h2>Fuentes y más recursos gratis</h2>
+<p><a href={docs} target="_blank" rel="noopener noreferrer">Documentación de Claude Meetings</a> · <a href={anuncio} target="_blank" rel="noopener noreferrer">Anuncio oficial</a> · <a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
