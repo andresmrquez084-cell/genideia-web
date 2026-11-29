@@ -1,0 +1,50 @@
+---
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const repo = 'https://github.com/heygen-com/hyperframes';
+const docs = 'https://hyperframes.heygen.com/';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'que',label:'Qué es HyperFrames'},{id:'requisitos',label:'Antes de instalar'},{id:'instalar',label:'Instalación paso a paso'},{id:'crear',label:'Tu primer video'},{id:'editar',label:'Editá dando instrucciones'},{id:'exportar',label:'Vista previa y exportación'},{id:'problemas',label:'Si algo falla'},{id:'comandos',label:'Hoja de comandos'}];
+const comandos = [['Comprobar Node.js','node -v'],['Comprobar FFmpeg','ffmpeg -version'],['Crear un proyecto','npx hyperframes init mi-video'],['Entrar al proyecto','cd mi-video'],['Instalar las habilidades','npx skills add heygen-com/hyperframes'],['Actualizar habilidades principales','npx hyperframes skills update'],['Vista previa','npx hyperframes preview'],['Renderizar MP4','npx hyperframes render']];
+const prompt = 'Usá HyperFrames para crear un reel educativo vertical de 1080 × 1920, de 15 segundos, sobre [TEMA]. Armá tres escenas: gancho, explicación visual y cierre. Usá textos grandes en español, gráficos animados, buen contraste y transiciones suaves. Si te paso una narración, sincronizá las escenas y subtítulos con ella. No inventes cifras. Usá solo recursos propios o con licencia adecuada. Conservá el proyecto editable, revisá la composición y generá una vista previa antes de exportar.';
+const cambios = [['Acortar una escena','Acortá la segunda escena a 3 segundos. Ajustá las transiciones y la sincronización con el audio sin modificar el resto.'],['Cambiar un título','Reemplazá el título de la primera escena por [TEXTO]. Conservá la identidad visual y evitá que se corte en pantalla.'],['Ajustar música','Bajá la música de fondo para que la narración se entienda. No cambies los clips ni los subtítulos.'],['Editar material propio','Usá los clips de la carpeta del proyecto. Eliminá pausas innecesarias, agregá subtítulos en español sincronizados y conservá una copia de los archivos originales.']];
+---
+<RecursoPremium titulo="Editá videos con Claude y HyperFrames" descripcion="Repositorio gratuito, instalación paso a paso y prompts para crear y editar videos explicando lo que querés." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="VIDEO" chips={['Código abierto','Claude Code','Mac · Windows · Linux','Exportación MP4']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Editá videos <em>explicando lo que querés</em> con Claude y HyperFrames</Fragment>
+<Fragment slot="lead">En lugar de ajustar cada corte, título y animación a mano, podés describir los cambios a Claude. HyperFrames le permite crear un proyecto de video editable y convertirlo en MP4. Esta guía te muestra el repositorio, cómo instalarlo y cómo hacer tu primera edición.</Fragment>
+<a class="repo" href={repo} target="_blank" rel="noopener noreferrer"><span class="repo-ic" aria-hidden="true">HF</span><span class="repo-t"><b>HyperFrames · repositorio oficial de HeyGen</b><small>Motor de video de código abierto · Apache 2.0</small></span><span class="repo-go">Ver GitHub →</span></a>
+<h2 id="que"><span class="n">1</span>Qué es HyperFrames</h2>
+<p>Es una herramienta que convierte composiciones de HTML, animaciones y archivos multimedia en videos. Claude Code puede crear y modificar esas composiciones siguiendo tus instrucciones.</p>
+<div class="grid2"><div class="mini"><b>Crear desde cero</b><p>Reels educativos, demostraciones de productos, gráficos y textos animados.</p></div><div class="mini"><b>Editar tus propios clips</b><p>Recortes, subtítulos, música, títulos y cambios de duración sin reconstruir todo el proyecto.</p></div></div>
+<div class="note warn"><div>El motor local es gratuito. Claude Code requiere acceso a un modelo y puede consumir los límites de tu plan. La generación de imágenes, voces o música mediante servicios externos puede tener costos. No todos los resultados quedan perfectos al primer intento.</div></div>
+<h2 id="requisitos"><span class="n">2</span>Antes de instalar</h2>
+<ul class="check"><li><div><b>Claude Code funcionando</b>Necesitás poder abrirlo en una carpeta y pedirle que trabaje con archivos locales. El chat web por sí solo no ejecuta estos comandos en tu equipo.</div></li><li><div><b>Node.js 22 o superior</b>Descargalo desde <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">nodejs.org</a>.</div></li><li><div><b>FFmpeg</b>Instalalo siguiendo las instrucciones de <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">su página oficial</a>.</div></li><li><div><b>Una carpeta de trabajo</b>Guardá ahí el guion, narración, imágenes y clips que quieras utilizar.</div></li></ul>
+<p>Comprobá las dos herramientas desde Terminal en Mac o Linux, o PowerShell en Windows:</p>
+{comandos.slice(0,2).map(([label,cmd])=><Fragment><span class="codelabel">{label}</span><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{cmd}</code></pre></div></Fragment>)}
+<p>Si todavía no tenés Claude Code, seguí su <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">guía oficial de instalación</a>.</p>
+<h2 id="instalar"><span class="n">3</span>Instalación paso a paso</h2>
+<p>Desde una carpeta donde quieras guardar el proyecto, ejecutá estos comandos en orden:</p>
+{comandos.slice(2,5).map(([label,cmd])=><Fragment><span class="codelabel">{label}</span><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{cmd}</code></pre></div></Fragment>)}
+<p>En el instalador de habilidades elegí Claude Code y el grupo Core Skills si aparece el selector. Si el proyecto ya tiene las habilidades instaladas, no hace falta repetir este paso.</p>
+<div class="note"><div>Revisá los paquetes y permisos antes de ejecutar comandos. Si preferís evitar la terminal para la edición, también existe <a href="https://hyperframes.studio/" target="_blank" rel="noopener noreferrer">HyperFrames Studio</a>, con un plan gratuito.</div></div>
+<h2 id="crear"><span class="n">4</span>Tu primer video</h2>
+<ol class="steps"><li><div>Abrí la carpeta <b>mi-video</b> en Claude Code.</div></li><li><div>Pegá el prompt de abajo y reemplazá el tema. Adjuntá o indicá la ubicación de los recursos locales.</div></li><li><div>Pedile que use la habilidad HyperFrames, revise el proyecto y te muestre una vista previa.</div></li></ol>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{prompt}</code></pre></div>
+<h2 id="editar"><span class="n">5</span>Editá dando instrucciones</h2>
+<p>Lo importante es conservar los archivos del proyecto, no solamente el MP4 final. Así podés modificar una escena concreta y renderizar una nueva versión.</p>
+{cambios.map(([label,p])=><Fragment><h3>{label}</h3><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p}</code></pre></div></Fragment>)}
+<h2 id="exportar"><span class="n">6</span>Vista previa y exportación</h2>
+<p>Ejecutá estos comandos desde la carpeta de tu proyecto. La vista previa permite revisar el video en el navegador; el render genera el archivo final.</p>
+{comandos.slice(6).map(([label,cmd])=><Fragment><span class="codelabel">{label}</span><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{cmd}</code></pre></div></Fragment>)}
+<ul class="check"><li><div><b>Textos legibles</b>Sin recortes ni elementos fuera del cuadro.</div></li><li><div><b>Audio claro</b>Narración audible y música equilibrada.</div></li><li><div><b>Subtítulos sincronizados</b>Revisá palabras y nombres.</div></li><li><div><b>Formato correcto</b>Vertical 9:16 para reels y TikTok, horizontal 16:9 para videos tradicionales.</div></li><li><div><b>Archivos guardados</b>Conservá el proyecto editable y comprobá el MP4 exportado.</div></li></ul>
+<h2 id="problemas"><span class="n">7</span>Si algo falla</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>No reconoce npx</summary><div><p>Revisá que Node.js esté instalado y abrí una terminal nueva. Confirmá la versión con node -v.</p></div></details>
+<details><summary>Claude no reconoce HyperFrames</summary><div><p>Comprobá que instalaste las habilidades para Claude Code y abriste el proyecto correcto. Si hace falta, actualizá las habilidades y reiniciá la sesión.</p></div></details>
+<details><summary>El render falla o tarda demasiado</summary><div><p>Revisá FFmpeg, los archivos de origen y el mensaje de error. Probá una composición corta y liviana antes de trabajar con videos largos.</p></div></details>
+<details><summary>¿Puedo usarlo sin Claude Code?</summary><div><p>Sí, el proyecto admite otros agentes de código y ofrece una aplicación Studio. Las instrucciones de esta guía están centradas en Claude Code.</p></div></details>
+<h2 id="comandos"><span class="n">8</span>Hoja de comandos</h2>
+<table class="t"><thead><tr><th>Para qué</th><th>Comando</th></tr></thead><tbody>{comandos.map(([label,cmd])=><tr><td>{label}</td><td><code>{cmd}</code></td></tr>)}</tbody></table>
+<h2>Fuentes y más recursos gratis</h2>
+<p>Comandos contrastados con el README oficial el 29/11/2026. <a href={repo} target="_blank" rel="noopener noreferrer">Repositorio</a> · <a href={docs} target="_blank" rel="noopener noreferrer">Documentación oficial</a> · <a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
