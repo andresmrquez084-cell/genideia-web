@@ -1,0 +1,82 @@
+---
+// Lead magnet · palabra clave ManyChat: SISTEMA (reel "Claude, me está explotando el celular", versión Agustín, 30/11/2026)
+// URL pública: /recursos/sistema-contenido · molde RecursoPremium (diseño vigente desde #250).
+// Estructura propia: no depende de datos técnicos de terceros. Prompts válidos en Claude, ChatGPT o Gemini.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'La idea: cambiar la variable'},{id:'preparar',label:'Antes de empezar'},{id:'historial',label:'Paso 1 · Tu historial'},{id:'patrones',label:'Paso 2 · Los patrones'},{id:'novedades',label:'Paso 3 · Las novedades'},{id:'cruce',label:'Paso 4 · Las 15 ideas'},{id:'decidir',label:'Paso 5 · Vos decidís'},{id:'semana',label:'Tu rutina semanal'},{id:'dudas',label:'Preguntas frecuentes'}];
+const p1 = `Te voy a pasar mis guiones anteriores, mis referencias y los resultados de cada video.
+Guardalo como contexto fijo para todo lo que hagamos en este proyecto.
+Cuando lo tengas, resumime qué temas, formatos y ganchos me funcionaron mejor y cuáles no.
+Mis guiones y resultados: [PEGÁ ACÁ]
+Mis referencias (cuentas o videos que admiro): [PEGÁ ACÁ]`;
+const p2 = `Con mis guiones y resultados, encontrá los patrones que se repiten en los videos que mejor rindieron.
+Para cada patrón dame: un nombre corto, la estructura en pasos (gancho, desarrollo y cierre) y un ejemplo mío que lo use.
+Ordenalos del que mejor rindió al que menos.`;
+const p3 = `Buscá las novedades más importantes de esta semana sobre [TU TEMA].
+Para cada una decime qué es, por qué le importa a [TU AUDIENCIA] y un dato concreto que se pueda mostrar en un video.
+Descartá lo que sea solo para técnicos o lo que no tenga una aplicación práctica.
+Indicá la fuente de cada novedad.`;
+const p4 = `Cruzá los patrones que funcionan con las novedades de esta semana y armame 15 ideas de contenido.
+Para cada idea dame:
+- el patrón que usa;
+- el hook de los primeros 3 segundos;
+- el guion completo, una frase por línea;
+- la estructura (qué pasa en cada parte);
+- la dirección visual (qué se ve en pantalla en cada momento);
+- el CTA con una palabra clave para comentar.
+No repitas el mismo patrón más de tres veces.`;
+const p5 = `Aprobé estas ideas: [NÚMEROS].
+Para cada una prepará el siguiente paso: el guion final para grabar, la lista de tomas o recursos visuales y el texto del posteo.
+Guardá las que no aprobé como descartadas para no repetirlas la semana que viene.`;
+---
+<RecursoPremium titulo="El sistema para convertir novedades en contenido" descripcion="La estructura para que la IA te prepare 15 ideas por semana con guion, hook, estructura y dirección visual, a partir de lo que ya te funcionó y de los temas del momento." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="SISTEMA" chips={['15 ideas por semana','5 pasos','Prompts listos','Claude · ChatGPT · Gemini']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">El sistema para <em>convertir novedades en contenido</em></Fragment>
+<Fragment slot="lead">Si no te da el tiempo para investigar, escribir y preparar contenido todos los días, el problema no es la falta de ideas: es que empezás de cero cada semana. Este sistema usa lo que ya te funcionó y lo cruza con lo nuevo para dejarte 15 contenidos listos para revisar.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>La idea: cambiar la variable</h2>
+<p>Los videos que funcionan tienen una <b>estructura</b> que se puede repetir. Lo que cambia es el <b>tema</b>. Si mantenés la estructura y cambiás el tema por la novedad de la semana, tenés contenido nuevo con una forma que ya probó que funciona.</p>
+<div class="grid2"><div class="mini"><b>Sin sistema</b><p>Buscar ideas → escribir desde cero → dudar → publicar tarde o no publicar.</p></div><div class="mini"><b>Con sistema</b><p>Patrón que funciona + novedad de la semana → 15 ideas → elegís las mejores.</p></div></div>
+<div class="note"><div><b>La fórmula:</b> lo que ya te funciona + el tema de esta semana = contenido nuevo.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Un proyecto fijo</b>Creá un proyecto en tu IA (en Claude se llama Proyecto) para que recuerde tu historial y no tengas que pegarlo cada vez.</div></li><li><div><b>Tus mejores guiones</b>Entre 5 y 20, con el texto completo.</div></li><li><div><b>Tus números</b>Vistas, guardados y comentarios de cada uno, aunque sea aproximado.</div></li><li><div><b>Tus referencias</b>Cuentas o videos de tu tema que admirás y que rindieron mucho.</div></li></ul>
+
+<h2 id="historial"><span class="n">3</span>Paso 1 · Cargá tu historial</h2>
+<p>Sin contexto, la IA inventa. Con tus guiones y tus resultados, sabe qué te funciona a vos y no a cualquiera.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+
+<h2 id="patrones"><span class="n">4</span>Paso 2 · Encontrá los patrones</h2>
+<p>No copies videos: copiá estructuras. Un patrón es la forma que se repite en lo que funcionó, por ejemplo «10 funciones de», «proyectos de fin de semana» o «antes y después».</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+<div class="note ok"><div>Guardá esta lista. Es tu activo más valioso: la vas a reutilizar todas las semanas.</div></div>
+
+<h2 id="novedades"><span class="n">5</span>Paso 3 · Traé las novedades de la semana</h2>
+<p>Esta es la variable que cambia. En IA, por ejemplo, lo nuevo de Claude, ChatGPT, Gemini y otras herramientas. Filtrá solo lo que le sirve a tu audiencia.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<div class="note warn"><div>Revisá cada novedad en su fuente antes de grabar. Si un dato no tiene fuente, no lo uses.</div></div>
+
+<h2 id="cruce"><span class="n">6</span>Paso 4 · Cruzá y armá las 15 ideas</h2>
+<p>Acá ocurre el sistema: cada idea es una estructura probada con un tema actual, con todo lo necesario para grabar.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+<table class="t"><thead><tr><th>Cada idea trae</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Hook</td><td>Frenar el scroll en 3 segundos.</td></tr><tr><td>Guion</td><td>Grabar sin improvisar.</td></tr><tr><td>Estructura</td><td>Saber qué pasa en cada parte.</td></tr><tr><td>Dirección visual</td><td>Saber qué mostrar en pantalla.</td></tr><tr><td>CTA</td><td>Convertir vistas en conversaciones.</td></tr></tbody></table>
+
+<h2 id="decidir"><span class="n">7</span>Paso 5 · Vos decidís</h2>
+<p>La IA propone y vos elegís. Tu criterio es lo que decide qué vale la pena publicar.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+
+<h2 id="semana"><span class="n">8</span>Tu rutina semanal</h2>
+<ol class="steps"><li><div><b>Lunes:</b> pasos 3 y 4. Novedades y 15 ideas.</div></li><li><div><b>Martes:</b> paso 5. Aprobás y pedís los guiones finales.</div></li><li><div><b>Resto de la semana:</b> grabás y publicás.</div></li><li><div><b>Domingo:</b> cargás los resultados nuevos. Así los pasos 1 y 2 mejoran solos.</div></li></ol>
+
+<h2 id="dudas"><span class="n">9</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Sirve si recién empiezo y no tengo videos que hayan funcionado?</summary><div><p>Sí. En el paso 1 usá tus referencias: videos de otras cuentas de tu tema que rindieron mucho. Los patrones salen de ahí hasta que tengas los tuyos.</p></div></details>
+<details><summary>¿Con qué IA lo hago?</summary><div><p>Con la que uses. Lo importante es trabajar dentro de un proyecto para que recuerde tu historial. Para buscar novedades, usá una IA con búsqueda web activada.</p></div></details>
+<details><summary>¿Tengo que publicar las 15?</summary><div><p>No. Las 15 son opciones. Elegí las mejores; publicar menos y mejor rinde más que publicar todo.</p></div></details>
+<details><summary>¿No queda todo igual si repito estructuras?</summary><div><p>No, porque cambia el tema. Además, el prompt del paso 4 limita cuántas veces se repite cada patrón.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
