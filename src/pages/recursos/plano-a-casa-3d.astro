@@ -1,0 +1,77 @@
+---
+// Lead magnet · palabra clave ManyChat: CASA (reel "Claude mató a los arquitectos", versión Agustín, 30/11/2026)
+// URL pública: /recursos/plano-a-casa-3d · molde RecursoPremium.
+// Los conectores cambian según la cuenta: la guía avisa que se verifiquen en Personalizar → Conectores.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'Qué vas a lograr'},{id:'preparar',label:'Antes de empezar'},{id:'foto',label:'Paso 1 · La foto del plano'},{id:'casa3d',label:'Paso 2 · La casa 3D'},{id:'ajustes',label:'Paso 3 · Ajustarla'},{id:'sketchup',label:'Paso 4 · Modelo editable'},{id:'render',label:'Bonus · Render y video'},{id:'errores',label:'Errores comunes'},{id:'dudas',label:'Preguntas frecuentes'}];
+const p1 = `Te paso la foto de un plano de una casa.
+Primero describime lo que entendés: cuántos ambientes hay, cómo se llaman, sus medidas aproximadas y dónde están las puertas y ventanas.
+Si algo no se lee bien, preguntame antes de seguir.`;
+const p2 = `Convertí este plano en un modelo 3D interactivo de la casa que pueda recorrer, con muebles en cada habitación.
+- Respetá la distribución y las medidas del plano.
+- Paredes de 2,6 m de alto, con las puertas y ventanas en su lugar.
+- Muebles a escala y coherentes con cada ambiente.
+- Que pueda girar la vista desde arriba y también caminar en primera persona con un joystick o con las flechas.
+- Mostrá el nombre del ambiente en el que estoy.`;
+const p3 = `Ajustá el modelo:
+- Cambiá el piso del salón a madera clara y las paredes a blanco cálido.
+- Mové el sofá frente a la pared de la TV.
+- Agregá una isla en la cocina y plantas en el salón.
+- Sumá un botón para ver la casa de día y de noche.`;
+const p4 = `Ahora convertí este plano en un modelo de SketchUp que pueda abrir y editar.
+Incluí muros y tabiques, puertas y ventanas y el mobiliario a escala, cada cosa en su propia capa.`;
+const p5 = `Photorealistic interior render of the living room of this house, based exactly on the attached floor plan. Open-plan living room and kitchen, grey fabric sofa facing a TV wall, light oak coffee table, dining table with four chairs, white kitchen with a dark island. Large window with warm afternoon light, light oak floors, white walls, plants. Eye-level camera, 24mm lens, architectural photography, ultra realistic.`;
+const p6 = `Smooth cinematic first-person walkthrough of this house, following the attached floor plan: start in the living room, pass the kitchen, go down the hallway and end in the main bedroom. Steady movement at eye level, warm natural light, photorealistic, consistent furniture, no people, no text.`;
+---
+<RecursoPremium titulo="Del plano a la casa 3D con Claude" descripcion="Cómo convertir la foto de un plano, aunque esté dibujado en una servilleta, en una casa 3D que podés recorrer, un modelo editable y un render realista." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="CASA" chips={['Plano → 3D','4 pasos + bonus','Prompts listos','Sin saber modelar']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Del plano a la <em>casa 3D</em> con Claude</Fragment>
+<Fragment slot="lead">Una foto de un plano alcanza para que Claude arme una casa en 3D dentro del chat, la puedas recorrer habitación por habitación y después la lleves a un modelo editable y a un render realista. Acá tenés el paso a paso con los prompts.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>Qué vas a lograr</h2>
+<div class="grid2"><div class="mini"><b>En el chat</b><p>Una casa 3D interactiva con muebles, que girás desde arriba y recorrés en primera persona.</p></div><div class="mini"><b>Fuera del chat</b><p>Un modelo editable para seguir trabajando y un render realista para mostrarle a otros.</p></div></div>
+<div class="note"><div><b>Para qué sirve:</b> visualizar una idea, mostrarle a un cliente cómo quedaría o decidir una reforma antes de gastar. No reemplaza los planos técnicos para construir.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude con un plan pago</b>Los modelos 3D interactivos se generan como artefactos dentro del chat.</div></li><li><div><b>Una foto del plano</b>Impreso, en una app o dibujado a mano. Sirve cualquiera que se lea.</div></li><li><div><b>Las medidas principales</b>Aunque sea el largo y el ancho total de la casa.</div></li><li><div><b>Opcional: conectores</b>Para el modelo editable y el render. Revisá cuáles tenés en Personalizar → Conectores.</div></li></ul>
+
+<h2 id="foto"><span class="n">3</span>Paso 1 · Sacá bien la foto del plano</h2>
+<ul class="steps"><li><div>Foto desde arriba, recta y con buena luz. Sin sombras sobre el papel.</div></li><li><div>Escribí el nombre de cada ambiente adentro del dibujo.</div></li><li><div>Anotá al menos una medida (por ejemplo, «14 m» de largo). Con eso Claude calcula la escala.</div></li><li><div>Marcá puertas con un hueco en la línea y ventanas con doble línea.</div></li></ul>
+<p>Antes de pedir el 3D, confirmá que Claude entendió el plano:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+
+<h2 id="casa3d"><span class="n">4</span>Paso 2 · Pedí la casa 3D que se puede recorrer</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+<div class="note ok"><div>Cuando termine, tocá la tarjeta del artefacto para abrirla en grande. Desde el celular también funciona.</div></div>
+
+<h2 id="ajustes"><span class="n">5</span>Paso 3 · Ajustala como quieras</h2>
+<p>No hace falta empezar de cero: pedile cambios sobre el mismo modelo.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+
+<h2 id="sketchup"><span class="n">6</span>Paso 4 · Llevala a un modelo editable</h2>
+<ol class="steps"><li><div>Andá a <b>Personalizar → Conectores</b> y buscá <b>SketchUp</b>.</div></li><li><div>Conectalo con tu cuenta.</div></li><li><div>Volvé al chat y pedí el modelo:</div></li></ol>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+<div class="note warn"><div>Los conectores disponibles cambian según la cuenta y el país. Si no aparece, pedile a Claude que te exporte el modelo en un formato que puedas importar (por ejemplo .obj o .glb).</div></div>
+
+<h2 id="render"><span class="n">7</span>Bonus · Render realista y video del recorrido</h2>
+<p>Conectá una herramienta de imagen y video con IA (por ejemplo Higgsfield) o usala en su web, y subí la foto del plano como referencia. Los prompts van en inglés porque los modelos de imagen responden mejor.</p>
+<p><b>Render del salón:</b></p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+<p><b>Video del recorrido</b> (si podés, partí del render de arriba para que los muebles coincidan):</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p6}</code></pre></div>
+
+<h2 id="errores"><span class="n">8</span>Errores comunes</h2>
+<table class="t"><thead><tr><th>Problema</th><th>Solución</th></tr></thead><tbody><tr><td>Los ambientes salen mal ubicados</td><td>Hacé primero el paso de la descripción y corregí antes de pedir el 3D.</td></tr><tr><td>Todo queda gigante o diminuto</td><td>Anotá una medida real en el plano.</td></tr><tr><td>Atravesás paredes al caminar</td><td>Pedile «agregá colisiones con las paredes».</td></tr><tr><td>El render no se parece a tu casa</td><td>Usá el plano como imagen de referencia y describí los muebles uno por uno.</td></tr></tbody></table>
+
+<h2 id="dudas"><span class="n">9</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Funciona con un plano dibujado a mano?</summary><div><p>Sí, siempre que se lea. Nombres claros, líneas rectas y una medida de referencia mejoran mucho el resultado.</p></div></details>
+<details><summary>¿Necesito saber programar o modelar?</summary><div><p>No. Claude escribe el código del modelo 3D y vos solo pedís cambios en el chat.</p></div></details>
+<details><summary>¿Sirve para construir?</summary><div><p>Sirve para visualizar y decidir. Para construir o tramitar permisos seguís necesitando planos técnicos firmados por un profesional.</p></div></details>
+<details><summary>¿Lo puedo usar con clientes?</summary><div><p>Sí: es una forma rápida de mostrar una propuesta o una reforma antes de invertir en el proyecto completo.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
