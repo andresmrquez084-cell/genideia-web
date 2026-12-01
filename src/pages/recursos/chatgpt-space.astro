@@ -1,0 +1,77 @@
+---
+// Lead magnet · palabra clave ManyChat: SPACE (reel "ChatGPT mató a Notion y Slides", versión Agustín, 30/11/2026)
+// URL pública: /recursos/chatgpt-space · molde RecursoPremium.
+// Space se está habilitando de a poco (Plus desde nov. 2026): la guía avisa que puede no aparecer todavía.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'Qué es Space'},{id:'preparar',label:'Antes de empezar'},{id:'crear',label:'Tu primer space'},{id:'ej1',label:'Ejemplo 1 · Proyecto vivo'},{id:'ej2',label:'Ejemplo 2 · Reporte en slides'},{id:'ej3',label:'Ejemplo 3 · Base de clientes'},{id:'ej4',label:'Ejemplo 4 · Wiki del equipo'},{id:'ej5',label:'Ejemplo 5 · Contenido'},{id:'errores',label:'Errores comunes'},{id:'dudas',label:'Preguntas frecuentes'}];
+const p0 = `Creá un space llamado "Lanzamiento web".`;
+const p1 = `En el space "Lanzamiento web", creá una página "Plan de proyecto" con:
+- Objetivo y fecha de lanzamiento
+- Tareas con responsable y fecha límite
+- Decisiones tomadas
+- Próximos pasos
+Usá la información de mi canal de Slack #lanzamiento y mantené la sección de decisiones al día cuando el equipo decida algo nuevo.`;
+const p2 = `Armá una presentación de 6 diapositivas "Reporte semanal de ventas" en el space "Ventas".
+Tomá los datos de mi planilla Ventas.xlsx: ventas por semana, producto más vendido, comparación con la semana anterior y 3 conclusiones.
+Usá gráficos simples y una conclusión por diapositiva.`;
+const p3 = `Creá una página "Clientes" en el space "Comercial" con una tabla: nombre, rubro, estado (contacto, propuesta, cerrado), último contacto y próximo paso.
+Cargá los clientes que aparecen en mis correos de las últimas dos semanas y agregá un resumen arriba con cuántos hay en cada estado.`;
+const p4 = `Creá un space "Wiki del equipo" con estas páginas:
+- Cómo trabajamos (horarios, canales, reuniones)
+- Herramientas y accesos (sin contraseñas)
+- Preguntas frecuentes de clientes con su respuesta
+- Plantillas que usamos
+Escribí un borrador de cada una a partir de esta conversación y dejá marcado lo que tengo que completar yo.`;
+const p5 = `Creá un space "Contenido" con una página "Calendario del mes" (una fila por publicación: fecha, red, tema, gancho, estado) y una subpágina por cada idea con el guion completo.
+Ideas del mes: [pegá tus ideas acá].`;
+---
+<RecursoPremium titulo="ChatGPT Space: 5 ejemplos para construir" descripcion="Qué es Space en ChatGPT y 5 ejemplos listos para copiar: proyectos que se actualizan solos, presentaciones conectadas a tus datos y más." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="SPACE" chips={['Space de ChatGPT','5 ejemplos','Prompts listos','Páginas y slides']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">ChatGPT <em>Space</em>: 5 ejemplos para construir</Fragment>
+<Fragment slot="lead">Space es el nuevo lugar dentro de ChatGPT donde viven tus páginas, presentaciones y archivos. Lo interesante no es guardar cosas: es que el contenido puede seguir vivo, conectado a tus herramientas. Acá tenés cómo arrancar y 5 ejemplos con el prompt para copiar.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>Qué es Space</h2>
+<div class="grid2"><div class="mini"><b>Páginas</b><p>Documentos editables: un brief, notas de reunión, un plan. Con subpáginas, gráficos y tablas.</p></div><div class="mini"><b>Slides</b><p>Presentaciones que creás y editás con ChatGPT, junto con tu equipo.</p></div></div>
+<p>Cada <b>space</b> agrupa contenido de un mismo tema o equipo. Podés compartirlo, editar en tiempo real con otras personas y pedirle cambios a ChatGPT sobre la misma página.</p>
+<div class="note"><div><b>La diferencia con Notion o Slides:</b> el contenido no queda congelado. Lo armás desde una conversación, lo conectás a tus apps y lo vas actualizando pidiéndoselo a ChatGPT.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Un plan pago de ChatGPT</b>Space se está habilitando de a poco: Pro, Business y Enterprise, y Plus a medida que llega a cada cuenta.</div></li><li><div><b>La app actualizada</b>Si no ves Space en la web o en la app de escritorio, actualizala. Si sigue sin aparecer, todavía no llegó a tu cuenta.</div></li><li><div><b>Tus apps conectadas</b>Slack, Drive, Gmail o lo que uses, desde los conectores de ChatGPT.</div></li></ul>
+
+<h2 id="crear"><span class="n">3</span>Tu primer space</h2>
+<p>Pedíselo en el chat y ponele nombre:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p0}</code></pre></div>
+<p>Cuando pidas una página, decile en qué space va. Lo encontrás después en <b>Space → Tus elementos</b>.</p>
+
+<h2 id="ej1"><span class="n">4</span>Ejemplo 1 · Un proyecto que se mantiene al día</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+<div class="note ok"><div>Cuando haya novedades, pedile «actualizá el plan con lo último de Slack». No tenés que reescribir nada.</div></div>
+
+<h2 id="ej2"><span class="n">5</span>Ejemplo 2 · Reporte en slides conectado a tus datos</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+
+<h2 id="ej3"><span class="n">6</span>Ejemplo 3 · Base de clientes</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+
+<h2 id="ej4"><span class="n">7</span>Ejemplo 4 · Wiki del equipo</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+<div class="note warn"><div>Lo que escribís en una página compartida lo ve todo el que tenga acceso. Nunca pongas contraseñas.</div></div>
+
+<h2 id="ej5"><span class="n">8</span>Ejemplo 5 · Calendario de contenido</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+
+<h2 id="errores"><span class="n">9</span>Errores comunes</h2>
+<table class="t"><thead><tr><th>Problema</th><th>Solución</th></tr></thead><tbody><tr><td>No aparece Space</td><td>Actualizá la app. Si sigue sin estar, todavía no se habilitó en tu cuenta.</td></tr><tr><td>La página quedó en otro lado</td><td>Nombrá el space en el prompt: «en el space X».</td></tr><tr><td>ChatGPT no ve tu Slack o tu planilla</td><td>Revisá que el conector esté activo y que tengas acceso al canal o archivo.</td></tr><tr><td>Alguien no puede abrir un archivo enlazado</td><td>Compartir la página no comparte el archivo original: dale acceso también.</td></tr></tbody></table>
+
+<h2 id="dudas"><span class="n">10</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Reemplaza a los Proyectos de ChatGPT?</summary><div><p>No. Los Proyectos siguen organizando chats e instrucciones. Space es para el contenido terminado: páginas, slides y archivos.</p></div></details>
+<details><summary>¿Lo puede usar alguien con la versión gratis?</summary><div><p>No. Para abrir una página compartida también hace falta un plan pago con Space.</p></div></details>
+<details><summary>¿Puedo editar a mano?</summary><div><p>Sí. Podés escribir directo en la página o pedirle cambios a ChatGPT, incluso sobre una sola parte.</p></div></details>
+<details><summary>¿Funciona en el celular?</summary><div><p>Sí, para leer, buscar, compartir y editar páginas. Para crear, conviene la web o la app de escritorio.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
