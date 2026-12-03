@@ -1,0 +1,129 @@
+---
+// Lead magnet · palabra clave ManyChat: SISTEMA (reels "Cuarto OS", versión Agustín, 2/12/2026)
+// URL pública: /recursos/sistema-por-dentro · molde RecursoPremium (mismo diseño que /recursos/sistema-contenido).
+// Complementa a sistema-contenido: acá va el recorrido completo, de la novedad al video publicado y de vuelta a los resultados.
+// Prompts válidos en Claude, ChatGPT o Gemini. Las cifras de los ejemplos son de muestra: cada uno pone las suyas.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'mapa',label:'El mapa del sistema'},{id:'preparar',label:'Antes de empezar'},{id:'radar',label:'Paso 1 · El radar'},{id:'temas',label:'Paso 2 · Los temas'},{id:'formatos',label:'Paso 3 · Los formatos'},{id:'estructura',label:'Paso 4 · La estructura'},{id:'reglas',label:'Paso 5 · Las reglas'},{id:'produccion',label:'Paso 6 · La producción'},{id:'resultados',label:'Paso 7 · Los resultados'},{id:'solo',label:'Que corra solo'},{id:'semana',label:'Tu semana'},{id:'dudas',label:'Preguntas frecuentes'}
+];
+const p1 = `Quiero armar mi contenido con un sistema fijo. Guardá todo esto como contexto permanente de este proyecto:
+- Mi tema: [TU TEMA]
+- Mi audiencia: [A QUIÉN LE HABLÁS]
+- Mis formatos que ya funcionaron: [LISTA]
+- Mis guiones anteriores y sus resultados: [PEGÁ ACÁ]
+Cuando lo tengas, confirmame en 5 líneas qué entendiste de mi forma de comunicar.`;
+const p2 = `Revisá qué pasó esta semana en [LAS HERRAMIENTAS O FUENTES QUE SEGUÍS, por ejemplo Claude, ChatGPT, Gemini y GitHub].
+Para cada novedad dame: qué es, para quién sirve, un dato concreto que se pueda mostrar en pantalla y el link a la fuente.
+Descartá lo que sea solo para técnicos o lo que no se pueda explicar en un video corto.
+Si no encontrás fuente para algo, no lo incluyas.`;
+const p3 = `Con las novedades que encontraste, armame un ranking de temas por interés potencial.
+Para cada tema explicame en una línea por qué creés que va a interesar (qué problema resuelve, qué tiene de novedoso, a qué miedo o deseo le habla).
+No inventes números de búsquedas ni de vistas: ordená con criterio y decime qué señales usaste.
+Marcá los 3 temas más fuertes.`;
+const p4 = `Estos son los formatos que ya me funcionaron:
+[POR EJEMPLO: las 10 funciones de…, proyectos para el fin de semana, skills, repositorios, conectores, carruseles]
+Para cada formato resumime en 3 líneas cómo es su estructura y qué tipo de tema le queda mejor.
+Después comparame los 3 temas fuertes contra estos formatos y decime cuál combina mejor con cuál, y por qué.`;
+const p5 = `Para cada combinación de tema y formato que elegimos, decidí la estructura del video:
+- el gancho (primeros 3 segundos);
+- dónde se abre un bucle de curiosidad y dónde se cierra;
+- en qué momento se muestra la prueba;
+- dónde está el contraste;
+- cómo cierra y con qué palabra clave para comentar.
+Presentámelo en una tabla de una fila por video.`;
+const p6 = `Voy a pasarte [20 A 30] contenidos que funcionaron muy bien (de mi cuenta o de cuentas que admiro), con su texto completo.
+Analizalos y armame mi libro de reglas, separado en:
+1. Cómo tiene que empezar el gancho.
+2. Dónde abrir otro bucle.
+3. Cuándo mostrar la prueba.
+4. Cómo engrandecer el contraste.
+5. Cómo cerrar.
+Cada regla tiene que ser concreta (qué hacer y qué evitar) y llevar un ejemplo sacado de los textos que te pasé.
+Guardalo como contexto fijo y usalo en todos los guiones que armemos.
+Textos: [PEGÁ ACÁ]`;
+const p7 = `Usando mi libro de reglas, preparame para cada video elegido:
+- el guion final, una frase por línea, listo para grabar;
+- la estructura visual: qué se ve en pantalla en cada momento;
+- los recursos que necesito (capturas, pantallas, textos en pantalla, música);
+- el texto del posteo.
+Antes de entregarlo, revisá que cada regla del libro esté cumplida y decime cuáles no pudiste cumplir y por qué.`;
+const p8 = `Estos son los resultados de lo que publiqué:
+[TÍTULO · VISTAS · RETENCIÓN · COMENTARIOS · GUARDADOS DE CADA VIDEO]
+Decime:
+1. Qué tema funcionó mejor y por qué.
+2. Qué gancho retuvo mejor.
+3. Qué estructura merece otra versión.
+4. Qué reglas de mi libro se confirmaron y cuáles hay que corregir.
+Actualizá el libro de reglas con lo que aprendiste y proponeme 3 ideas para la semana que viene.`;
+---
+<RecursoPremium titulo="El sistema por dentro: de la novedad al video publicado" descripcion="El recorrido completo, paso a paso y con prompts listos, para que la IA investigue, elija el tema y el formato, aplique tus reglas, prepare el video y aprenda de los resultados." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="SISTEMA" chips={['7 pasos','Prompts listos','Libro de reglas propio','Claude · ChatGPT · Gemini']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">El sistema <em>por dentro</em></Fragment>
+<Fragment slot="lead">Un sistema de contenido no es un prompt: es un recorrido. La IA revisa lo que pasó, elige el tema, lo cruza con lo que ya te funcionó, aplica tus reglas, prepara el video y después aprende de los resultados. Esta guía te lo deja armado en 7 pasos.</Fragment>
+
+<h2 id="mapa"><span class="n">1</span>El mapa del sistema</h2>
+<p>Cada paso es una pregunta que le hacés a la IA, y la respuesta de uno alimenta al siguiente. Vos aprobás antes de grabar y publicar.</p>
+<ol class="steps"><li><div><b>Radar:</b> qué pasó esta semana en lo que seguís.</div></li><li><div><b>Temas:</b> cuáles tienen más interés.</div></li><li><div><b>Formatos:</b> cuáles de tus formatos ya funcionaron.</div></li><li><div><b>Estructura:</b> qué estructura encaja con cada tema.</div></li><li><div><b>Reglas:</b> lo que aprendiste de cientos de contenidos, guardado.</div></li><li><div><b>Producción:</b> guion, estructura visual y recursos de cada video.</div></li><li><div><b>Resultados:</b> lo que funcionó vuelve al sistema y mejora el siguiente video.</div></li></ol>
+<div class="note"><div><b>La clave:</b> no le pedís «escribime un guion viral». Le das tus reglas, tus formatos y tus resultados, y trabaja con eso.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Un proyecto fijo</b>Creá un proyecto en tu IA (en Claude se llama Proyecto) para que recuerde todo y no tengas que pegarlo de nuevo.</div></li><li><div><b>Tus mejores guiones</b>Entre 5 y 30, con el texto completo y cuántas vistas tuvo cada uno.</div></li><li><div><b>Búsqueda web activada</b>Para el radar necesitás una IA que pueda buscar en internet.</div></li><li><div><b>Una lista de formatos</b>Los que ya usaste y te rindieron, aunque sean tres.</div></li></ul>
+<p>Primero cargá el contexto. Se hace una sola vez.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+
+<h2 id="radar"><span class="n">3</span>Paso 1 · El radar</h2>
+<p>Lo primero es saber qué pasó. Armá una lista corta de las herramientas o fuentes que seguís y pedile a la IA que las revise.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+<div class="note warn"><div>Revisá cada novedad en su fuente antes de grabar. Si un dato no tiene fuente, no lo uses.</div></div>
+
+<h2 id="temas"><span class="n">4</span>Paso 2 · Los temas con más interés</h2>
+<p>No todo lo nuevo vale un video. Acá la IA ordena las novedades por interés potencial y se queda con las mejores.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<div class="note"><div>Pedile siempre el criterio con el que ordenó. Si te dice números de vistas que no puede conocer, descartá esa respuesta.</div></div>
+
+<h2 id="formatos"><span class="n">5</span>Paso 3 · Los formatos que ya funcionaron</h2>
+<p>Un formato es una forma que se repite: «las 10 funciones de…», «proyectos para el fin de semana», skills, repositorios, conectores, carruseles. Cruzar un tema nuevo con un formato probado te ahorra empezar de cero.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+
+<h2 id="estructura"><span class="n">6</span>Paso 4 · La estructura de cada tema</h2>
+<p>Con el tema y el formato elegidos, la IA decide cómo se arma el video: qué estructura le queda mejor a cada uno.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+<table class="t"><thead><tr><th>Parte</th><th>Qué decide</th></tr></thead><tbody><tr><td>Gancho</td><td>Cómo frenar el scroll en 3 segundos.</td></tr><tr><td>Bucle</td><td>Qué pregunta se abre y cuándo se responde.</td></tr><tr><td>Prueba</td><td>En qué momento se muestra que es real.</td></tr><tr><td>Contraste</td><td>La diferencia entre antes y después que se agranda.</td></tr><tr><td>Cierre</td><td>Qué se dice al final y qué palabra se pide comentar.</td></tr></tbody></table>
+
+<h2 id="reglas"><span class="n">7</span>Paso 5 · Tu libro de reglas</h2>
+<p>Es lo que más diferencia a un sistema de un prompt suelto. Le pasás contenidos que funcionaron y la IA saca las reglas que se repiten: cómo empieza el gancho, dónde se abre otro bucle, cuándo se muestra la prueba, cómo se engrandece el contraste y cómo se cierra.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p6}</code></pre></div>
+<div class="note ok"><div>Empezá con 20 o 30 contenidos. Cuantos más sumes con el tiempo, mejores reglas. Guardá el libro: es tu activo más valioso.</div></div>
+
+<h2 id="produccion"><span class="n">8</span>Paso 6 · La producción</h2>
+<p>Con el tema, el formato, la estructura y las reglas, la IA prepara el paquete completo de cada video.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p7}</code></pre></div>
+<ul class="check"><li><div><b>Guion</b>Una frase por línea, listo para grabar o para pasar a voz.</div></li><li><div><b>Estructura visual</b>Qué se ve en pantalla en cada momento.</div></li><li><div><b>Recursos</b>Capturas, textos en pantalla y todo lo que tenés que juntar.</div></li></ul>
+<div class="note warn"><div>Mirá el resultado antes de publicar. La IA propone y vos decidís qué sale con tu nombre.</div></div>
+
+<h2 id="resultados"><span class="n">9</span>Paso 7 · Los resultados vuelven al sistema</h2>
+<p>Cuando publicás, le devolvés los números. Así aprende qué tema funcionó, qué gancho retuvo mejor y qué estructura merece otra versión. Cada video alimenta al siguiente.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p8}</code></pre></div>
+<div class="note ok"><div>Hacelo siempre con la misma tabla de resultados. Si cada semana cambia el formato de los datos, la IA no puede comparar.</div></div>
+
+<h2 id="solo"><span class="n">10</span>Que corra solo (opcional)</h2>
+<p>Cuando los pasos 1 y 2 te salgan bien a mano, podés programarlos para que se ejecuten solos antes de que arranques el día.</p>
+<ul class="arrow"><li>Si tu herramienta tiene <b>tareas programadas</b>, programá el radar y el ranking de temas para una hora fija, por ejemplo la madrugada.</li><li>Pedile que te deje el resultado en un documento o te avise, así llegás a la mañana con todo listo para decidir.</li><li>Lo que se automatiza es la preparación. <b>Aprobar y publicar siguen siendo tuyos.</b></li></ul>
+
+<h2 id="semana"><span class="n">11</span>Tu semana con el sistema</h2>
+<ol class="steps"><li><div><b>Lunes:</b> pasos 1 a 4. Novedades, temas, formatos y estructura.</div></li><li><div><b>Martes:</b> paso 6. Aprobás los videos y pedís el paquete de producción.</div></li><li><div><b>Mitad de semana:</b> grabás o armás los videos y publicás.</div></li><li><div><b>Domingo:</b> paso 7. Le pasás los resultados y actualizás el libro de reglas.</div></li></ol>
+
+<h2 id="dudas"><span class="n">12</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Sirve si todavía no tengo contenidos que hayan funcionado?</summary><div><p>Sí. En el paso 5 usá contenidos de cuentas de tu tema que rindieron mucho. Con eso armás un primer libro de reglas y lo vas reemplazando por el tuyo.</p></div></details>
+<details><summary>¿Con qué IA lo hago?</summary><div><p>Con la que uses: Claude, ChatGPT o Gemini. Lo importante es trabajar dentro de un proyecto para que recuerde tu contexto, y tener la búsqueda web activada para el radar.</p></div></details>
+<details><summary>¿Tengo que hacer los 7 pasos desde el primer día?</summary><div><p>No. Empezá por el radar y los temas, y sumá el libro de reglas cuando tengas contenidos para analizar. Cada paso mejora el siguiente.</p></div></details>
+<details><summary>¿Cuántos contenidos necesito para el libro de reglas?</summary><div><p>Con 20 o 30 ya aparecen patrones claros. Si podés llegar a cientos, mejor, pero no hace falta para empezar.</p></div></details>
+<details><summary>¿Esto publica solo?</summary><div><p>Esta guía te deja la preparación armada: investigación, temas, estructura, guion y aprendizaje. Revisar y publicar lo hacés vos, a mano o con la herramienta de programación que uses.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href="/recursos/sistema-contenido">La guía para convertir novedades en contenido →</a></p>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
