@@ -1,0 +1,58 @@
+---
+// Lead magnet · palabra clave ManyChat: ANIMAR6 (reel "6 skills de animación", 4/12/2026)
+// URL pública: /recursos/6-skills-animacion · molde RecursoPremium.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'usar',label:'Cómo se usan'},{id:'explicador',label:'/explicador-3d'},{id:'minimal',label:'/minimalista'},{id:'palitos',label:'/palitos'},{id:'desarmar',label:'/desarmar'},{id:'mapa',label:'/mapa-ruta'},{id:'grafico',label:'/grafico'},{id:'dudas',label:'Preguntas frecuentes'}];
+const crear = `Creá un skill llamado [NOMBRE DEL SKILL] con estas instrucciones, para que lo pueda invocar escribiendo su nombre:
+[PEGÁ ACÁ EL PROMPT DEL ESTILO]`;
+const base = `Armá una animación en un solo archivo HTML (HTML, CSS y JavaScript, three.js por CDN solo si hace falta 3D). Formato vertical 1080x1920, dura 8 segundos, arranca sola y se repite. Textos grandes, enteros y dentro del cuadro, con margen. No inventes datos: si falta alguno, preguntame.`;
+const p1 = `Estilo: explicador 3D. El protagonista de [TU TEMA — por ejemplo, un mosquito que pica] se construye con formas 3D, la cámara gira despacio a su alrededor y la acción pasa en 3 momentos. Título arriba y una frase corta abajo que cambia en cada momento.
+${base}`;
+const p2 = `Estilo: minimalista, fondo blanco y negro puro. Sobre [TU IDEA CON UN NÚMERO — por ejemplo, mejorar 1% por día]: un número gigante que sube, puntos que se van sumando y una barra de tiempo abajo. Mostrá la cuenta que usaste.
+${base}`;
+const p3 = `Estilo: dibujo con muñecos de palitos en SVG, cielo claro y líneas negras gruesas. Escena sobre [TU SITUACIÓN — por ejemplo, la fila que siempre avanza menos]: dos o tres personajes que caminan, cambian de cara y rematan con un globo de diálogo corto.
+${base}`;
+const p4 = `Estilo: producto desarmado sobre fondo oscuro. [TU PRODUCTO — por ejemplo, un celular] aparece armado, se separa en 5 capas en vista isométrica y a cada capa le entra una etiqueta con una línea, una por una.
+${base}`;
+const p5 = `Estilo: ciudad 3D en grises con three.js, agua celeste. Una línea azul dibuja el recorrido de [PUNTO A] a [PUNTO B], la cámara la sigue y al final cae un pin. Tarjeta blanca arriba con los nombres y la distancia que te paso: [DISTANCIA]. Aclará que el mapa es ilustrativo.
+${base}`;
+const p6 = `Estilo: gráfico de barras sobre fondo oscuro con degradé. Datos: [PEGÁ TUS NÚMEROS]. Las barras crecen una por una con rebote, cada valor aparece arriba y la mejor se destaca con brillo.
+${base}`;
+---
+<RecursoPremium titulo="6 skills de animación para Claude" descripcion="Seis estilos de animación con sus prompts listos para copiar y guardar como skill." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="ANIMAR6" chips={['6 estilos','Prompts listos','Claude']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">6 skills de <em>animación</em></Fragment>
+<Fragment slot="lead">Cada skill es un estilo. Lo guardás una vez, pegás tu tema, escribís el comando y te devuelve la animación.</Fragment>
+<h2 id="usar"><span class="n">1</span>Cómo se usan</h2>
+<ol class="steps"><li><div><b>Elegí un estilo</b> y copiá su prompt.</div></li><li><div><b>Guardalo como skill</b> en Claude con el mensaje de abajo.</div></li><li><div><b>Usalo:</b> pegá tu tema y escribí el comando.</div></li><li><div><b>Abrí el resultado</b> y grabá la pantalla para tener el video.</div></li></ol>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{crear}</code></pre></div>
+<div class="note"><div>Si tu plan no tiene skills, pegá el prompt directo en un chat: funciona igual.</div></div>
+<h2 id="explicador"><span class="n">2</span>/explicador-3d · Explicaciones en 3D</h2>
+<p>Para responder un «¿qué pasa cuando…?».</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+<h2 id="minimal"><span class="n">3</span>/minimalista · Formas simples</h2>
+<p>Para mostrar cómo algo se acumula.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+<h2 id="palitos"><span class="n">4</span>/palitos · Muñecos de palitos</h2>
+<p>Para situaciones cotidianas con humor.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<h2 id="desarmar"><span class="n">5</span>/desarmar · Pieza por pieza</h2>
+<p>Para explicar qué hay adentro de algo.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+<h2 id="mapa"><span class="n">6</span>/mapa-ruta · Mapa 3D con recorrido</h2>
+<p>Para mostrar un trayecto o un reparto.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+<h2 id="grafico"><span class="n">7</span>/grafico · Tus números animados</h2>
+<p>Para mostrar resultados.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p6}</code></pre></div>
+<h2 id="dudas"><span class="n">8</span>Preguntas frecuentes</h2>
+<details><summary>¿Me va a salir idéntico al del video?</summary><div><p>No. Cada resultado cambia. Pedí ajustes concretos (cámara, tamaño del texto, colores, ritmo) hasta que te cierre.</p></div></details>
+<details><summary>¿Esto genera un MP4?</summary><div><p>Genera una animación en HTML. Para publicarla, grabá la pantalla.</p></div></details>
+<details><summary>¿Tiene sonido?</summary><div><p>No. Los efectos o la voz se agregan en tu editor.</p></div></details>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

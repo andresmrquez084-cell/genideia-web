@@ -1,0 +1,58 @@
+---
+// Lead magnet · palabra clave ManyChat: KIT (reel "6 skills para creadores", versión Agustín, 4/12/2026)
+// URL pública: /recursos/6-skills-creadores · molde RecursoPremium.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'usar',label:'Cómo se usan'},{id:'alcance',label:'/alcance-3d'},{id:'constancia',label:'/constancia'},{id:'gancho',label:'/gancho'},{id:'desarmar',label:'/desarmar'},{id:'recorrido',label:'/recorrido'},{id:'grafico',label:'/grafico'},{id:'dudas',label:'Preguntas frecuentes'}];
+const crear = `Creá un skill llamado [NOMBRE DEL SKILL] con estas instrucciones, para que lo pueda invocar escribiendo su nombre:
+[PEGÁ ACÁ EL PROMPT DEL ESTILO]`;
+const base = `Armá una animación en un solo archivo HTML (HTML, CSS y JavaScript, three.js por CDN solo si hace falta 3D). Formato vertical 1080x1920, dura 8 segundos, arranca sola y se repite. Textos grandes, enteros y dentro del cuadro, con margen. No inventes datos: si falta alguno, preguntame.`;
+const p1 = `Estilo: explicador 3D con three.js. Sobre [TU PREGUNTA — por ejemplo, qué pasa cuando publicás un reel]: un objeto en el centro, figuras de personas en anillos y una señal que llega primero a pocas y después a muchas. La cámara se aleja. Aclará que es un ejemplo simplificado.
+${base}`;
+const p2 = `Estilo: minimalista, fondo claro. Sobre [TU IDEA — por ejemplo, mejorar 1% en cada reel durante 365]: un número gigante que sube, esferas que caen y se acumulan y una barra de progreso. Mostrá la cuenta que usaste.
+${base}`;
+const p3 = `Estilo: muñecos de palitos en SVG dentro de la pantalla de un celular. Primero el arranque flojo [TU FRASE FLOJA], un dedo desliza, y aparece el arranque fuerte [TU GANCHO], con otros colores y gesto.
+${base}`;
+const p4 = `Estilo: capas en 3D sobre fondo oscuro. [TU CONTENIDO — por ejemplo, un reel] aparece armado, se separa en 5 capas [GANCHO, SUBTÍTULOS, IMAGEN, SONIDO, LLAMADO] y a cada una le entra una etiqueta.
+${base}`;
+const p5 = `Estilo: ciudad 3D con three.js. Una línea azul avanza por 4 paradas [TUS 4 PASOS — por ejemplo, idea, guion, grabación, publicado], la cámara la sigue, aparece una etiqueta en cada parada y al final cae un pin.
+${base}`;
+const p6 = `Estilo: gráfico de barras sobre fondo oscuro con degradé. Datos: [PEGÁ TUS NÚMEROS]. Las barras crecen una por una con rebote, cada valor aparece arriba y la mejor se destaca con brillo.
+${base}`;
+---
+<RecursoPremium titulo="6 skills para creadores de contenido" descripcion="Seis animaciones sobre creación de contenido, con sus prompts listos para copiar y guardar como skill." tipo="Guía" barLabel="Guía para creadores" palabraClave="KIT" chips={['6 estilos','Prompts listos','Claude']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">6 skills para <em>creadores</em></Fragment>
+<Fragment slot="lead">Cada skill es un estilo. Lo guardás una vez, pegás tu tema, escribís el comando y te devuelve la animación.</Fragment>
+<h2 id="usar"><span class="n">1</span>Cómo se usan</h2>
+<ol class="steps"><li><div><b>Elegí un estilo</b> y copiá su prompt.</div></li><li><div><b>Guardalo como skill</b> en Claude con el mensaje de abajo.</div></li><li><div><b>Usalo:</b> pegá tu tema y escribí el comando.</div></li><li><div><b>Abrí el resultado</b> y grabá la pantalla para tener el video.</div></li></ol>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{crear}</code></pre></div>
+<div class="note"><div>Si tu plan no tiene skills, pegá el prompt directo en un chat: funciona igual.</div></div>
+<h2 id="alcance"><span class="n">2</span>/alcance-3d · Cómo se reparte</h2>
+<p>Para explicar cómo algo llega a la gente.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+<h2 id="constancia"><span class="n">3</span>/constancia · Lo que se acumula</h2>
+<p>Para mostrar el efecto de la constancia.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+<h2 id="gancho"><span class="n">4</span>/gancho · Los primeros segundos</h2>
+<p>Para comparar un arranque flojo con uno fuerte.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<h2 id="desarmar"><span class="n">5</span>/desarmar · Capa por capa</h2>
+<p>Para explicar de qué está hecho un contenido.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p4}</code></pre></div>
+<h2 id="recorrido"><span class="n">6</span>/recorrido · Tu proceso en un mapa</h2>
+<p>Para mostrar los pasos de un proceso.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p5}</code></pre></div>
+<h2 id="grafico"><span class="n">7</span>/grafico · Tus números animados</h2>
+<p>Para mostrar resultados.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p6}</code></pre></div>
+<h2 id="dudas"><span class="n">8</span>Preguntas frecuentes</h2>
+<details><summary>¿Me va a salir idéntico al del video?</summary><div><p>No. Cada resultado cambia. Pedí ajustes concretos (cámara, tamaño del texto, colores, ritmo) hasta que te cierre.</p></div></details>
+<details><summary>¿Esto genera un MP4?</summary><div><p>Genera una animación en HTML. Para publicarla, grabá la pantalla.</p></div></details>
+<details><summary>¿Tiene sonido?</summary><div><p>No. Los efectos o la voz se agregan en tu editor.</p></div></details>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
