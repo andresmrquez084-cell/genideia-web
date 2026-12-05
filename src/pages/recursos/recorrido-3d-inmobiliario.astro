@@ -1,0 +1,100 @@
+---
+// Lead magnet · palabra clave ManyChat: SISTEMA (reel "Entrá a un apartamento antes de que exista", 04/12/2026)
+// URL pública: /recursos/recorrido-3d-inmobiliario
+// Público: inmobiliarias, desarrolladoras y proyectos de alojamiento. No promete precios ni plazos.
+// Herramientas citadas: three.js (threejs.org) y Pannellum (pannellum.org), ambas de código abierto.
+import RecursoLayout from '../../layouts/RecursoLayout.astro';
+
+const inventario = `Actuá como un consultor de proyectos inmobiliarios.
+Quiero armar una web donde la gente pueda recorrer mi proyecto antes de que esté construido.
+
+Mi proyecto: [nombre, ciudad, tipo de proyecto]
+Unidades: [cantidad, pisos, tipologías]
+Material que ya tengo: [planos, renders, modelo 3D, fotos, ninguno]
+
+Hacé tres cosas:
+1) Armá una tabla de unidades con: piso, número, metros, dormitorios, vista, precio y estado (disponible, reservada, vendida).
+2) Decime qué material me falta para mostrar cada tipología y en qué orden conviene conseguirlo.
+3) Proponé el recorrido del visitante: edificio, piso, apartamento, interior y consulta.
+
+No inventes datos de mi proyecto: lo que no sepas, preguntámelo.`;
+
+const prototipo = `Creá un prototipo web de una sola página para mostrar mi proyecto, pensado primero para celular.
+
+Recorrido:
+1) Imagen del edificio con los pisos clickeables.
+2) Al elegir un piso, mostrar sus apartamentos con su estado.
+3) Al elegir un apartamento: plano, imágenes de cada ambiente, metros, precio y disponibilidad.
+4) Un botón para comparar dos unidades lado a lado.
+5) Un botón "Consultar por WhatsApp" que abra el chat con el número [tu número] y el nombre de la unidad ya escrito.
+
+Los datos de las unidades van en un archivo aparte (unidades.json) para que pueda actualizarlos fácil.
+Usá solo mis imágenes de la carpeta [carpeta]. Si falta alguna, dejá un espacio marcado.`;
+
+const niveles = [
+  ['Nivel 1 · Web con unidades', 'Edificio clickeable, ficha de cada apartamento, comparador y consulta por WhatsApp.', 'Planos, renders y lista de unidades.'],
+  ['Nivel 2 · Recorrido 360', 'La persona mira cada ambiente en todas las direcciones y salta de uno a otro. Se puede hacer con Pannellum.', 'Renders 360 de cada ambiente.'],
+  ['Nivel 3 · Maqueta 3D interactiva', 'El edificio y la planta se giran, se abren y se recorren dentro del navegador. Se puede hacer con three.js.', 'Modelo 3D del proyecto, optimizado para web.'],
+];
+---
+<RecursoLayout
+  titulo="Tu proyecto, recorrible antes de construirse"
+  descripcion="Guía para inmobiliarias, desarrolladoras y alojamientos: qué necesitás, tres niveles posibles y dos prompts para armar tu primer prototipo."
+  tipo="Guía"
+  barLabel="Guía · GENIDEIA"
+  palabraClave="SISTEMA"
+  ctaTitulo="¿Querés ver cómo quedaría con tu proyecto?"
+  ctaTexto="Escribinos y contanos qué estás vendiendo o alquilando y qué material tenés hoy."
+  ctaBtn="Hablar por WhatsApp →"
+  waMsg="Hola, vi la guía del recorrido 3D y quiero saber cómo funcionaría en mi proyecto. Te cuento:"
+>
+  <div class="lead"><b>Una web donde tu cliente elige un piso, entra a un apartamento, ve cuánto mide, cuánto cuesta y si sigue disponible. Aunque todavía esté en planos.</b></div>
+
+  <h2>El recorrido que tiene que poder hacer</h2>
+  <ol>
+    <li><b>Ve el edificio completo.</b></li>
+    <li><b>Elige un piso.</b></li>
+    <li><b>Elige un apartamento</b> y ve la planta.</li>
+    <li><b>Entra:</b> living, cocina, dormitorio y balcón.</li>
+    <li><b>Compara</b> con otra unidad.</li>
+    <li><b>Consulta</b> por la unidad que le gustó.</li>
+  </ol>
+
+  <h2>Tres niveles, según tu material</h2>
+  <p>No hace falta arrancar por lo más complejo. Cada nivel sirve por sí solo y se puede sumar el siguiente.</p>
+  {niveles.map(([nombre, que, pide]) => (
+    <div class="alert"><b>{nombre}</b><br />{que}<br /><i>Necesitás: {pide}</i></div>
+  ))}
+
+  <h2>Antes de empezar, juntá esto</h2>
+  <ul class="check">
+    <li>Planos de cada tipología, con medidas.</li>
+    <li>Renders o fotos de cada ambiente.</li>
+    <li>El modelo 3D, si tu estudio de arquitectura lo tiene.</li>
+    <li>Lista de unidades: piso, metros, vista, precio y estado.</li>
+    <li>Quién actualiza la disponibilidad y cada cuánto.</li>
+    <li>A qué WhatsApp o correo llegan las consultas.</li>
+  </ul>
+
+  <h2>Prompt 1: ordená tu proyecto</h2>
+  <p>Pegalo en Claude o ChatGPT y completá lo que está entre corchetes:</p>
+  <div class="codewrap">
+    <button class="copy">Copiar</button>
+    <pre class="code"><code>{inventario}</code></pre>
+  </div>
+
+  <h2>Prompt 2: tu primer prototipo (nivel 1)</h2>
+  <p>Para usar en Claude Code, dentro de una carpeta con tus imágenes:</p>
+  <div class="codewrap">
+    <button class="copy">Copiar</button>
+    <pre class="code"><code>{prototipo}</code></pre>
+  </div>
+
+  <h2>Cuidá estos 4 puntos</h2>
+  <ul class="check">
+    <li><b>Celular primero:</b> las imágenes pesadas hacen que la gente se vaya antes de entrar.</li>
+    <li><b>Disponibilidad al día:</b> mostrar como libre una unidad vendida te cuesta confianza.</li>
+    <li><b>Aclará que son renders:</b> lo que todavía no está construido es una representación.</li>
+    <li><b>Usá material propio</b> o con permiso del estudio que lo hizo.</li>
+  </ul>
+</RecursoLayout>
