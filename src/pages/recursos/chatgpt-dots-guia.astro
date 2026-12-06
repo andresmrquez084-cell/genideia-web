@@ -1,0 +1,58 @@
+---
+// Lead magnet · palabra clave ManyChat: DOTS (reel de Agustín "ChatGPT trabaja mientras dormís", 5/12/2026)
+// URL pública: /recursos/chatgpt-dots-guia · molde RecursoPremium. Datos verificados el 5/12/2026 en learn.chatgpt.com/docs/dots y openai.com.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'que',label:'Qué son los dots'},{id:'quien',label:'Quién los tiene'},{id:'crear',label:'Cómo crear el tuyo'},{id:'tareas',label:'Tareas para delegar'},{id:'formula',label:'Cómo pedirle bien'},{id:'control',label:'Permisos y control'},{id:'dudas',label:'Preguntas frecuentes'}];
+const alquiler = `Buscá apartamentos en [BARRIO O CIUDAD] que cuesten menos de [MONTO] y tengan [REQUISITOS]. Seguí revisando y escribime solo cuando aparezca una opción nueva que cumpla todo. No contactes a nadie sin preguntarme.`;
+const factura = `Hacé seguimiento de mis facturas recurrentes de [SERVICIOS]. Si alguna aumenta, avisame, explicá qué cambió y mostrame opciones para pagar menos. No cambies ni canceles nada sin mi OK.`;
+const ventas = `Llevame el seguimiento de mis ventas usando [PLANILLA, CORREO O NOTAS]. Anotá qué le prometí a cada cliente, marcá las conversaciones sin respuesta hace más de [N] días y prepará un borrador de seguimiento. No envíes nada sin que lo revise.`;
+const dia = `Cada día de semana a las [HORA] ([ZONA HORARIA]), durante las próximas [N] semanas, revisá mi calendario y mensajes recientes y decime qué cambió, qué decisiones esperan por mí y qué podés sacarme de encima. Confirmame el horario.`;
+const lanzamiento = `Voy a lanzar [QUÉ] el [FECHA]. Revisá [MATERIAL] buscando lo que pueda salir mal, ordená los riesgos por importancia y ayudame a corregirlos antes de ese día.`;
+const formula = `Tu responsabilidad es [QUÉ TENÉS QUE MANTENER AL DÍA].
+Usá estas fuentes: [ARCHIVOS, APPS O PÁGINAS].
+Avisame cuando [CAMBIO QUE IMPORTA].
+Antes de [ENVIAR, COMPRAR, BORRAR O PUBLICAR], preguntame.
+Dejá de hacerlo el [FECHA] o cuando [CONDICIÓN].`;
+---
+<RecursoPremium titulo="ChatGPT dots: guía para empezar a delegar" descripcion="Qué son los dots de ChatGPT, cómo crear el tuyo y 5 tareas listas para copiar." tipo="Guía" barLabel="Guía de dots" palabraClave="DOTS" chips={['ChatGPT','5 tareas listas','Paso a paso']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">ChatGPT <em>dots</em>: empezá a delegar</Fragment>
+<Fragment slot="lead">Un dot es un agente que sigue trabajando entre una conversación y otra, y vuelve cuando tiene resultados o necesita una decisión tuya.</Fragment>
+<h2 id="que"><span class="n">1</span>Qué son los dots</h2>
+<p>Según OpenAI, tu dot vive en la nube, con su propia computadora y navegador, así que puede seguir trabajando aunque tu equipo esté apagado. Puede investigar, analizar datos y preparar documentos, y usar las apps que le conectes.</p>
+<table><thead><tr><th>Si querés…</th><th>Usá</th></tr></thead><tbody>
+<tr><td>Una respuesta o una idea</td><td>Chat</td></tr>
+<tr><td>Delegar una tarea puntual o programada</td><td>ChatGPT Work</td></tr>
+<tr><td>Que alguien siga un tema y decida los próximos pasos</td><td>Tu dot</td></tr>
+</tbody></table>
+<h2 id="quien"><span class="n">2</span>Quién los tiene</h2>
+<p>OpenAI anunció el 2 de diciembre de 2026 que llegan a ChatGPT Plus en todo el mundo, además de Pro y planes Business. En Plus el despliegue es gradual: puede que todavía no te aparezca. Es para mayores de 18 en regiones compatibles. En Enterprise y Edu depende de la configuración de la organización.</p>
+<h2 id="crear"><span class="n">3</span>Cómo crear el tuyo</h2>
+<ol class="steps"><li><div><b>Actualizá ChatGPT.</b> Se crea desde la app del celular, la app de escritorio o un navegador de computadora (no desde el navegador del celular).</div></li><li><div><b>Creá tu dot</b> y ponele nombre.</div></li><li><div><b>Conectá solo las apps que necesite</b> para la primera tarea, por ejemplo correo o documentos.</div></li><li><div><b>Dale una responsabilidad</b> y revisá el primer resultado antes de sumar más.</div></li></ol>
+<h2 id="tareas"><span class="n">4</span>5 tareas para copiar</h2>
+<h3>Buscar apartamento</h3>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{alquiler}</code></pre></div>
+<h3>Vigilar facturas</h3>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{factura}</code></pre></div>
+<h3>Seguimiento de ventas</h3>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{ventas}</code></pre></div>
+<h3>Resumen de la mañana</h3>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{dia}</code></pre></div>
+<h3>Revisar antes de lanzar</h3>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{lanzamiento}</code></pre></div>
+<h2 id="formula"><span class="n">5</span>Cómo pedirle bien</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{formula}</code></pre></div>
+<h2 id="control"><span class="n">6</span>Permisos y control</h2>
+<ul><li>Elegís a qué apps accede. Conectar un canal de mensajes no le da acceso a tu correo ni a tu computadora.</li><li>En la app de escritorio, en el perfil del dot, <b>Activity</b> muestra las tareas delegadas.</li><li><b>Pause</b> frena la tarea principal. Las delegadas se frenan en Activity y las recurrentes se cancelan en Scheduled.</li><li>Frenar una tarea no deshace lo que ya hizo.</li></ul>
+<div class="note"><div>Puede equivocarse: revisá los resultados importantes y sus fuentes.</div></div>
+<h2 id="dudas"><span class="n">7</span>Preguntas frecuentes</h2>
+<details><summary>¿Es lo mismo que una tarea programada?</summary><div><p>No solo. Puede decidir cuándo volver sobre un tema. Si querés avisos a una hora exacta, pedíselo con zona horaria y fecha de fin.</p></div></details>
+<details><summary>¿Gasta mi límite de uso?</summary><div><p>Depende del plan. En Pro y Business Premium las conversaciones con el dot no cuentan, pero las tareas que abra en Work o Codex sí. Revisá las condiciones de tu plan.</p></div></details>
+<details><summary>¿Dónde está la información oficial?</summary><div><p><a href="https://learn.chatgpt.com/docs/dots" target="_blank" rel="noopener noreferrer">Documentación de dots →</a></p></div></details>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
