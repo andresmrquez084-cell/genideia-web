@@ -1,0 +1,46 @@
+---
+// Lead magnet · palabra clave ManyChat: GUIA (reel de Agustín "Nemotron 3 Ultra", 8/12/2026)
+// URL pública: /recursos/nemotron-guia · molde RecursoPremium. Datos verificados el 8/12/2026 en build.nvidia.com, el blog de NVIDIA y el repo NVIDIA-NeMo/Nemotron.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'que',label:'Qué es'},{id:'instalar',label:'Instalar OpenCode'},{id:'clave',label:'Tu clave de NVIDIA'},{id:'conectar',label:'Conectar y elegir el modelo'},{id:'prompt',label:'Prompt para tu landing 3D'},{id:'dudas',label:'Preguntas frecuentes'}];
+const instalar = `npm install -g opencode-ai`;
+const abrir = `mkdir mi-landing
+cd mi-landing
+opencode`;
+const prompt = `Creá una landing page para [mi negocio] con una escena 3D en el encabezado usando three.js.
+Antes de escribir código, mostrame el plan.
+Secciones: encabezado, beneficios, cómo funciona, preguntas frecuentes y botón de contacto.
+Tiene que verse bien en el celular. Al terminar, probala, corregí los errores y decime cómo abrirla.`;
+---
+<RecursoPremium titulo="Nemotron 3 Ultra gratis en tu terminal" descripcion="Cómo usar el modelo abierto de NVIDIA con OpenCode y una clave de API gratuita, paso a paso." tipo="Guía" barLabel="Guía de Nemotron 3 Ultra" palabraClave="GUIA" chips={['Nemotron 3 Ultra','OpenCode','Paso a paso']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Nemotron 3 Ultra <em>en tu terminal</em></Fragment>
+<Fragment slot="lead">Un modelo abierto de NVIDIA para programar, que podés probar con su API gratuita.</Fragment>
+<h2 id="que"><span class="n">1</span>Qué es</h2>
+<p>Es un modelo de inteligencia artificial de NVIDIA, con pesos, datos y recetas publicados. Maneja hasta un millón de tokens de contexto y, según NVIDIA, responde hasta 5 veces más rápido que otros modelos abiertos de su clase.</p>
+<p>El modelo no es un programa: para que escriba y pruebe código lo usás desde una herramienta como OpenCode.</p>
+<div class="note"><div><b>Importante:</b> la API gratuita es de prueba y tiene límites de uso. No cargues contraseñas ni datos de clientes.</div></div>
+<h2 id="instalar"><span class="n">2</span>Instalar OpenCode</h2>
+<p>Necesitás <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a>. Después, en la terminal:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{instalar}</code></pre></div>
+<h2 id="clave"><span class="n">3</span>Tu clave de NVIDIA</h2>
+<ol class="steps"><li><div><b>Entrá a <a href="https://build.nvidia.com/settings/api-keys" target="_blank" rel="noopener noreferrer">build.nvidia.com</a></b> y creá tu cuenta.</div></li><li><div><b>Generá una clave de API.</b> Empieza con <code>nvapi-</code>.</div></li><li><div><b>Copiala en el momento</b> y guardala como una contraseña. No la compartas ni la pegues en un chat.</div></li></ol>
+<h2 id="conectar"><span class="n">4</span>Conectar y elegir el modelo</h2>
+<p>Creá una carpeta para el proyecto y abrí OpenCode dentro:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{abrir}</code></pre></div>
+<ol class="steps"><li><div>Escribí <code>/connect</code>, elegí <b>NVIDIA</b> y pegá tu clave.</div></li><li><div>Escribí <code>/models</code> y elegí <b>Nemotron 3 Ultra</b>.</div></li><li><div>Hacé una pregunta corta para confirmar que responde.</div></li></ol>
+<h2 id="prompt"><span class="n">5</span>Prompt para tu landing 3D</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{prompt}</code></pre></div>
+<p>Revisá el resultado antes de publicarlo: el primer intento casi siempre necesita ajustes.</p>
+<h2 id="dudas"><span class="n">6</span>Preguntas frecuentes</h2>
+<details><summary>¿Reemplaza a Claude Code o a Codex?</summary><div><p>Es una alternativa sin costo para probar. Compará los dos con la misma tarea y decidí según el resultado.</p></div></details>
+<details><summary>¿Puedo correrlo en mi computadora?</summary><div><p>No en una computadora común: tiene 550 mil millones de parámetros. Por eso se usa a través de la API.</p></div></details>
+<details><summary>No aparece el modelo o da error de límite</summary><div><p>Revisá que la clave esté bien pegada con <code>/connect</code>. Si es un límite de uso, esperá unos minutos y volvé a intentar.</p></div></details>
+<p><a href="https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b" target="_blank" rel="noopener noreferrer">Página oficial del modelo →</a></p>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
