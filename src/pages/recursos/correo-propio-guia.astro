@@ -1,0 +1,47 @@
+---
+// Lead magnet · palabra clave ManyChat: CORREO (reel de Agustín "correo propio gratis", 8/12/2026)
+// URL pública: /recursos/correo-propio-guia · molde RecursoPremium. Datos verificados el 8/12/2026 en el README de github.com/hieunc229/mailflare.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'que',label:'Qué es'},{id:'antes',label:'Antes de empezar'},{id:'instalar',label:'Instalarlo con Claude Code'},{id:'usar',label:'Dominio, buzón y correos'},{id:'costos',label:'Cuánto cuesta'},{id:'dudas',label:'Preguntas frecuentes'}];
+const instalar = `Instalá Mailflare desde https://github.com/hieunc229/mailflare en mi cuenta de Cloudflare.
+
+1. Primero leé README.md, docs/deploy-cloudflare.md y wrangler.jsonc.
+2. Pedime mi Account ID de Cloudflare y dos tokens de API usando una entrada secreta: uno de despliegue (para Wrangler) y uno de ejecución (el secreto CF_TOKEN del Worker). Nunca los muestres, no los guardes en el código ni los pases como argumentos de comandos.
+3. Mantené el nombre del Worker exactamente "mailflare". Creá o reutilizá la base D1 "mailflare", el bucket R2 "mailflare-raw" y las colas "mailflare-inbound", "mailflare-outbound" y "mailflare-agent".
+4. Instalá las dependencias, ejecutá npm run deploy y configurá CF_TOKEN como secreto del Worker. No corras migraciones remotas de la base: eso lo hace la página /setup.
+5. Dame la URL de la app y lo que me falte hacer. Yo voy a abrir /setup, crear la cuenta de administrador y conectar mi dominio.`;
+---
+<RecursoPremium titulo="Tu correo con dominio propio: guía de Mailflare" descripcion="Cómo montar correo, calendario, reservas y drive en tu propia cuenta de Cloudflare con ayuda de Claude Code." tipo="Guía" barLabel="Guía de correo propio" palabraClave="CORREO" chips={['Mailflare','Claude Code','Paso a paso']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Tu correo con <em>dominio propio</em></Fragment>
+<Fragment slot="lead">Mailflare es una alternativa de código abierto a Google Workspace que se instala en tu propia cuenta.</Fragment>
+<h2 id="que"><span class="n">1</span>Qué es</h2>
+<p>Trae correo con tu dominio, calendario, página de reservas, drive y un asistente de IA que busca correos y redacta respuestas. También se puede conectar con otras herramientas de IA por MCP. Es código abierto (licencia AGPL-3.0) y el 8 de diciembre de 2026 tenía más de 8.800 estrellas en GitHub.</p>
+<p><a href="https://github.com/hieunc229/mailflare" target="_blank" rel="noopener noreferrer">Repositorio en GitHub →</a></p>
+<h2 id="antes"><span class="n">2</span>Antes de empezar</h2>
+<ul><li>Un dominio propio, ya agregado a tu cuenta de Cloudflare.</li><li>Claude Code (u otro agente con acceso a la terminal).</li><li>Una cuenta de Resend para enviar.</li></ul>
+<div class="note"><div><b>Cuidado:</b> al conectar un dominio, el correo que hoy recibís en él puede empezar a llegar a Mailflare. Probá primero con un dominio que no uses.</div></div>
+<h2 id="instalar"><span class="n">3</span>Instalarlo con Claude Code</h2>
+<p>Copiá este pedido, basado en el que publica el propio proyecto:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{instalar}</code></pre></div>
+<p>Los permisos exactos de cada token están en la <a href="https://github.com/hieunc229/mailflare/blob/main/docs/deploy-cloudflare.md" target="_blank" rel="noopener noreferrer">guía de despliegue</a>. Dan acceso a tu DNS y a tu correo: no los pegues en un chat ni los compartas.</p>
+<h2 id="usar"><span class="n">4</span>Dominio, buzón y correos viejos</h2>
+<ol class="steps"><li><div><b>Abrí la app en /setup</b> y creá tu cuenta de administrador.</div></li><li><div><b>Agregá tu dominio</b> de la misma cuenta de Cloudflare.</div></li><li><div><b>Creá tu primer buzón</b> y mandale un correo de prueba.</div></li><li><div><b>Traé tus correos viejos:</b> admite IMAP, Google Takeout, .eml y .mbox. <a href="https://github.com/hieunc229/mailflare/blob/main/docs/import.md" target="_blank" rel="noopener noreferrer">Cómo importar →</a></div></li></ol>
+<h2 id="costos"><span class="n">5</span>Cuánto cuesta</h2>
+<table><thead><tr><th>Tarea</th><th>Servicio</th><th>Precio</th></tr></thead><tbody>
+<tr><td>Recibir</td><td>Cloudflare Email Routing</td><td>Gratis</td></tr>
+<tr><td>Enviar</td><td>Resend</td><td>Plan gratis: 3.000 al mes (100 al día)</td></tr>
+<tr><td>Enviar</td><td>Cloudflare Email Sending</td><td>Requiere plan de 5 USD al mes</td></tr>
+<tr><td>Dominio</td><td>Tu proveedor</td><td>Lo pagás aparte</td></tr>
+</tbody></table>
+<p>Los precios y límites cambian: revisá la página de cada servicio antes de decidir.</p>
+<h2 id="dudas"><span class="n">6</span>Preguntas frecuentes</h2>
+<details><summary>¿Puedo dejar Google Workspace hoy?</summary><div><p>Probalo antes en paralelo. Al administrarlo vos, también te tocan las actualizaciones, las copias de seguridad y que los correos no caigan en spam.</p></div></details>
+<details><summary>¿Hay una versión sin instalar nada?</summary><div><p>El proyecto ofrece un servicio alojado en <a href="https://mailflare.co" target="_blank" rel="noopener noreferrer">mailflare.co</a>. Revisá sus condiciones y precios.</p></div></details>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
