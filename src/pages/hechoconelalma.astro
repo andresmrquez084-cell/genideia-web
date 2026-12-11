@@ -9,7 +9,7 @@ import d from '../data/hechoconelalma.json';
 
 // El lanzamiento se arma solo si está activo y no pasó su cierre al momento del build.
 // Como la página es estática, un script inline además lo saca en el navegador cuando vence (sin redeploy).
-const L = d.lanzamiento as typeof d.lanzamiento & { cierre?: string; imagen?: string; imagenAlt?: string; botonSecundario?: string; urlSecundario?: string; eventos?: { principal?: string; secundario?: string } };
+const L = d.lanzamiento as typeof d.lanzamiento & { modoCampana?: string; cierre?: string; imagen?: string; imagenAlt?: string; botonSecundario?: string; urlSecundario?: string; eventos?: { principal?: string; secundario?: string } };
 const lanzamientoVisible = L.activo && (!L.cierre || Date.now() < Date.parse(L.cierre));
 
 const waUrl = (msg: string) => `https://wa.me/${d.redes.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -46,6 +46,15 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', pixelId);
       fbq('track', 'PageView');
+    </script>
+  )}
+  {lanzamientoVisible && L.modoCampana && (
+    <script is:inline define:vars={{ campana: L.modoCampana, cierre: L.cierre ?? '' }}>
+      // Modo campaña: quien llega desde el anuncio ve solo el sorteo (sin el resto de los accesos).
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get('utm_campaign') === campana && (!cierre || Date.now() < Date.parse(cierre))) document.documentElement.classList.add('modo-campana');
+      } catch (e) {}
     </script>
   )}
   <link rel="icon" type="image/png" href="/hechoconelalma/icono.png" />
@@ -131,6 +140,10 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
     .lanzamiento .lz-botones a.secundario { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px rgba(74,70,37,0.55); }
     .lanzamiento .lz-botones a.secundario:hover { background: rgba(74,70,37,0.08); }
     .lanzamiento .lz-botones a:focus-visible { outline: 2px solid #B37E2C; outline-offset: 3px; }
+
+    /* ── Modo campaña: solo el sorteo ── */
+    .modo-campana .accesos, .modo-campana .pie { display: none; }
+    .modo-campana .lanzamiento { margin-bottom: 28px; }
 
     /* ── Accesos ───────────────────────────── */
     .accesos { display: grid; gap: 11px; }
