@@ -12,13 +12,20 @@
     "texto": "Descubrí piezas, artistas e historias\ncreadas en Uruguay."
   },
 
+  "_lanzamiento": "Bloque destacado arriba de todo. Se apaga SOLO cuando pasa la fecha de 'cierre' (hora de Uruguay), aunque 'activo' siga en true. Los clics de los dos botones se registran como eventos (ver 'eventos').",
   "lanzamiento": {
-    "activo": false,
-    "etiqueta": "Novedad · Lanzamiento",
-    "titulo": "[Nombre de la acción]",
-    "texto": "",
-    "boton": "Participar",
-    "url": "https://wa.me/59894743435?text=Hola!%20Quiero%20participar."
+    "activo": true,
+    "etiqueta": "Sorteo · Cierra el 20 de diciembre",
+    "titulo": "Sorteo del mate artesanal",
+    "texto": "Un mate hecho a mano en Uruguay. Participá desde nuestra publicación de Instagram antes del 20 de diciembre de 2026.",
+    "imagen": "/hechoconelalma/sorteo-mate.webp",
+    "imagenAlt": "Mate artesanal de madera con virola de alpaca labrada",
+    "cierre": "2026-12-20T23:59:59-03:00",
+    "boton": "Participar del sorteo",
+    "url": "https://www.instagram.com/p/DgkI3c_nxIt/",
+    "botonSecundario": "Descubrir otras piezas",
+    "urlSecundario": "https://www.hechoconelalma.shop/?utm_source=meta&utm_medium=paid&utm_campaign=sorteo-mate-2026&utm_content=landing-links#galeria",
+    "eventos": { "principal": "sorteo_participar", "secundario": "sorteo_descubrir_piezas" }
   },
 
   "accesos": [
@@ -66,7 +73,7 @@
     "instagram": "https://www.instagram.com/hechoconelalma.uy",
     "facebook": "",
     "youtube": "",
-    "whatsapp": "59894743435"
+    "whatsapp": "59892391032"
   },
 
   "cierre": "Más que objetos,\nhistorias que nos conectan."

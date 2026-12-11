@@ -1,11 +1,16 @@
 ---
 // Link-in-bio de Hecho con el Alma (cliente). Destino del link del perfil de Instagram:
 // la persona elige qué quiere hacer y la mandamos al lugar correcto.
-// Orden: marca → [lanzamiento, oculto hasta activarlo] → piezas → artistas → historias → registro → redes.
+// Orden: marca → [lanzamiento: se ve con activo=true y hasta la fecha de cierre] → piezas → artistas → historias → registro → redes.
 // ⚠️ TODO EL TEXTO Y LOS LINKS viven en src/data/hechoconelalma.json — editar ese archivo, NO este.
 // Autocontenida a propósito (su propio <html>, sin global.css): usa la marca del cliente, no la de GENIDEIA.
 // Imágenes en public/hechoconelalma/ (escena de fondo, logo y fotos de las tarjetas).
 import d from '../data/hechoconelalma.json';
+
+// El lanzamiento se arma solo si está activo y no pasó su cierre al momento del build.
+// Como la página es estática, un script inline además lo saca en el navegador cuando vence (sin redeploy).
+const L = d.lanzamiento as typeof d.lanzamiento & { cierre?: string; imagen?: string; imagenAlt?: string; botonSecundario?: string; urlSecundario?: string; eventos?: { principal?: string; secundario?: string } };
+const lanzamientoVisible = L.activo && (!L.cierre || Date.now() < Date.parse(L.cierre));
 
 const waUrl = (msg: string) => `https://wa.me/${d.redes.whatsapp}?text=${encodeURIComponent(msg)}`;
 
@@ -35,6 +40,7 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
   <link rel="apple-touch-icon" href="/hechoconelalma/icono.png" />
   <link rel="preload" as="image" href="/hechoconelalma/escena.webp" />
   <link rel="preload" as="image" href="/hechoconelalma/logo.webp" />
+  {lanzamientoVisible && L.imagen && <link rel="preload" as="image" href={L.imagen} fetchpriority="high" />}
   <link rel="preload" as="font" type="font/woff2" href="/hechoconelalma/fuentes/cinzel.woff2" crossorigin />
   <style>
     /* Fuentes alojadas en el sitio (Google Fonts, subset latin; Cormorant y Jost son variables). */
@@ -104,6 +110,15 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
     .lanzamiento h2 { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; line-height: 1.05; }
     .lanzamiento p { font-size: 0.9rem; color: var(--tinta-suave); margin-top: 8px; }
     .lanzamiento a { display: inline-block; margin-top: 16px; padding: 12px 30px; border-radius: 999px; background: var(--oliva); color: var(--crema); font-weight: 400; letter-spacing: 0.08em; font-size: 0.9rem; }
+    .lanzamiento.con-foto { padding: 0 0 20px; overflow: hidden; }
+    .lanzamiento .lz-foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; margin-bottom: 14px; }
+    .lanzamiento.con-foto small, .lanzamiento.con-foto h2, .lanzamiento.con-foto p { padding-inline: 20px; }
+    .lanzamiento .lz-botones { display: grid; gap: 10px; padding-inline: 20px; margin-top: 16px; }
+    .lanzamiento .lz-botones a { display: block; margin-top: 0; padding: 15px 20px; font-size: 0.95rem; transition: background .2s; }
+    .lanzamiento .lz-botones a:hover { background: #3A371C; }
+    .lanzamiento .lz-botones a.secundario { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px rgba(74,70,37,0.55); }
+    .lanzamiento .lz-botones a.secundario:hover { background: rgba(74,70,37,0.08); }
+    .lanzamiento .lz-botones a:focus-visible { outline: 2px solid #B37E2C; outline-offset: 3px; }
 
     /* ── Accesos ───────────────────────────── */
     .accesos { display: grid; gap: 11px; }
@@ -206,13 +221,27 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
       <p class="texto entra" style="--i:3">{d.marca.texto}</p>
     </header>
 
-    {d.lanzamiento.activo && (
-      <section class="lanzamiento entra" style="--i:4" aria-label="Lanzamiento">
-        <small>{d.lanzamiento.etiqueta}</small>
-        <h2>{d.lanzamiento.titulo}</h2>
-        {d.lanzamiento.texto && <p>{d.lanzamiento.texto}</p>}
-        <a href={d.lanzamiento.url} target="_blank" rel="noopener">{d.lanzamiento.boton}</a>
+    {lanzamientoVisible && (
+      <section class={`lanzamiento entra${L.imagen ? ' con-foto' : ''}`} style="--i:4" aria-label={L.titulo} id="lanzamiento" data-cierre={L.cierre}>
+        {L.imagen && <img class="lz-foto" src={L.imagen} alt={L.imagenAlt ?? ''} width="800" height="640" fetchpriority="high" decoding="async" />}
+        <small>{L.etiqueta}</small>
+        <h2>{L.titulo}</h2>
+        {L.texto && <p>{L.texto}</p>}
+        <div class="lz-botones">
+          <a href={L.url} target="_blank" rel="noopener" data-evento={L.eventos?.principal}>{L.boton}</a>
+          {L.botonSecundario && L.urlSecundario && (
+            <a class="secundario" href={L.urlSecundario} target="_blank" rel="noopener" data-evento={L.eventos?.secundario}>{L.botonSecundario}</a>
+          )}
+        </div>
       </section>
+    )}
+    {lanzamientoVisible && L.cierre && (
+      <script is:inline>
+        (function () {
+          var s = document.getElementById('lanzamiento');
+          if (s && Date.now() >= Date.parse(s.dataset.cierre)) s.remove();
+        })();
+      </script>
     )}
 
     <nav class="accesos" aria-label="¿Qué querés hacer?">
@@ -290,6 +319,23 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
   </main>
 
   <script>
+    // Medición: cada clic con data-evento (y la vista del bloque del sorteo) se manda a la herramienta
+    // que esté instalada: Vercel Web Analytics (va), Google Tag Manager/GA4 (dataLayer/gtag) o Pixel de Meta (fbq).
+    // Si no hay ninguna, no pasa nada (no rompe la página).
+    type W = Window & { va?: (...a: unknown[]) => void; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
+    const w = window as W;
+    const track = (evento: string, data: Record<string, string> = {}) => {
+      const datos = { pagina: 'links-hechoconelalma', ...data };
+      try { w.va?.('event', { name: evento, data: datos }); } catch {}
+      try { (w.dataLayer ??= []).push({ event: evento, ...datos }); } catch {}
+      try { w.gtag?.('event', evento, datos); } catch {}
+      try { w.fbq?.('trackCustom', evento, datos); } catch {}
+    };
+    document.querySelectorAll<HTMLAnchorElement>('a[data-evento]').forEach((a) => {
+      a.addEventListener('click', () => track(a.dataset.evento!, { destino: a.href }));
+    });
+    if (document.getElementById('lanzamiento')) track('sorteo_visto');
+
     const btn = document.getElementById('registro-btn')!;
     const form = document.getElementById('registro-form') as HTMLFormElement;
     btn.addEventListener('click', () => {
