@@ -27,7 +27,9 @@
     "url": "https://www.instagram.com/p/DgkI3c_nxIt/",
     "botonSecundario": "Descubrir otras piezas",
     "urlSecundario": "https://www.hechoconelalma.shop/?utm_source=meta&utm_medium=paid&utm_campaign=sorteo-mate-2026&utm_content=landing-links#galeria",
-    "eventos": { "principal": "sorteo_participar", "secundario": "sorteo_descubrir_piezas" }
+    "eventos": { "principal": "sorteo_participar", "secundario": "sorteo_descubrir_piezas" },
+    "_modoCampana": "Si la URL trae utm_campaign igual a este valor (link del anuncio) y el sorteo sigue vigente, la página muestra SOLO el bloque del sorteo. Desde la bio se ve todo.",
+    "modoCampana": "sorteo-mate-2026"
   },
 
   "accesos": [

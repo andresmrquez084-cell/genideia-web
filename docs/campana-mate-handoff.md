@@ -1,6 +1,6 @@
 # Handoff — Campaña del sorteo del mate (Hecho con el Alma)
 
-Verificado el 10/12/2026 por Claude Code. Este archivo documenta los recursos que usa el anuncio. **No** contiene credenciales.
+Verificado el 10/12/2026 por Claude Code; modo campaña agregado y verificado el 11/12/2026. Este archivo documenta los recursos que usa el anuncio. **No** contiene credenciales.
 
 Campaña ya creada en Meta Ads por ChatGPT, en pausa. No se modificó:
 - Campaña `120250522478750423`
@@ -14,7 +14,9 @@ Campaña ya creada en Meta Ads por ChatGPT, en pausa. No se modificó:
 - `https://links.hechoconelalma.shop` redirige a `/hechoconelalma` (HTTP 200).
 - Bloque del sorteo arriba de todo: foto del mate, «Sorteo del mate artesanal», cierre el 20/12/2026.
 - El bloque se oculta solo el 20/12/2026 a las 23:59 (hora de Uruguay). El anuncio termina antes, el 19/12.
-- Se conservan los demás accesos: piezas, artistas, historias, registro, Instagram y WhatsApp de la marca (+598 92 391 032).
+- **Modo campaña (11/12/2026):** si la URL trae `utm_campaign=sorteo-mate-2026` y el sorteo sigue vigente, la página muestra **solo** el bloque del sorteo con sus dos botones («Participar del sorteo» y «Descubrir otras piezas»). Así la persona que viene del anuncio no se distrae.
+  - **El link del anuncio debe incluir `utm_campaign=sorteo-mate-2026`**. Los demás UTM pueden variar.
+  - Sin ese parámetro (por ejemplo, desde la bio de Instagram) se ve la página completa: piezas, artistas, historias, registro, Instagram y WhatsApp de la marca (+598 92 391 032).
 - Código: `src/pages/hechoconelalma.astro`. Textos y links: `src/data/hechoconelalma.json`.
 
 ## 2. Foto del mate para el anuncio
