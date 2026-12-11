@@ -4,7 +4,9 @@
   "seo": {
     "titulo": "Hecho con el Alma — Arte y artesanía uruguaya",
     "descripcion": "Descubrí piezas, artistas e historias creadas en Uruguay.",
-    "imagen": "https://genideiacompany.com/hechoconelalma/og.jpg"
+    "imagen": "https://genideiacompany.com/hechoconelalma/og.jpg",
+    "_pixelMeta": "ID del Pixel/conjunto de datos de Meta del portafolio Hecho con el Alma. Vacío = no se carga el Pixel.",
+    "pixelMeta": "1638346774143215"
   },
 
   "marca": {
