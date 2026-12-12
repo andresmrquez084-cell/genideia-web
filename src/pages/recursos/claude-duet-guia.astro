@@ -1,0 +1,61 @@
+---
+// Lead magnet · palabra clave ManyChat: DUET (reel de Agustín "Claude Duet", 12/12/2026)
+// URL pública: /recursos/claude-duet-guia · molde RecursoPremium.
+// Datos verificados el 12/12/2026 en claude.com/resources/articles/claude-duet (actualización del 10/12).
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [{id:'que',label:'Qué es'},{id:'antes',label:'Antes de empezar'},{id:'arrancar',label:'Arrancar en 5 pasos'},{id:'pedidos',label:'Pedidos para copiar'},{id:'control',label:'Control y seguridad'},{id:'dudas',label:'Preguntas frecuentes'}];
+const pedidos = [
+  ['Resumen de la mañana', 'Cada mañana mandame un resumen corto con lo urgente de mi correo y mi agenda. Primero lo que tiene vencimiento hoy.'],
+  ['Cobros atrasados', 'Revisá mis facturas impagas y prepará un borrador de recordatorio amable para cada una. No envíes nada sin que yo lo apruebe.'],
+  ['Tablero del negocio', 'Armá un tablero con las ventas del mes, los clientes nuevos y lo que falta cobrar. Decime de qué app sacás cada número.'],
+  ['Choques de agenda', 'Avisame cuando dos reuniones se superpongan y proponeme un horario libre. No muevas nada sin preguntarme.'],
+  ['Menos avisos', 'Escribime solo si hay algo que vence hoy o un cliente esperando respuesta hace más de un día.'],
+];
+---
+<RecursoPremium titulo="Claude Duet: cómo arrancar" descripcion="Guía paso a paso para configurar Claude Duet, con pedidos listos para copiar y reglas de control." tipo="Guía" barLabel="Guía de Claude Duet" palabraClave="DUET" chips={['Claude Duet','Paso a paso','Pedidos para copiar']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Claude Duet <em>desde cero</em></Fragment>
+<Fragment slot="lead">La app de Claude que trabaja por su cuenta y te avisa cuando algo te necesita.</Fragment>
+<h2 id="que"><span class="n">1</span>Qué es</h2>
+<p>Es una app aparte del Claude de siempre. Le pedís una tarea y la sigue en su propia computadora en la nube, con su navegador, aunque tengas el celular o la compu apagados.</p>
+<ul>
+  <li>Cada mañana te manda un resumen de lo importante.</li>
+  <li>Revisa tus apps conectadas cada pocas horas.</li>
+  <li>Usa la memoria, las skills y las conexiones que ya tenés en Claude.</li>
+</ul>
+<h2 id="antes"><span class="n">2</span>Antes de empezar</h2>
+<ul>
+  <li><b>Plan:</b> viene incluido en Pro, Max, Ultra y Team. No está en el plan gratis.</li>
+  <li><b>Países:</b> más de 150. Todavía no en la Unión Europea ni el resto del Espacio Económico Europeo, Reino Unido o Suiza.</li>
+  <li><b>Límites:</b> gasta del mismo cupo que tu Claude, incluidas las revisiones en segundo plano.</li>
+</ul>
+<h2 id="arrancar"><span class="n">3</span>Arrancar en 5 pasos</h2>
+<ol class="steps">
+  <li><div><b>Abrí la app de Claude Duet</b> (iPhone o Android) o entrá desde <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener noreferrer">claude.com/product/claude-duet</a>.</div></li>
+  <li><div><b>Iniciá sesión</b> con tu misma cuenta de Claude.</div></li>
+  <li><div><b>Conectá una o dos apps</b> para empezar, por ejemplo correo y calendario.</div></li>
+  <li><div><b>Pedile el resumen de la mañana</b> y decile qué querés que te avise.</div></li>
+  <li><div><b>Revisá una semana</b> lo que hace antes de sumar más apps.</div></li>
+</ol>
+<h2 id="pedidos"><span class="n">4</span>Pedidos para copiar</h2>
+{pedidos.map(([n, p]) => (<><h3>{n}</h3><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p}</code></pre></div></>))}
+<h2 id="control"><span class="n">5</span>Control y seguridad</h2>
+<ul>
+  <li>Te consulta antes de acciones importantes, como enviar un correo o comprar.</li>
+  <li><b>No siempre pregunta</b>: por ejemplo, cuando corre una tarea que vos programaste. Revisá bien qué programás.</li>
+  <li>No opera inversiones ni mueve plata entre cuentas, aunque se lo apruebes.</li>
+  <li>Podés ver su navegador, tomar el control y desconectar cualquier app.</li>
+</ul>
+<div class="note"><div><b>Importante:</b> puede entender mal un correo o la urgencia de algo. Revisá los borradores antes de enviarlos.</div></div>
+<h2 id="dudas"><span class="n">6</span>Preguntas frecuentes</h2>
+<details><summary>¿Hay lista de espera?</summary><div><p>No. Se quitó el 10 de diciembre de 2026.</p></div></details>
+<details><summary>¿Tengo que dejar la compu prendida?</summary><div><p>No. Trabaja en su propia computadora en la nube.</p></div></details>
+<details><summary>¿Se paga aparte?</summary><div><p>No, viene con los planes pagos. Mirá precios al día en <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">claude.com/pricing</a>.</p></div></details>
+<p><a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener noreferrer">Anuncio oficial →</a></p>
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
+<style is:global>
+  pre.code, pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
