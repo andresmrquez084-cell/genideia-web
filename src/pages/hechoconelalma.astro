@@ -141,8 +141,11 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
     .lanzamiento .lz-botones a.secundario:hover { background: rgba(74,70,37,0.08); }
     .lanzamiento .lz-botones a:focus-visible { outline: 2px solid #B37E2C; outline-offset: 3px; }
 
+    /* Obra en venta: la foto es vertical, se muestra entera. */
+    .lanzamiento.venta .lz-foto { aspect-ratio: 4 / 3; object-fit: contain; background: #E9DFCD; }
+
     /* ── Modo campaña: solo el sorteo ── */
-    .modo-campana .accesos, .modo-campana .pie { display: none; }
+    .modo-campana .accesos, .modo-campana .pie, .modo-campana .venta { display: none; }
     .modo-campana .lanzamiento { margin-bottom: 28px; }
 
     /* ── Accesos ───────────────────────────── */
@@ -246,6 +249,18 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
       <p class="bajada entra" style="--i:2">{d.marca.bajada}</p>
       <p class="texto entra" style="--i:3">{d.marca.texto}</p>
     </header>
+
+    {d.venta.activo && (
+      <section class="lanzamiento venta con-foto entra" style="--i:4" aria-label={d.venta.titulo}>
+        <img class="lz-foto" src={d.venta.imagen} alt={d.venta.imagenAlt} width="605" height="756" decoding="async" />
+        <small>{d.venta.etiqueta}</small>
+        <h2>{d.venta.titulo}</h2>
+        <p>{d.venta.texto}</p>
+        <div class="lz-botones">
+          <a href={d.venta.url} data-evento={d.venta.evento}>{d.venta.boton}</a>
+        </div>
+      </section>
+    )}
 
     {lanzamientoVisible && (
       <section class={`lanzamiento entra${L.imagen ? ' con-foto' : ''}`} style="--i:4" aria-label={L.titulo} id="lanzamiento" data-cierre={L.cierre}>
