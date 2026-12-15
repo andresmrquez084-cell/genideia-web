@@ -285,6 +285,7 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
       </script>
     )}
 
+    {!d.soloEventos && (
     <nav class="accesos" aria-label="¿Qué querés hacer?">
       {d.accesos.map((a, i) => (
         <a class={`acceso ${a.id} entra`} style={`--i:${i + 4}`} href={a.url} target="_blank" rel="noopener">
@@ -324,6 +325,7 @@ const flecha = '<path d="m9.5 6 6 6-6 6"/>';
         </form>
       </div>
     </nav>
+    )}
 
     <footer class="pie entra" style={`--i:${d.accesos.length + 5}`}>
       <div class="linea"></div>
