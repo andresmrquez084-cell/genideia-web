@@ -14,6 +14,19 @@
     "texto": "Descubrí piezas, artistas e historias\ncreadas en Uruguay."
   },
 
+  "_venta": "Obra en venta (no es sorteo). Va arriba de todo. Se apaga con activo=false. No se muestra a quien llega desde el anuncio del sorteo.",
+  "venta": {
+    "activo": true,
+    "etiqueta": "En venta · Blanquillo, Uruguay",
+    "titulo": "La réplica del pesebre que llegó al Papa",
+    "texto": "La réplica de Rosana Martínez. Hay una sola. (En la foto, el original.)",
+    "imagen": "/hechoconelalma/pesebre.jpg",
+    "imagenAlt": "Pesebre original de Blanquillo obsequiado al Papa; en venta su réplica",
+    "boton": "Conocer el pesebre",
+    "url": "https://www.hechoconelalma.shop/pesebre/?utm_source=instagram&utm_medium=bio&utm_campaign=pesebre-blanquillo-2026-12&utm_content=links",
+    "evento": "pesebre_conocer"
+  },
+
   "_lanzamiento": "Bloque destacado arriba de todo. Se apaga SOLO cuando pasa la fecha de 'cierre' (hora de Uruguay), aunque 'activo' siga en true. Los clics de los dos botones se registran como eventos (ver 'eventos').",
   "lanzamiento": {
     "activo": true,
