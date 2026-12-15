@@ -15,6 +15,8 @@
   },
 
   "_venta": "Obra en venta (no es sorteo). Va arriba de todo. Se apaga con activo=false. No se muestra a quien llega desde el anuncio del sorteo.",
+  "_soloEventos": "true = el link solo muestra los eventos de diciembre (pesebre y sorteo) y oculta piezas, artistas, historias y registro. Pasar a false para volver a mostrar todo.",
+  "soloEventos": true,
   "venta": {
     "activo": true,
     "etiqueta": "En venta · Blanquillo, Uruguay",
