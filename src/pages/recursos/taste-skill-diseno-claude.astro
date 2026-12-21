@@ -8,6 +8,12 @@ const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
 const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
 const indice = [
 {id:'idea',label:'Qué es Taste Skill'},{id:'preparar',label:'Antes de empezar'},{id:'instalar',label:'Paso 1 · Instalala'},{id:'nueva',label:'Paso 2 · Web nueva'},{id:'revisar',label:'Paso 3 · Revisar una web'},{id:'habito',label:'Paso 4 · El hábito'},{id:'dudas',label:'Preguntas frecuentes'}];
+const pFacil = `Quiero instalar la skill Taste Skill (design-taste-frontend) del repositorio oficial github.com/Leonxlnx/taste-skill.
+Antes de instalar nada:
+1. Revisá que tenga Node 22 o más nuevo y Chrome, Edge o Chromium, y decime qué falta.
+2. Mostrame el comando exacto que vas a correr y esperá mi OK.
+Después instalala para Claude Code, y avisame si tengo que reiniciar la sesión.
+Cuando termine, confirmame que quedó instalada y probala con un ejemplo corto.`;
 const instalarNpx = `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`;
 const plugin1 = `/plugin marketplace add Leonxlnx/taste-skill`;
 const plugin2 = `/plugin install taste-skill@taste-skill`;
@@ -37,7 +43,11 @@ Después mostrame el antes y el después.`;
 <h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
 <ul class="check"><li><div><b>Claude Code</b>Esta guía usa ese agente; la skill también tiene versión para otros.</div></li><li><div><b>Node 22 o más nuevo</b>Lo necesitan las herramientas de la skill.</div></li><li><div><b>Chrome, Edge o Chromium</b>Es el navegador con el que revisa la página.</div></li><li><div><b>Sin cuenta ni API key</b>No pide registrarte en nada.</div></li></ul>
 
-<h2 id="instalar"><span class="n">3</span>Paso 1 · Instalala</h2>
+<h2 id="instalar"><span class="n">3</span>Paso 1 · Instalala (sin saber de terminal)</h2>
+<p><b>Camino fácil.</b> Abrí Claude Code (o la pestaña Code de la app de Claude) en tu proyecto y pegale esto. Él revisa los requisitos, te muestra el comando y la instala por vos:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pFacil}</code></pre></div>
+<div class="note ok"><div>No tenés que tocar la terminal: Claude corre el comando y te cuenta qué pasó. Fijate solo que el comando que te muestre apunte a <b>Leonxlnx/taste-skill</b> antes de darle el OK.</div></div>
+<p>Si preferís hacerlo a mano, tenés estas dos opciones:</p>
 <p><b>Opción A.</b> Desde la terminal, dentro de tu proyecto. Cuando te pregunte el agente, elegí Claude Code.</p>
 <div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{instalarNpx}</code></pre></div>
 <p><b>Opción B.</b> Como plugin, dentro de Claude Code (una línea por vez):</p>
