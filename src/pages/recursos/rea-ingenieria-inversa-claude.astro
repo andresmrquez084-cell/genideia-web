@@ -1,0 +1,77 @@
+---
+// Lead magnet · palabra clave ManyChat: REA (reel de Agustín "REA", 21/12/2026)
+// URL pública: /recursos/rea-ingenieria-inversa-claude · molde RecursoPremium.
+// Fuente: repo oficial github.com/morluto/rea (licencia MIT), README y docs/getting-started, versión 7.1.0, verificado el 21/12/2026.
+// Nombre: REA = Reverse Engineer Anything. Instalar solo desde el repo oficial, rea.tools o el paquete npm rea-agents.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'Qué es REA'},{id:'preparar',label:'Antes de empezar'},{id:'instalar',label:'Paso 1 · Instalala'},{id:'investigar',label:'Paso 2 · Investigá una función'},{id:'construir',label:'Paso 3 · Armá la tuya'},{id:'verificar',label:'Paso 4 · Verificá'},{id:'limites',label:'Límites y uso responsable'},{id:'dudas',label:'Preguntas frecuentes'}];
+const pFacil = `Quiero instalar REA (Reverse Engineer Anything) del repositorio oficial github.com/morluto/rea, con la guía de rea.tools/get-started.
+Antes de instalar nada:
+1. Revisá si tengo una versión de Node compatible y decime qué falta.
+2. Mostrame el plan de instalación y el comando exacto que vas a correr, y esperá mi OK.
+Después ejecutá la instalación, avisame qué agentes se configuraron y si tengo que reiniciar la sesión.
+Cuando termine, confirmame que REA quedó disponible y proponeme una primera investigación corta para probarlo.`;
+const manual = `npx rea-agents setup`;
+const p1 = `Usá REA para investigar cómo funciona esta función: [DESCRIBÍ LA FUNCIÓN QUE VISTE].
+Dónde la vi: [APP INSTALADA / PÁGINA WEB / ARCHIVO O GRABACIÓN QUE TENGO EN MI COMPUTADORA].
+Mi pregunta concreta: [POR EJEMPLO: ¿QUÉ SE ENVÍA CUANDO LA USO Y QUÉ PARTE RESPONDE?]
+Mostrame lo que encuentres paso a paso: qué entra, qué sale, qué parte responde y qué está conectado con qué.
+Citá la evidencia de cada hallazgo y decime qué quedó sin confirmar.`;
+const p2 = `Con lo que encontraste, quiero resolver algo parecido en mi proyecto: [DESCRIBÍ TU PROYECTO Y LO QUE NECESITÁS].
+No copies código de la app que analizaste. Reimplementá la idea con tu propio código, a partir del comportamiento que observaste.
+Antes de escribir código, mostrame un plan por pasos y esperá mi OK.`;
+const p3 = `Revisá lo que armaste contra lo que observaste en la investigación.
+Listame en una tabla: qué se comporta igual, qué es distinto y qué no pude comprobar.
+Corregí solo lo que sea un error mío, no lo que sea una diferencia a propósito.`;
+---
+<RecursoPremium titulo="REA: cómo investigar una función de una app con Claude" descripcion="Cómo instalar REA, los prompts para que Claude investigue cómo funciona una función que viste, y cómo armar tu propia versión sin empezar de cero." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="REA" chips={['Gratis · MIT','Claude Code','Prompts listos','4 pasos']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">REA: cómo investigar <em>una función de una app</em> con Claude</Fragment>
+<Fragment slot="lead">Viste una función buenísima en una app y querés saber cómo hicieron eso. REA (Reverse Engineer Anything) le da a Claude la forma de mirar por dentro: qué entra, qué sale, qué parte responde y qué está conectado con qué. Después podés pedirle algo parecido para tu proyecto, sin arrancar desde cero.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>Qué es REA</h2>
+<p>Es un proyecto de código abierto (licencia MIT) que se conecta a tu agente de código, como Claude Code. Según su repositorio oficial, el agente puede inspeccionar software <b>en tu computadora</b>, explicar cómo funciona una función, <b>mostrar la evidencia</b> y ayudarte a armar una versión para tu proyecto.</p>
+<div class="grid2"><div class="mini"><b>Sin REA</b><p>Ves la función, te quedás con la duda y empezás a inventar cómo podría funcionar.</p></div><div class="mini"><b>Con REA</b><p>Claude investiga, te muestra lo que encontró con su evidencia y arrancás entendiendo cómo se resolvió.</p></div></div>
+<ul class="check"><li><div><b>Qué puede mirar</b>Apps de escritorio, sitios web, apps de Android, programas compilados y capturas de actividad de red guardadas, entre otros.</div></li><li><div><b>Qué te devuelve</b>Funciones, relaciones entre módulos o pedidos de red, junto con los límites de lo que examinó.</div></li><li><div><b>Cómo se usa</b>Le pedís la investigación a tu agente; él elige las herramientas, lee los resultados y decide qué mirar después.</div></li></ul>
+<div class="note warn"><div>Hay otros repositorios con nombres parecidos a REA. Usá solo el oficial: <b>github.com/morluto/rea</b>, rea.tools o el paquete npm <b>rea-agents</b>.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude Code</b>O el agente de código que uses. REA funciona con varios.</div></li><li><div><b>Node.js reciente</b>El repositorio pide Node 22, 24 o 26 en versiones puntuales. Claude te dice si tu versión sirve (paso 1).</div></li><li><div><b>Algo para investigar que sea tuyo o que te dejen analizar</b>Una app instalada en tu compu, una página web, un archivo o una grabación.</div></li></ul>
+
+<h2 id="instalar"><span class="n">3</span>Paso 1 · Instalala (sin saber de terminal)</h2>
+<p><b>Camino fácil.</b> Abrí Claude Code (o la pestaña Code de la app de Claude) y pegale esto. Él revisa los requisitos, te muestra el plan y la instala por vos:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pFacil}</code></pre></div>
+<div class="note ok"><div>Claude te va a mostrar el comando antes de correrlo. Fijate que apunte al repositorio oficial <b>morluto/rea</b> (o al paquete <b>rea-agents</b>) antes de darle el OK. Cuando termine, reiniciá la sesión del agente.</div></div>
+<p>Si preferís hacerlo a mano, desde una carpeta de confianza (fuera del proyecto que vas a analizar):</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{manual}</code></pre></div>
+<p>Elegís tu agente, revisás los cambios que propone y los aprobás. Antes de modificar la configuración, la instalación hace una copia de seguridad. Si usás Claude Desktop, cerralo por completo antes de aprobar.</p>
+
+<h2 id="investigar"><span class="n">4</span>Paso 2 · Investigá la función</h2>
+<p>Cuanto más específica sea la pregunta, mejor. «Qué módulo envía este pedido» funciona mejor que «explicame esta app».</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+<div class="note ok"><div>Pedirle la evidencia y lo que quedó sin confirmar es lo que separa una investigación de una suposición.</div></div>
+
+<h2 id="construir"><span class="n">5</span>Paso 3 · Armá la tuya</h2>
+<p>Acá cambia el punto de partida: ya no empezás de cero, empezás entendiendo cómo alguien más resolvió ese problema. No es copiar una app: es entender qué pasa adentro y construir tu propia versión.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+
+<h2 id="verificar"><span class="n">6</span>Paso 4 · Verificá</h2>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<ol class="steps"><li><div><b>Preguntá concreto.</b> Una función, una pregunta.</div></li><li><div><b>Pedí evidencia.</b> Cada hallazgo con su fuente.</div></li><li><div><b>Construí con tu propio código.</b> Sobre lo que observaste.</div></li><li><div><b>Compará.</b> Tu versión contra lo observado.</div></li></ol>
+
+<h2 id="limites"><span class="n">7</span>Límites y uso responsable</h2>
+<ul class="check"><li><div><b>Analizá solo lo que puedas</b>Software tuyo, o que tengas permiso de analizar. Revisá los términos de uso de cada app o servicio antes de investigarlo.</div></li><li><div><b>No copies código ajeno</b>Entender cómo funciona algo no te da derecho a copiarlo. Reimplementá la idea con tu propio código.</div></li><li><div><b>Tus datos quedan en tu compu</b>REA analiza de forma local lo que tengas en tu máquina. Igual, evitá analizar material con información privada de otras personas.</div></li></ul>
+
+<h2 id="dudas"><span class="n">8</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Es gratis?</summary><div><p>Sí. Es de código abierto con licencia MIT. Vos pagás solo tu plan de Claude.</p></div></details>
+<details><summary>¿Necesito saber programar?</summary><div><p>Ayuda, pero con el camino fácil Claude hace la instalación y te explica lo que encuentra. Para armar tu versión conviene entender un poco de tu proyecto.</p></div></details>
+<details><summary>¿Funciona con cualquier app?</summary><div><p>Cubre varios tipos (escritorio, web, Android, programas compilados y capturas de red). Qué tan profundo llega depende del tipo de app y de las herramientas que tengas instaladas. La documentación oficial detalla los requisitos de cada caso.</p></div></details>
+<details><summary>Me pide una herramienta extra para analizar un programa compilado</summary><div><p>Para el análisis profundo de programas compilados, REA usa una herramienta aparte (por ejemplo Hopper o Ghidra). La instalación te pregunta antes de agregar cualquiera.</p></div></details>
+<details><summary>¿Dónde pregunto si algo falla?</summary><div><p>En el Discord y en la sección de preguntas frecuentes de rea.tools, o abriendo un issue en el repositorio.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
