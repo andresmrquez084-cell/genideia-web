@@ -1,0 +1,74 @@
+---
+// Lead magnet · palabra clave ManyChat: CONTEXTO (reel de Agustín "Context Mode", 21/12/2026)
+// URL pública: /recursos/context-mode-claude-code · molde RecursoPremium.
+// Fuente: repo oficial github.com/mksglu/context-mode (licencia Elastic License 2.0), README, versión 2.2.23, verificado el 21/12/2026.
+// Las cifras de ahorro son del propio proyecto (medidas por ellos); acá se citan como tales.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'El problema del contexto'},{id:'que',label:'Qué hace Context Mode'},{id:'preparar',label:'Antes de empezar'},{id:'instalar',label:'Paso 1 · Instalalo'},{id:'probar',label:'Paso 2 · Probalo'},{id:'medir',label:'Paso 3 · Mirá cuánto ahorra'},{id:'limites',label:'Licencia y privacidad'},{id:'dudas',label:'Preguntas frecuentes'}];
+const pFacil = `Quiero instalar el plugin Context Mode del repositorio oficial github.com/mksglu/context-mode en Claude Code.
+Antes de instalar nada:
+1. Revisá que tenga Node 24.15 o más nuevo y decime qué falta.
+2. Mostrame los comandos exactos que vas a correr y esperá mi OK.
+Después instalalo con estos dos pasos del README oficial: agregar el marketplace mksglu/context-mode e instalar context-mode@context-mode.
+Cuando termine, avisame si tengo que reiniciar Claude Code y corré /context-mode:ctx-doctor para comprobar que quedó bien.`;
+const manual1 = `claude plugin marketplace add mksglu/context-mode`;
+const manual2 = `claude plugin install context-mode@context-mode`;
+const pTest = `Traé la página https://react.dev/reference/react/useEffect y mostrame el ejemplo que se conecta a un servidor de chat y limpia la conexión, y las reglas del arreglo de dependencias.`;
+const pStats = `/ctx-stats`;
+const pRegla = `Cada vez que una herramienta devuelva mucha información, quedate solo con la parte que necesito para esta tarea y avisame qué descartaste.`;
+---
+<RecursoPremium titulo="Context Mode: el plugin que cuida el contexto de Claude Code" descripcion="Cómo instalar Context Mode, probarlo y ver cuánto contexto ahorra, para que Claude no se olvide de lo que hablaron ni te obligue a abrir otro chat." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="CONTEXTO" chips={['Gratis','Claude Code','Prompts listos','3 pasos']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Context Mode: el plugin que <em>cuida el contexto</em> de Claude Code</Fragment>
+<Fragment slot="lead">Abrís un archivo grande o usás una herramienta, vuelve una respuesta enorme y todo eso llena el contexto. Después Claude se olvida de algo que hablaron, mezcla cosas o terminás abriendo otro chat. Context Mode intenta cortar justo ese problema: filtra lo que le llega a Claude y deja espacio para lo que de verdad importa.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>El problema del contexto</h2>
+<p>El contexto es todo lo que Claude «tiene presente» en una conversación. Cada archivo que abre y cada respuesta de una herramienta ocupan lugar. Cuando se llena, empiezan los síntomas:</p>
+<ul class="check"><li><div><b>Se olvida</b>De algo que hablaron antes.</div></li><li><div><b>Mezcla cosas</b>Confunde datos de una tarea con los de otra.</div></li><li><div><b>Te obliga a empezar de nuevo</b>Terminás abriendo otro chat y repitiendo el contexto.</div></li></ul>
+
+<h2 id="que"><span class="n">2</span>Qué hace Context Mode</h2>
+<p>Según su repositorio oficial, es un plugin gratuito y local que mantiene la salida de las herramientas fuera del contexto del agente. En vez de mandarle todo tal cual viene, la procesa en un entorno aparte, guarda el resultado completo en un índice en tu computadora y le da a Claude <b>solo la parte que pide</b>.</p>
+<div class="grid2"><div class="mini"><b>Sin el plugin</b><p>Una herramienta devuelve un bloque enorme y todo entra al contexto de Claude.</p></div><div class="mini"><b>Con el plugin</b><p>El bloque se filtra y Claude recibe la parte que necesita. El resto queda guardado y se puede consultar.</p></div></div>
+<div class="note"><div><b>Sobre los números:</b> el proyecto publica sus propias pruebas, con ahorros muy grandes en la cantidad de datos que llegan al contexto. Son mediciones de ellos, en casos puntuales: tu ahorro real depende de lo que hagas. Más abajo te muestro cómo medirlo en tu caso.</div></div>
+
+<h2 id="preparar"><span class="n">3</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude Code</b>El plugin también funciona con otros agentes, pero esta guía usa Claude Code.</div></li><li><div><b>Node 24.15 o más nuevo</b>Es el requisito que declara el repositorio. Claude te avisa si falta (paso 1).</div></li><li><div><b>Cuenta de Claude con Claude Code</b>El plugin es gratuito; vos usás tu plan de siempre.</div></li></ul>
+<div class="note warn"><div>Instalalo solo desde el repositorio oficial: <b>github.com/mksglu/context-mode</b>. Hay otros con nombres parecidos.</div></div>
+
+<h2 id="instalar"><span class="n">4</span>Paso 1 · Instalalo (sin saber de terminal)</h2>
+<p><b>Camino fácil.</b> Abrí Claude Code (o la pestaña Code de la app de Claude) y pegale esto. Él revisa los requisitos, te muestra los comandos y lo instala por vos:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pFacil}</code></pre></div>
+<div class="note ok"><div>Fijate que los comandos mencionen <b>mksglu/context-mode</b> antes de darle el OK. Al terminar, reiniciá Claude Code si te lo pide.</div></div>
+<p>Si preferís hacerlo a mano, son dos comandos (uno por vez), tal como figuran en el README oficial:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{manual1}</code></pre></div>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{manual2}</code></pre></div>
+<p>Para comprobar que quedó bien, el proyecto incluye un diagnóstico: escribí <b>/context-mode:ctx-doctor</b> dentro de Claude Code.</p>
+
+<h2 id="probar"><span class="n">5</span>Paso 2 · Probalo</h2>
+<p>Una forma simple de ver el efecto: pedirle que traiga una página larga y que te devuelva solo una parte. Este prompt es de los ejemplos que usa el propio proyecto:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pTest}</code></pre></div>
+<p>Trabajá como siempre. No tenés que estar pensando todo el tiempo cuántos tokens te quedan: el plugin intenta evitar que se gasten por atrás.</p>
+
+<h2 id="medir"><span class="n">6</span>Paso 3 · Mirá cuánto ahorra</h2>
+<p>Después de usarlo un rato, pedí el reporte:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pStats}</code></pre></div>
+<p>Y como hábito, podés sumar esta instrucción a tu proyecto para que Claude haga lo mismo aun con otras herramientas:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pRegla}</code></pre></div>
+<ol class="steps"><li><div><b>Instalar.</b> Con el camino fácil o a mano.</div></li><li><div><b>Usar Claude Code como siempre.</b> Sin cambiar tu forma de trabajar.</div></li><li><div><b>Mirar el reporte.</b> Con /ctx-stats, para ver qué se filtró.</div></li></ol>
+
+<h2 id="limites"><span class="n">7</span>Licencia y privacidad</h2>
+<ul class="check"><li><div><b>Gratis para usar</b>Incluso en el trabajo. Es de código abierto con la licencia Elastic 2.0, que es «source-available»: no es una licencia de código abierto estándar, así que si vas a ofrecerlo a terceros como servicio, leé los términos.</div></li><li><div><b>Datos en tu computadora</b>El proyecto indica que los índices viven en tu máquina y que no envía telemetría.</div></li><li><div><b>Servicio aparte</b>Tiene un servicio en la nube (Gateway) con cuenta y suscripción propias. No lo necesitás para usar el plugin.</div></li></ul>
+
+<h2 id="dudas"><span class="n">8</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Reemplaza abrir un chat nuevo?</summary><div><p>No siempre. Ayuda a que el contexto dure más porque no se llena con respuestas enormes, pero si cambiás de tema, un chat nuevo sigue siendo buena idea.</p></div></details>
+<details><summary>¿Es gratis?</summary><div><p>El plugin sí. Tiene un servicio aparte de pago (Gateway) que no hace falta para usarlo.</p></div></details>
+<details><summary>Lo instalé y no veo cambios</summary><div><p>Reiniciá Claude Code y corré /context-mode:ctx-doctor para ver si algo quedó sin configurar. Después probá con una tarea que traiga mucha información, como una página larga.</p></div></details>
+<details><summary>¿Funciona con otros agentes?</summary><div><p>Según el repositorio, sí: tiene instrucciones para varios agentes de código. Esta guía cubre Claude Code.</p></div></details>
+<details><summary>¿Cómo lo saco?</summary><div><p>Con el comando <b>claude plugin marketplace remove context-mode</b>. El README oficial indica además conservar la carpeta ~/.context-mode si tenés otras herramientas del proyecto.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
