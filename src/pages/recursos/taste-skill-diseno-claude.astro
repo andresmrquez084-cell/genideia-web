@@ -1,0 +1,73 @@
+---
+// Lead magnet · palabra clave ManyChat: SKILL (reel de Agustín "Taste", 21/12/2026)
+// URL pública: /recursos/taste-skill-diseno-claude · molde RecursoPremium.
+// Fuente: repo oficial github.com/Leonxlnx/taste-skill (licencia MIT), README y skills/taste-skill/SKILL.md,
+// versión 2.6.0, verificado el 21/12/2026. Los comandos de instalación están copiados del README.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const indice = [
+{id:'idea',label:'Qué es Taste Skill'},{id:'preparar',label:'Antes de empezar'},{id:'instalar',label:'Paso 1 · Instalala'},{id:'nueva',label:'Paso 2 · Web nueva'},{id:'revisar',label:'Paso 3 · Revisar una web'},{id:'habito',label:'Paso 4 · El hábito'},{id:'dudas',label:'Preguntas frecuentes'}];
+const instalarNpx = `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`;
+const plugin1 = `/plugin marketplace add Leonxlnx/taste-skill`;
+const plugin2 = `/plugin install taste-skill@taste-skill`;
+const p1 = `Usá Taste Skill para armar la web de [MI NEGOCIO].
+Qué hacemos: [UNA FRASE]
+Quién es el cliente: [PARA QUIÉN]
+Qué tiene que hacer la persona al entrar: [RESERVAR / COMPRAR / ESCRIBIR POR WHATSAPP / ETC.]
+Material que tengo: [FOTOS, LOGO, TEXTOS, O "NINGUNO"]. Usá solo este material y no inventes datos ni testimonios.
+Antes de diseñar, mostrame qué referencias estudiaste y qué decidiste tomar de cada una.
+Cuando termines, abrila en el navegador, revisala en computadora y en celular, y contame qué corregiste.`;
+const p2 = `Usá Taste Skill para revisar esta web que ya tengo: [RUTA DEL ARCHIVO O CARPETA DEL PROYECTO].
+No la rehagas entera. Abrila en el navegador, mirá cómo se ve en computadora y en celular, y decime cuál es el problema más grande primero.
+Después corregí solo eso, volvé a mirarla y repetí hasta que no quede nada que se vea genérico.`;
+const p3 = `Antes de que te pida más cambios sueltos ("más premium", "más moderno"), revisá la página con Taste Skill: compará su punto más débil contra una referencia real y corregí lo que no funcione.
+Después mostrame el antes y el después.`;
+---
+<RecursoPremium titulo="Taste: la skill que hace que Claude revise su propio diseño" descripcion="Cómo instalar Taste Skill en Claude Code, los prompts para una web nueva o para revisar una que ya tenés, y qué la hace distinta a pedirle 'diseñá algo lindo'." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="SKILL" chips={['Gratis · MIT','Claude Code','Prompts listos','4 pasos']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Taste: la skill que hace que <em>Claude revise su propio diseño</em></Fragment>
+<Fragment slot="lead">Cuando le pedís «más premium» una y otra vez, casi siempre cambia el degradado o redondea las tarjetas y la web sigue pareciendo la misma de siempre. Taste Skill es una skill gratuita que cambia el método: estudia referencias, arma el diseño, lo revisa en un navegador y corrige lo que no funciona.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>Qué es Taste Skill</h2>
+<p>Es una skill de código abierto (licencia MIT) para agentes de código como Claude Code. Según su repositorio oficial, ayuda a diseñar y construir sitios web, portfolios y paneles: le das el pedido y tu material, elige una composición, escribe los textos y <b>revisa el resultado en un navegador</b>.</p>
+<div class="grid2"><div class="mini"><b>Sin Taste</b><p>«Diseñá algo lindo» → Claude genera → se ve «bien» → seguís. La web queda genérica.</p></div><div class="mini"><b>Con Taste</b><p>Referencias → diseño → navegador → mirar de nuevo → corregir. Un método, no un adjetivo.</p></div></div>
+<ul class="check"><li><div><b>Dirección de arte</b>Te hace decidir qué tiene que hacer la página antes de elegir cómo se ve.</div></li><li><div><b>Referencias</b>Estudia sitios parecidos y toma de ellos una idea concreta, sin copiarlos.</div></li><li><div><b>Revisión local</b>Abre la página en un navegador, en computadora y en celular, y compara su punto más débil contra una referencia.</div></li><li><div><b>Redacción</b>Incluye una guía para que los textos sean claros y sin relleno.</div></li></ul>
+<div class="note warn"><div>Hay otro repositorio que también se llama «taste skill». Esta guía usa el de <b>Leonxlnx</b> (github.com/Leonxlnx/taste-skill). Verificá el usuario antes de instalar.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude Code</b>Esta guía usa ese agente; la skill también tiene versión para otros.</div></li><li><div><b>Node 22 o más nuevo</b>Lo necesitan las herramientas de la skill.</div></li><li><div><b>Chrome, Edge o Chromium</b>Es el navegador con el que revisa la página.</div></li><li><div><b>Sin cuenta ni API key</b>No pide registrarte en nada.</div></li></ul>
+
+<h2 id="instalar"><span class="n">3</span>Paso 1 · Instalala</h2>
+<p><b>Opción A.</b> Desde la terminal, dentro de tu proyecto. Cuando te pregunte el agente, elegí Claude Code.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{instalarNpx}</code></pre></div>
+<p><b>Opción B.</b> Como plugin, dentro de Claude Code (una línea por vez):</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{plugin1}</code></pre></div>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{plugin2}</code></pre></div>
+<p>Para actualizarla más adelante: <b>/plugin update</b>.</p>
+<div class="note warn"><div><b>Seguridad.</b> Una skill incluye instrucciones y scripts que tu agente puede ejecutar. Instalala solo desde el repositorio oficial y, si querés estar seguro, leé el archivo SKILL.md antes. El proyecto avisa que la revisión en navegador se use solo con proyectos locales de confianza.</div></div>
+
+<h2 id="nueva"><span class="n">4</span>Paso 2 · Usala en una web nueva</h2>
+<p>Reemplazá lo que está entre corchetes. Cuanto más real sea el material que le des, mejor sale.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p1}</code></pre></div>
+<div class="note ok"><div>Pedirle que muestre las referencias es la forma de comprobar que de verdad las estudió, y de elegir vos qué te sirve de cada una.</div></div>
+
+<h2 id="revisar"><span class="n">5</span>Paso 3 · Revisá una web que ya tenés</h2>
+<p>La skill critica <b>primero lo más grave</b> y recién después va a los detalles. Así evitás el ciclo de retoques chicos que no cambian nada.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p2}</code></pre></div>
+
+<h2 id="habito"><span class="n">6</span>Paso 4 · El hábito que cambia el resultado</h2>
+<p>Si ya hiciste varias vueltas de «más premium, más moderno, más elegante» sin que mejore, probá esto en lugar del siguiente retoque:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{p3}</code></pre></div>
+<ol class="steps"><li><div><b>Mirar de nuevo.</b> El paso que casi siempre falta es volver a mirar lo que se hizo.</div></li><li><div><b>Comparar.</b> Contra una referencia real, no contra la versión anterior.</div></li><li><div><b>Corregir y mostrar el antes y el después.</b> Si no cambió nada real, se nota.</div></li></ol>
+
+<h2 id="dudas"><span class="n">7</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Es gratis?</summary><div><p>Sí. Es de código abierto con licencia MIT. Vos pagás solo tu plan de Claude.</p></div></details>
+<details><summary>¿Funciona en la app de Claude (claude.ai)?</summary><div><p>El repositorio indica que podés agregarlo como marketplace desde Customize → Plugins → Manage marketplaces (interfaz en inglés), con la dirección https://github.com/Leonxlnx/taste-skill. Para usar la revisión en navegador, lo más directo es Claude Code.</p></div></details>
+<details><summary>No me abre el navegador o falla la revisión</summary><div><p>Revisá que tengas Node 22 o más nuevo y Chrome, Edge o Chromium instalado.</p></div></details>
+<details><summary>¿Sirve para cualquier rubro?</summary><div><p>Está pensada para sitios, landings, portfolios y paneles. Cuanto más claro le expliques qué hace tu negocio y qué querés que haga el visitante, más a medida sale.</p></div></details>
+<details><summary>¿Reemplaza mi criterio?</summary><div><p>No. Es una forma de que Claude trabaje con más método; la decisión final de qué te representa es tuya.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
