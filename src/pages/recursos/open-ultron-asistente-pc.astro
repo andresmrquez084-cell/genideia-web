@@ -1,0 +1,97 @@
+---
+// Lead magnet · palabra clave ManyChat: ULTRON (reel cinético "Ultron", 12/2026)
+// URL pública: /recursos/open-ultron-asistente-pc · molde RecursoPremium.
+// Fuente: github.com/codeWithNitish01/OpenUltron (Apache-2.0), README y docs/getting-started/voice-assistant.md, leídos el 23/12/2026.
+// Español: armado con el esquema de idioma del README (que muestra portugués); no probado por nosotros, y así se aclara.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const grupo = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t';
+const biblioteca = 'https://docs.google.com/document/d/1a3hze3j_NUeDKzMBQRtg4zWwTDlCs1l2xemB8LIgIrs/edit';
+const repo = 'https://github.com/codeWithNitish01/OpenUltron';
+const indice = [
+{id:'idea',label:'Qué es Ultron'},{id:'preparar',label:'Antes de empezar'},{id:'instalar',label:'Paso 1 · Instalalo'},{id:'clave',label:'Paso 2 · La clave gratis'},{id:'arrancar',label:'Paso 3 · Arrancalo y enseñale tu voz'},{id:'pedir',label:'Paso 4 · Qué pedirle'},{id:'espanol',label:'Ponerlo en español'},{id:'seguridad',label:'Seguridad y privacidad'},{id:'dudas',label:'Preguntas frecuentes'}];
+const pFacil = `Quiero instalar Open Ultron en esta computadora desde el repositorio oficial: https://github.com/codeWithNitish01/OpenUltron
+Seguí la guía del propio repositorio: docs/getting-started/voice-assistant.md
+
+Antes de instalar nada:
+1. Decime qué sistema operativo tengo y si sirve para el modo que maneja la computadora (Pilot necesita Windows 10 u 11).
+2. Revisá si tengo Python 3.11 a 3.13, uv, Node.js 22 o más nuevo y Ollama, y decime qué falta.
+3. Mostrame el plan con los comandos exactos y esperá mi OK.
+
+Después instalalo paso a paso y corré "uv run ultron doctor" para comprobar que quedó bien.
+Cuando haga falta una clave (NVIDIA u OpenRouter), no me la pidas por el chat: decime en qué archivo la tengo que pegar yo.
+Al terminar, explicame cómo abrirlo y dame tres pedidos simples para probarlo.`;
+const manual = `git clone https://github.com/codeWithNitish01/OpenUltron.git
+cd OpenUltron
+uv sync --locked --extra desktop --extra voice --extra ultron-desktop --extra browser
+cd frontend
+npm ci
+cd ..
+uv run ultron doctor`;
+const pClave = `Ayudame a configurar los modelos gratis de Open Ultron con la guía del repositorio (OmniRoute y el combo "ultron-free").
+La clave de NVIDIA ya la tengo. No me pidas que la pegue acá: abrime el archivo donde va, decime en qué línea y esperá a que la guarde yo.
+Después comprobá que Ultron responda.`;
+const pEsp = `Configurá Open Ultron para que me escuche y me conteste en español.
+En el archivo cloud-keys.env de la carpeta .openjarvis agregá estas líneas, sin tocar las claves que ya están:
+ULTRON_STT_LANGUAGE=es
+ULTRON_REPLY_LANGUAGE=Spanish
+ULTRON_VOICE=es-UY-MateoNeural
+ULTRON_DESKTOP_STT=small
+Reinicialo y probemos con una pregunta. Si algo no funciona en español, decímelo y volvé a la configuración anterior.`;
+---
+<RecursoPremium titulo="Open Ultron: el asistente que maneja tu computadora por voz" descripcion="Cómo instalar Open Ultron con Claude Code, conseguir la clave gratis, enseñarle tu voz y pedirle que maneje la computadora. Qué funciona en Windows y qué en Mac." tipo="Guía" barLabel="Guía · @andresalbornoz.ai" palabraClave="ULTRON" chips={['Gratis · Apache 2.0','Windows 10/11','Prompts listos','4 pasos']} indice={indice} mclassUrl={grupo}>
+<Fragment slot="titulo">Open Ultron: el asistente que <em>maneja tu computadora</em> por voz</Fragment>
+<Fragment slot="lead">Le decís «Ultron», le pedís algo y te contesta hablando. Y si le decís «pilot mode», mueve el mouse y hace la tarea. Es gratis, de código abierto y aprende tu voz para responderte solo a vos.</Fragment>
+
+<h2 id="idea"><span class="n">1</span>Qué es Ultron</h2>
+<p>Open Ultron es un proyecto de código abierto (licencia Apache 2.0) construido sobre OpenJarvis, el asistente de Stanford. Junta dos cosas:</p>
+<div class="grid2"><div class="mini"><b>El asistente de voz</b><p>Responde preguntas, crea recordatorios, lee tu calendario, lee tu correo y arma borradores.</p></div><div class="mini"><b>Pilot</b><p>Maneja la computadora: lee los botones de la pantalla y hace clic por vos.</p></div></div>
+<div class="note warn"><div><b>¿Tenés Mac o Linux?</b> Pilot y el ícono flotante funcionan solo en <b>Windows 10 u 11</b>. En Mac y Linux podés usar el asistente desde el navegador, pero no te va a manejar la computadora.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude Code</b>Para que haga la instalación por vos.</div></li><li><div><b>Un micrófono</b>El de la notebook alcanza para probar.</div></li><li><div><b>Python 3.11 a 3.13, uv y Node.js 22 o más nuevo</b>Si no sabés qué es esto, no pasa nada: Claude lo revisa y te dice qué falta.</div></li><li><div><b>Una hora tranquila</b>No es un programa de un solo clic. La primera vez descarga varias cosas.</div></li></ul>
+
+<h2 id="instalar"><span class="n">3</span>Paso 1 · Instalalo (sin saber de terminal)</h2>
+<p><b>Camino fácil.</b> Abrí Claude Code (o la pestaña Code de la app de Claude) y pegale esto:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pFacil}</code></pre></div>
+<div class="note ok"><div>Fijate que los comandos apunten a <b>codeWithNitish01/OpenUltron</b> antes de darle el OK. Hay otros proyectos que también se llaman Ultron.</div></div>
+<p>Si preferís hacerlo a mano, estos son los comandos de la guía oficial:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{manual}</code></pre></div>
+
+<h2 id="clave"><span class="n">4</span>Paso 2 · La clave gratis</h2>
+<p>Ultron necesita un modelo de IA para pensar. Podés usar uno en tu computadora (con Ollama) o uno gratis de NVIDIA, que suele responder más rápido.</p>
+<ol class="steps"><li><div><b>Entrá a build.nvidia.com</b> y creá una cuenta gratis.</div></li><li><div><b>Buscá «Nemotron»</b> y abrí un modelo.</div></li><li><div><b>Tocá «Get API Key»</b> y copiá la clave. Empieza con nvapi-.</div></li></ol>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pClave}</code></pre></div>
+<div class="note warn"><div>Una clave es como una contraseña. No la pegues en un chat ni la muestres en un video. Los planes gratis tienen límites de uso y pueden cambiar.</div></div>
+
+<h2 id="arrancar"><span class="n">5</span>Paso 3 · Arrancalo y enseñale tu voz</h2>
+<ol class="steps"><li><div><b>En Windows,</b> abrí la carpeta OpenUltron y hacé doble clic en «Start Ultron.cmd».</div></li><li><div><b>Leé las tres frases cortas</b> que te pide la primera vez. Con eso aprende tu voz.</div></li><li><div><b>Decí «Ultron»</b> y hacele una pregunta simple, como el clima.</div></li></ol>
+<p>El registro de tu voz queda guardado en tu computadora. Para rehacerlo decile «learn my voice», y para borrarlo, «forget my voice».</p>
+
+<h2 id="pedir"><span class="n">6</span>Paso 4 · Qué pedirle</h2>
+<p>Viene en inglés, así que empezá con estas frases, tomadas del proyecto:</p>
+<div class="grid2"><div class="mini"><b>Para que te conteste</b><p>«Ultron, what's the weather?»<br />«Ultron, remind me to call Mom at 7.»<br />«Ultron, what's on my screen?»</p></div><div class="mini"><b>Para que maneje la compu</b><p>«Ultron, pilot mode. Open Calculator and add 12 and 30.»<br />«Pilot mode. Open YouTube and play lo-fi music.»</p></div></div>
+<div class="note"><div>Empezá por la calculadora: es la demo que el proyecto muestra grabada. En páginas web con muchas cosas puede equivocarse o frenar a mitad de camino. Si se detiene, decile «keep going».</div></div>
+<p>El correo y el calendario se conectan aparte. Pedile a Claude que te guíe con la sección de Gmail y Google Calendar del repositorio. Para Gmail se usa una «contraseña de aplicación», nunca tu contraseña real.</p>
+
+<h2 id="espanol"><span class="n">7</span>Ponerlo en español</h2>
+<p>El proyecto permite cambiar el idioma y muestra el ejemplo en portugués. Esta es la misma configuración adaptada al español:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pEsp}</code></pre></div>
+<div class="note warn"><div>Es una adaptación nuestra y <b>todavía no la probamos</b>. Los comandos como «pilot mode» pueden seguir funcionando solo en inglés.</div></div>
+
+<h2 id="seguridad"><span class="n">8</span>Seguridad y privacidad</h2>
+<ul class="check"><li><div><b>Cómo frenarlo</b>Mové el mouse o apretá Esc dos veces.</div></li><li><div><b>Te pide permiso</b>Antes de enviar, comprar, borrar o instalar. Y no escribe contraseñas ni números de tarjeta.</div></li><li><div><b>Qué queda en tu compu</b>Tu voz y las capturas de «qué hay en mi pantalla».</div></li><li><div><b>Qué sale de tu compu</b>El texto de lo que pedís, si usás un modelo en la nube. Eso incluye lo que le preguntes sobre tus correos o tu agenda. Pilot además envía los nombres de los botones que ve y, a veces, la imagen de una ventana.</div></li></ul>
+<div class="note warn"><div>Le estás dando control de tu computadora a un proyecto nuevo. Probalo primero con cosas sin importancia, quedate mirando mientras trabaja y no lo uses con el banco ni con datos de clientes.</div></div>
+
+<h2 id="dudas"><span class="n">9</span>Preguntas frecuentes</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>¿Es gratis de verdad?</summary><div><p>El programa sí, y no pide tarjeta. Los modelos gratis tienen límites de uso. Claude Code, que usamos para instalarlo, requiere tu propio plan.</p></div></details>
+<details><summary>¿Funciona sin internet?</summary><div><p>El asistente de voz sí, con un modelo local de Ollama, aunque responde más lento. Pilot necesita un modelo para planear los clics, y el que trae por defecto está en la nube.</p></div></details>
+<details><summary>¿Qué diferencia hay con Jarvis?</summary><div><p>Ultron está construido sobre OpenJarvis. Le suma el reconocimiento de tu voz y el modo que maneja la computadora.</p></div></details>
+<details><summary>¿Lo puedo usar en el celular?</summary><div><p>Hay una aplicación para Android en una etapa temprana. En iPhone no.</p></div></details>
+<details><summary>No me escucha o no contesta</summary><div><p>Pedile a Claude que corra <b>uv run ultron doctor</b> y te explique el resultado. También revisá que Windows le dé permiso al micrófono.</p></div></details>
+<details><summary>¿Tiene algo que ver con Marvel?</summary><div><p>No. Es un proyecto independiente que usa ese nombre.</p></div></details>
+
+<h2>Más recursos gratis</h2>
+<p><a href={repo} target="_blank" rel="noopener noreferrer">Repositorio oficial de Open Ultron →</a></p>
+<p><a href={biblioteca} target="_blank" rel="noopener noreferrer">Catálogo de recursos →</a></p>
+</RecursoPremium>
