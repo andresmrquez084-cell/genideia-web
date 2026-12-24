@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DemoSistema from '../components/premium/DemoSistema.astro';
+import Maqueta3D from '../components/premium/Maqueta3D.astro';
+import Probalo from '../components/premium/Probalo.astro';
+import ProyectosPortada from '../components/premium/ProyectosPortada.astro';
 import AntesDespues from '../components/premium/AntesDespues.astro';
 import Cinta from '../components/premium/Cinta.astro';
 
@@ -57,9 +59,10 @@ const external = (h: string) => h.startsWith('http');
   description="Diseñamos automatizaciones y sistemas a medida para reducir tareas manuales, ordenar procesos y mejorar el seguimiento operativo de tu empresa."
   path="/"
 >
-  <div class="px-shell">
-    <section class="hm-hero">
-      <div>
+  <section class="hm-hero">
+    <Maqueta3D />
+    <div class="px-shell hm-in">
+      <div class="hm-txt">
         <p class="px-eb">Automatización · Sistemas · Procesos</p>
         <h1 class="px-split">Convertimos procesos <em>en sistemas.</em></h1>
         <p class="px-lead px-rv">Diseñamos automatizaciones y soluciones a medida para reducir tareas manuales, ordenar operaciones y mejorar el seguimiento dentro de tu empresa.</p>
@@ -67,25 +70,14 @@ const external = (h: string) => h.startsWith('http');
           <a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a>
           <a class="px-btn g" href="/experiencia/">Ver lo que construimos</a>
         </div>
+        <p class="hm-pista px-rv">Tocá un edificio y usá su sistema</p>
       </div>
-
-      <div class="px-win px-rv" aria-label="Ejemplo de panel de operación">
-        <div class="px-win-top"><i></i><i></i><i></i><span>panel de operación</span><b class="px-live"><span></span>en vivo</b></div>
-        <div class="px-win-body">
-          <div class="px-tabs" aria-hidden="true"><b class="on">Hoy</b><b>Pedidos</b><b>Clientes</b><b>Reportes</b></div>
-          <div class="px-metrics">
-            <div><small>tareas automáticas</small><b id="hmA">0</b><em>sin intervención</em></div>
-            <div><small>horas ahorradas</small><b id="hmH">0</b><em>esta semana</em></div>
-            <div><small>respuesta</small><b id="hmR">0s</b><em>promedio</em></div>
-          </div>
-          <div class="px-rows" id="hmRows"></div>
-          <p class="px-note">Datos de ejemplo</p>
-        </div>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <Cinta />
+
+  <ProyectosPortada />
 
   <div class="px-shell">
     <section class="px-sec" id="destinos">
@@ -103,7 +95,7 @@ const external = (h: string) => h.startsWith('http');
       </div>
     </section>
 
-    <DemoSistema />
+    <Probalo />
 
     <section class="px-sec" id="como">
       <div class="px-head"><div><p class="px-eb">Cómo trabajamos</p><h2 class="px-split">Cuatro pasos, siempre <em>sobre tu operación.</em></h2></div></div>
@@ -128,36 +120,17 @@ const external = (h: string) => h.startsWith('http');
 </BaseLayout>
 
 <style>
-  .hm-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:80px 0 40px}
-  .hm-hero h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.045em;font-weight:700;margin:0 0 22px}
+  .hm-hero{position:relative;min-height:max(680px,calc(100svh - 78px));margin-top:-70px;padding-top:70px;display:flex;align-items:center;overflow:clip}
+  .hm-in{position:relative;z-index:1;pointer-events:none}
+  .hm-txt{max-width:560px;pointer-events:none;transition:opacity .45s,transform .45s var(--ease)}.hm-txt a{pointer-events:auto}
+  :global(.foco) .hm-txt{opacity:0;transform:translateX(-24px);visibility:hidden}
+  .hm-hero h1{font-size:clamp(42px,6vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700;margin:0 0 22px;text-shadow:0 4px 40px #0a0f1a}
+  .hm-hero .px-lead{max-width:500px;text-shadow:0 0 18px #0a0f1a,0 0 6px #0a0f1a}
+  .hm-pista{margin:26px 0 0;font-size:14px;color:var(--sl)}
   .hm-dest{display:flex;flex-direction:column}
   .hm-dest .px-ico{margin-bottom:20px}
   .hm-k{margin:0}
   .hm-dest .px-go{margin-top:auto;padding-top:18px}
-  @media(max-width:980px){.hm-hero{grid-template-columns:minmax(0,1fr);padding-top:56px}}
+  @media(max-width:980px){.hm-hero{align-items:flex-start;min-height:1060px;padding-top:110px}.hm-in{margin-block:0}.hm-pista{margin-top:18px}}
   @media(max-width:640px){.hm-hero h1{font-size:clamp(38px,11vw,52px)}}
 </style>
-
-<script is:inline>
-(function(){
-  // Panel de ejemplo que se completa solo, como si el sistema estuviera trabajando.
-  var rows=document.getElementById('hmRows');if(!rows)return;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EV=[
-    ['MR','Pedido confirmado por WhatsApp','Distribuidora · 2 min','ok','listo'],
-    ['LS','Turno agendado y recordatorio enviado','Clínica · 4 min','ok','listo'],
-    ['CP','Factura generada y enviada','Taller · 6 min','run','enviando'],
-    ['AV','Lead nuevo asignado a ventas','Inmobiliaria · 9 min','wait','pendiente'],
-    ['JG','Stock actualizado en el panel','Comercio · 11 min','ok','listo'],
-    ['RT','Reporte semanal armado','Gerencia · 14 min','run','armando'],
-  ];
-  var A=document.getElementById('hmA'),H=document.getElementById('hmH'),R=document.getElementById('hmR');
-  var k=0,a=128,h=31,vis=true,win=rows.closest('.px-win');
-  function row(e){var el=document.createElement('div');el.className='px-row';el.innerHTML='<span class="av"></span><div><b></b><small></small></div><span class="px-st"></span>';el.children[0].textContent=e[0];el.querySelector('b').textContent=e[1];el.querySelector('small').textContent=e[2];var s=el.children[2];s.className='px-st '+e[3];s.textContent=e[4];return el}
-  function tick(){if(!vis||document.hidden)return;var e=EV[k%EV.length];k++;rows.insertBefore(row(e),rows.firstChild);while(rows.children.length>4)rows.removeChild(rows.lastChild);a+=3+Math.round(Math.random()*4);h+=1;A.textContent=a;H.textContent=h;R.textContent=(8+Math.round(Math.random()*5))+'s'}
-  for(var i=0;i<4;i++)tick();
-  if(reduce)return;
-  setInterval(tick,2200);
-  if('IntersectionObserver' in window&&win)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(win);
-})();
-</script>

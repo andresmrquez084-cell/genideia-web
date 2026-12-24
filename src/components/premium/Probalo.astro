@@ -1,0 +1,32 @@
+---
+// Las mismas demos de la maqueta, en una ventana fija: se elige el rubro y se usa el sistema.
+import '../../styles/demos.css';
+const RUBROS = [['pedidos', 'Distribuidora'], ['turnos', 'Consultorio'], ['viajes', 'Transporte'], ['socios', 'Gimnasio'], ['tienda', 'Comercio'], ['camaras', 'Hospedaje']];
+---
+<section class="px-sec" id="probalo" data-probalo>
+  <div class="px-head"><div><p class="px-eb">Probalo vos</p><h2 class="px-split">Usá el sistema <em>antes de tenerlo.</em></h2></div><p class="px-side">Elegí un rubro y tocá: responde como lo haría en tu empresa.</p></div>
+  <div class="px-win pb px-rv">
+    <div class="px-win-top"><i></i><i></i><i></i><span>demo utilizable</span><b class="px-live"><span></span>lista para usar</b></div>
+    <div class="pb-g">
+      <div class="pb-r" role="group" aria-label="Rubro">{RUBROS.map((r) => <button type="button" data-id={r[0]}>{r[1]}</button>)}</div>
+      <div class="pb-m"><h3></h3><p class="pb-b"></p><div class="pb-z"><div></div></div><p class="px-note">Datos de ejemplo. Cada sistema se diseña sobre tu operación real.</p></div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .pb-g{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:400px}
+  .pb-r{display:flex;flex-direction:column;gap:4px;padding:18px;border-right:1px solid rgba(255,255,255,.07)}
+  .pb-r button{min-height:46px;padding:0 16px;border:0;border-radius:14px;background:none;color:var(--tx2);font:500 15px var(--sans);text-align:left;cursor:pointer;transition:.25s}.pb-r button:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .pb-r button[aria-pressed=true]{color:#fff;background:linear-gradient(90deg,rgba(0,123,255,.42),rgba(0,200,255,.1));box-shadow:inset 0 0 0 1px rgba(0,200,255,.35),0 0 40px -16px var(--s)}
+  .pb-r button:focus-visible{outline:2px solid var(--s);outline-offset:2px}
+  .pb-m{padding:26px 28px 22px;min-width:0}.pb-m h3{margin:0 0 4px;font-size:24px;line-height:1.15}.pb-b{margin:0 0 20px;color:var(--tx2);font-size:15px}
+  @media(max-width:760px){.pb-g{grid-template-columns:minmax(0,1fr);min-height:0}.pb-r{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.07);padding:12px}.pb-r button{flex:none;min-height:44px}.pb-m{padding:20px 14px}.pb-m h3{font-size:21px}}
+</style>
+<script>
+  import { DEMOS } from '../../scripts/demos.js';
+  const s = document.querySelector('[data-probalo]') as HTMLElement;
+  const bs = [...s.querySelectorAll<HTMLButtonElement>('.pb-r button')];
+  const pon = (id: string) => { const d = (DEMOS as any)[id]; bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id))); s.querySelector('.pb-m h3')!.textContent = d.titulo; s.querySelector('.pb-b')!.textContent = d.bajada; s.querySelector('.pb-z')!.innerHTML = '<div></div>'; d.mount(s.querySelector('.pb-z>div')); };
+  bs.forEach((b) => (b.onclick = () => pon(b.dataset.id!)));
+  pon('pedidos');
+</script>
