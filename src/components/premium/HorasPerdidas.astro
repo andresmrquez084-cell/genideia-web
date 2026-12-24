@@ -1,0 +1,48 @@
+---
+// Cuenta simple con los datos del visitante: horas por mes en tareas repetidas. No promete ahorro.
+const CAMPOS = [
+  { id: 'hp-p', t: 'Personas que hacen tareas repetidas', min: 1, max: 20, step: 1, v: 3 },
+  { id: 'hp-m', t: 'Tiempo por día, cada una', min: 15, max: 240, step: 15, v: 60 },
+  { id: 'hp-d', t: 'Días por semana', min: 1, max: 7, step: 1, v: 5 },
+];
+---
+<section class="px-sec" id="horas" data-horas>
+  <div class="px-head"><div><p class="px-eb">Primero el problema</p><h2 class="px-split">¿Cuánto tiempo se va <em>en lo que se repite?</em></h2></div><p class="px-side">Copiar pedidos, buscar datos, avisar uno por uno. Poné tus números.</p></div>
+  <div class="px-win hp px-rv">
+    <div class="hp-f">
+      {CAMPOS.map((c) => <label for={c.id}><span>{c.t}<output for={c.id}></output></span><input type="range" id={c.id} min={c.min} max={c.max} step={c.step} value={c.v} /></label>)}
+    </div>
+    <div class="hp-r">
+      <p class="hp-n" aria-live="polite"><b></b> <span></span></p>
+      <p class="hp-j"></p>
+      <div class="hp-c" aria-hidden="true"></div>
+      <a class="px-btn p" target="_blank" rel="noopener noreferrer" href="https://wa.me/59892302941">Verlo sobre mi caso</a>
+      <p class="px-note">Es una cuenta con tus datos, no una promesa de ahorro. En el diagnóstico vemos cuánto de eso conviene automatizar.</p>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .hp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hp-f{display:grid;align-content:center;gap:30px;padding:38px 36px;border-right:1px solid rgba(255,255,255,.07)}.hp-f span{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px;color:var(--tx2)}.hp-f output{flex:none;font:600 22px var(--display);color:#fff}
+  .hp-f input{width:100%;height:44px;margin:4px 0 0;accent-color:var(--s);cursor:pointer}.hp-f input:focus-visible{outline:2px solid var(--s);border-radius:9px}
+  .hp-r{padding:34px 36px 26px}.hp-n{margin:0;font-size:20px;color:var(--tx2)}.hp-n b{font:700 clamp(64px,8vw,104px)/1 var(--display);letter-spacing:-.05em;margin-right:8px;color:#fff;text-shadow:0 0 60px rgba(0,170,255,.65)}
+  .hp-j{margin:8px 0 20px;color:var(--sl);font-size:16px}
+  .hp-c{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;min-height:92px;align-content:start;margin-bottom:24px}.hp-c i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.06);transition:background .35s,box-shadow .35s}.hp-c i.on{background:linear-gradient(135deg,var(--s),var(--p));box-shadow:0 0 10px -1px rgba(0,180,255,.75)}
+  @media(max-width:860px){.hp{grid-template-columns:minmax(0,1fr)}.hp-f{padding:26px 20px;gap:20px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.hp-r{padding:26px 20px 20px}.hp-c{gap:3px;min-height:0}}
+</style>
+<script>
+  const r = document.querySelector('[data-horas]') as HTMLElement, [p, m, d] = [...r.querySelectorAll('input')], os = r.querySelectorAll('output'), c = r.querySelector('.hp-c')!;
+  const uno = (n: number, s: string, pl: string) => `${n} ${n === 1 ? s : pl}`;
+  const calc = () => {
+    const P = +p.value, M = +m.value, D = +d.value, h = Math.round((P * M * D * 52) / 12 / 60), j = Math.round(h / 8), H = Math.floor(M / 60), mm = M % 60;
+    os[0].value = String(P); os[1].value = H ? `${H} h${mm ? ` ${mm} min` : ''}` : `${mm} min`; os[2].value = String(D);
+    r.querySelector('.hp-n b')!.textContent = String(h);
+    r.querySelector('.hp-n span')!.textContent = h === 1 ? 'hora por mes' : 'horas por mes';
+    r.querySelector('.hp-j')!.textContent = j ? `Son unas ${uno(j, 'jornada', 'jornadas')} de 8 horas.` : 'Es menos de una jornada de 8 horas.';
+    // cada cuadro es una jornada de 8 horas; la grilla crece si hace falta
+    const tot = Math.max(120, Math.ceil(j / 24) * 24); while (c.children.length < tot) c.append(document.createElement('i')); while (c.children.length > tot) c.lastChild!.remove();
+    c.querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', i < j));
+    r.querySelector('a')!.href = `https://wa.me/59892302941?text=${encodeURIComponent(`Hola Andrés, hice la cuenta en la web: unas ${h} horas por mes en tareas repetidas. Me gustaría verlo sobre mi caso.`)}`;
+  };
+  [p, m, d].forEach((i) => i.addEventListener('input', calc)); calc();
+</script>

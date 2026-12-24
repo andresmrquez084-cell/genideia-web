@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DIFERENCIALES } from '../data/soluciones';
 import Cinta from '../components/premium/Cinta.astro';
-import AntesDespues from '../components/premium/AntesDespues.astro';
+import HorasPerdidas from '../components/premium/HorasPerdidas.astro';
 
 const socios = [
   {
     nombre: 'Andrés Albornoz',
     rol: 'Fundador · Sistemas y automatización',
-    desc: 'Diagnostica el proceso, diseña el sistema y lo construye. Es con quien hablás primero.',
+    desc: 'Andrés diagnostica el proceso, diseña el sistema y lo construye. Es con quien hablás primero.',
     ig: 'https://instagram.com/andresalbornoz.ai',
     handle: '@andresalbornoz.ai',
     linkedin: 'https://www.linkedin.com/in/andres-albornoz-b498823a4',
@@ -21,6 +21,11 @@ const bloques = [
   ['Somos', 'Andrés, fundador de GENIDEIA, trabajando desde Montevideo, Uruguay con empresas de Latinoamérica y todo el mundo.'],
   ['Te ofrecemos', 'Sistemas a medida de tu operación: seguimiento comercial, gestión de personal, paneles internos, logística, automatización de tareas repetitivas. Construimos alrededor de cómo funciona tu empresa hoy.'],
   ['Cómo empezar', 'Un diagnóstico gratis para ver dónde se pierde tiempo. Si hay algo para construir, te lo cotizamos y lo hacemos.'],
+];
+const roles = [
+  ['Automatización y diagnóstico', 'Andrés lidera el análisis de procesos, el diseño de la solución y la automatización con IA.'],
+  ['Adquisición y creatividad', 'Estrategia de contenidos, anuncios y piezas comerciales asistidas por IA.'],
+  ['Desarrollo técnico', 'Perfiles que se incorporan según el proyecto: interfaces, backend, integraciones e infraestructura.'],
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -36,20 +41,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="px-eb">Quiénes somos</p>
         <h1 class="px-split">Sistemas pensados <em>desde tu operación.</em></h1>
         <p class="px-lead px-rv">Consultoría operativa, no agencia. Primero entendemos cómo trabaja tu empresa y después construimos lo que hace falta.</p>
+        <p class="ns-desc px-rv">{socios[0].desc}</p>
+        <div class="px-cta px-rv"><a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a><a class="px-btn g" href="/experiencia/">Ver lo que construimos</a></div>
       </div>
       {socios.map((s) => (
-        <article class="px-card px-spot px-rv ns-socio">
-          <img src={s.foto} alt={s.nombre} width="120" height="150" />
-          <div>
-            <span class="px-tag">Fundador</span>
-            <h3>{s.nombre}</h3>
-            <p class="px-k">{s.rol}</p>
-            <p>{s.desc}</p>
-            <div class="ns-links">
-              <a href={s.ig} target="_blank" rel="noopener noreferrer">{s.handle}</a>
-              <a href={s.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={s.wsp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <article class="ns-r px-rv">
+          <div class="ns-m" data-tilt>
+            <img src={s.foto} alt={s.nombre} width="599" height="900" fetchpriority="high" />
+            <div class="ns-d">
+              <h2>{s.nombre}</h2>
+              <p>{s.rol}</p>
+              <div class="ns-links">
+                <a href={s.ig} target="_blank" rel="noopener noreferrer">{s.handle}</a>
+                <a href={s.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href={s.wsp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
             </div>
+            <span class="ns-t t1">Montevideo, Uruguay</span>
           </div>
         </article>
       ))}
@@ -68,6 +76,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </section>
 
+    <HorasPerdidas />
+
     <section class="px-sec">
       <div class="px-head"><div><p class="px-eb">Qué nos diferencia</p><h2 class="px-split">Primero el problema, <em>después la tecnología.</em></h2></div></div>
       <div class="px-grid c2">
@@ -82,25 +92,36 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </section>
 
-    <AntesDespues titulo="Así cambia el día a día cuando el proceso es un sistema." />
+    <section class="px-sec" id="equipo">
+      <div class="px-head"><div><p class="px-eb">Cómo trabajamos hoy</p><h2 class="px-split">Un modelo <em>por especialidades.</em></h2></div><p class="px-side">Cada proyecto se arma con los perfiles necesarios para analizar, construir y sostener la solución.</p></div>
+      <div class="px-grid c3">{roles.map((r, i) => <article class="px-card px-spot px-rv" style={`transition-delay:${i * 0.07}s`}><h3>{r[0]}</h3><p>{r[1]}</p></article>)}</div>
+    </section>
 
     <section class="px-card px-close px-spot px-rv">
       <div><p class="px-eb">El siguiente paso</p><h2>¿Tiene sentido trabajar juntos?</h2><p>Coordinamos un diagnóstico y lo vemos sobre tu caso.</p></div>
-      <a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu auditoría</a>
+      <a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  .ns-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center;padding:80px 0 30px}
-  .ns-hero h1{font-size:clamp(40px,5.6vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0 0 22px}
-  .ns-socio{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;padding:24px}
-  .ns-socio img{width:120px;height:150px;object-fit:cover;border-radius:18px;border:1px solid rgba(0,200,255,.3);box-shadow:0 20px 50px -24px rgba(0,120,255,.8)}
-  .ns-socio h3{font-size:22px;margin:12px 0 2px}
-  .ns-socio .px-k{margin:0 0 10px}
-  .ns-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px}
-  .ns-links a{font-family:var(--mono);font-size:12px;color:var(--sl);text-decoration:none}.ns-links a:hover{color:var(--s)}
+  .ns-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:center;padding:54px 0 56px}
+  .ns-hero h1{font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0 0 22px}
+  .ns-desc{margin:16px 0 0;color:var(--sl);font-size:16px;max-width:500px}
+  .ns-r{position:relative;perspective:1300px}
+  .ns-r::before{content:"";position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(0,130,255,.6),transparent)}
+  .ns-m{position:relative;max-width:420px;margin-left:auto;transform-style:preserve-3d;transform:rotateY(calc(-9deg + var(--ty,0deg))) rotateX(calc(3deg + var(--tx3d,0deg)));transition:transform .5s var(--ease)}
+  .ns-m>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:30px;box-shadow:0 0 0 1px rgba(0,200,255,.55),0 50px 110px -40px rgba(0,120,255,.95)}
+  .ns-m::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:30px;border:1px solid rgba(0,200,255,.4);background:linear-gradient(145deg,rgba(0,123,255,.2),rgba(0,200,255,.04));transform:translateZ(-60px)}
+  .ns-d{position:absolute;inset:auto 0 0;padding:90px 24px 22px;border-radius:0 0 30px 30px;background:linear-gradient(transparent,rgba(5,11,23,.94) 58%)}
+  .ns-d h2{margin:0;font-size:28px}.ns-d p{margin:2px 0 12px;color:var(--sl);font-size:14.5px}
+  .ns-links{display:flex;flex-wrap:wrap;gap:4px 18px}.ns-links a{font-size:14px;line-height:34px;color:#fff;text-decoration:underline;text-decoration-color:rgba(0,200,255,.6);text-underline-offset:4px}.ns-links a:hover{color:var(--s)}
+  .ns-t{position:absolute;padding:10px 16px;border-radius:99px;font-size:13.5px;color:#fff;white-space:nowrap;background:rgba(8,18,36,.88);box-shadow:inset 0 0 0 1px rgba(0,200,255,.5),0 18px 40px -14px #000}.ns-t.t1{left:-46px;top:11%;transform:translateZ(60px)}
   .ns-txt{margin-top:12px!important;font-size:16px!important;color:var(--tx)!important;line-height:1.7!important}
-  @media(max-width:980px){.ns-hero{grid-template-columns:minmax(0,1fr);padding-top:56px}}
-  @media(max-width:520px){.ns-socio{grid-template-columns:minmax(0,1fr)}.ns-socio img{width:100%;height:240px}}
+  @media(max-width:980px){.ns-hero{grid-template-columns:minmax(0,1fr);gap:46px;padding-top:44px}.ns-m{margin:auto;max-width:min(380px,84vw);transform:none}.ns-t.t1{left:-14px}}
 </style>
+<script>
+  const m = document.querySelector('[data-tilt]') as HTMLElement;
+  if (matchMedia('(hover:hover) and (min-width:981px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    addEventListener('pointermove', (e) => { m.style.setProperty('--ty', `${((e.clientX / innerWidth - .5) * 10).toFixed(2)}deg`); m.style.setProperty('--tx3d', `${((.5 - e.clientY / innerHeight) * 6).toFixed(2)}deg`); }, { passive: true });
+</script>

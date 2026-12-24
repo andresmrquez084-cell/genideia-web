@@ -1,0 +1,41 @@
+---
+// La evolución como una torre: cada etapa agrega un piso. Avanza sola y se puede tocar.
+interface Props { etapas: [string, string, string[]][] }
+const { etapas } = Astro.props;
+---
+<section class="px-sec te" id="evolucion" data-torre>
+  <div class="te-v" aria-hidden="true"><div class="te-t">{etapas.map((_, i) => <div class="te-p" style={`--i:${i}`}><i></i><i></i><i></i></div>)}</div></div>
+  <div>
+    <p class="px-eb">Nuestra evolución</p><h2 class="px-split">Cada etapa agregó <em>una capacidad.</em></h2>
+    <p class="te-s">Pasamos de resolver piezas digitales concretas a estudiar procesos completos.</p>
+    <ol>{etapas.map((e, i) => <li><button type="button" data-i={i}><b>{e[0]}</b><span>{e[1]}</span></button></li>)}</ol>
+  </div>
+</section>
+<style is:global>
+  .te{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+  .te h2{margin:0 0 12px;font-size:clamp(30px,4vw,50px);line-height:1.06}.te-s{margin:0 0 22px;color:var(--tx2);max-width:460px}
+  .te-v{--l:clamp(170px,21vw,270px);position:relative;height:calc(var(--l)*2.15)}.te-v::before{content:"";position:absolute;inset:auto 0 0;height:60%;background:radial-gradient(closest-side,rgba(0,120,255,.42),transparent)}
+  .te-t{position:absolute;left:50%;bottom:calc(var(--l)*.2);width:var(--l);height:var(--l);margin-left:calc(var(--l)/-2);transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(45deg)}
+  .te-p{--h:calc(var(--l)*.17);--s:calc(1 - var(--i)*.075);position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--i)*var(--l)*.225 + 60px)) scale(var(--s));opacity:0;transition:transform .8s var(--ease),opacity .6s}
+  .te-p.on{opacity:1;transform:translateZ(calc(var(--i)*var(--l)*.225)) scale(var(--s))}
+  .te-p i{position:absolute;box-shadow:inset 0 0 0 1px rgba(90,205,255,.55);transition:background .5s,box-shadow .5s}
+  .te-p i:nth-child(1){inset:0;transform:translateZ(var(--h));background:linear-gradient(135deg,rgba(40,130,240,.62),rgba(12,50,120,.72))}
+  .te-p i:nth-child(2){left:0;right:0;bottom:0;height:var(--h);transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(rgba(10,70,170,.8),rgba(5,28,80,.86))}
+  .te-p i:nth-child(3){top:0;bottom:0;right:0;width:var(--h);transform-origin:right;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(4,20,60,.9),rgba(8,50,130,.86))}
+  .te-p.cur i{box-shadow:inset 0 0 0 1.5px #BFF4FF,0 0 34px -4px var(--s)}.te-p.cur i:nth-child(1){background:linear-gradient(135deg,#46c8ff,#0a6fe0)}.te-p.cur i:nth-child(2){background:linear-gradient(#0a8cff,#0552b8)}.te-p.cur i:nth-child(3){background:linear-gradient(90deg,#04408f,#0a74dc)}
+  .te ol{list-style:none;margin:0;padding:0}.te li button{display:grid;width:100%;min-height:46px;padding:10px 16px;border:0;border-left:2px solid rgba(255,255,255,.1);background:none;color:#9AA4B2;font:500 16px var(--sans);text-align:left;cursor:pointer;transition:.35s}
+  .te li b{font-weight:500}.te li span{display:grid;max-height:0;overflow:hidden;font-size:14.5px;font-weight:400;color:var(--tx2);transition:max-height .45s var(--ease)}
+  .te li button.on{color:var(--tx);border-color:rgba(0,200,255,.45)}.te li button.cur{color:#fff;border-color:var(--s);background:linear-gradient(90deg,rgba(0,140,255,.16),transparent)}.te li button.cur span{max-height:80px}.te li button:focus-visible{outline:2px solid var(--s)}
+  @media(max-width:860px){.te{grid-template-columns:minmax(0,1fr);gap:16px}.te-v{order:2;--l:190px;height:370px}}
+</style>
+<script>
+  const r = document.querySelector('[data-torre]') as HTMLElement;
+  const ps = [...r.querySelectorAll('.te-p')], bs = [...r.querySelectorAll<HTMLButtonElement>('li button')];
+  const q = matchMedia('(prefers-reduced-motion: reduce)').matches; let n = 0, auto = !q, ve = false;
+  const pon = (k: number) => { n = k; [ps, bs].forEach((g) => g.forEach((e, i) => { e.classList.toggle('on', i <= k); e.classList.toggle('cur', i === k); })); };
+  bs.forEach((b, i) => (b.onclick = () => { auto = false; pon(i); }));
+  pon(q ? ps.length - 1 : 0);
+  new IntersectionObserver((e) => { ve = e[0].isIntersecting; }, { threshold: .35 }).observe(r);
+  // construye la torre una vez y se queda en la etapa actual
+  setInterval(() => { if (auto && ve && !document.hidden) { if (n < ps.length - 1) pon(n + 1); else auto = false; } }, 1500);
+</script>

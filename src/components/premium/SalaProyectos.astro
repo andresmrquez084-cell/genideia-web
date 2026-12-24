@@ -1,0 +1,76 @@
+---
+// Sala de pantallas: todos los proyectos en un arco 3D que se gira (arrastre, flechas o clic).
+// La ficha del proyecto elegido se lee completa debajo. Todo es HTML y CSS, sin librerías.
+import PROJECTS from '../../data/experiencia.json';
+import { RECORTES } from '../../data/recortes';
+import ProtoCover from '../ProtoCover.astro';
+const projects = PROJECTS as any[];
+const CATS = ['Todos', 'E-commerce', 'Gestión interna', 'Diagnósticos', 'Soluciones propias', 'Presencia digital'];
+const count = (c: string) => (c === 'Todos' ? projects.length : projects.filter((p) => p.cat === c).length);
+const INICIO = 'vanzza-web';
+---
+<section class="sp" id="proyectos" data-sala data-inicio={INICIO}>
+  <div class="px-shell sp-f" role="group" aria-label="Filtrar proyectos por tipo">
+    {CATS.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c} <small>{count(c)}</small></button>)}
+  </div>
+  <div class="sp-s">
+    <div class="sp-r">
+      {projects.map((p) => (
+        <button type="button" class="sp-p" data-id={p.id} data-cat={p.cat} aria-label={`Ver ${p.title}`}>
+          <span class="sp-i">{RECORTES[p.id] || p.image ? <img src={RECORTES[p.id] || p.image} alt="" width="1000" height="625" decoding="async" draggable="false" /> : <ProtoCover p={p.proto} />}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="px-shell">
+    <div class="sp-n"><button type="button" data-paso="-1" aria-label="Proyecto anterior">←</button><span data-n></span><button type="button" data-paso="1" aria-label="Proyecto siguiente">→</button></div>
+    {projects.map((p) => (
+      <article class="px-win sp-d" id={`p-${p.id}`} data-ficha={p.id}>
+        <div class="sp-d1">
+          <p class="sp-e"><i class={`ex-dot ${p.stateClass}`}></i>{p.state}</p>
+          <h2>{p.title}</h2>
+          <p class="sp-sub">{p.subtitle}</p>
+          <p>{p.summary}</p>
+          {p.access === 'public' && p.url ? <a class="px-btn p sm" href={p.url} target="_blank" rel="noopener noreferrer">{p.actionLabel || 'Abrir'}</a> : <a class="px-btn p sm" href="https://andres.genideiacompany.com">Quiero algo así</a>}
+        </div>
+        <div class="sp-d2">
+          <h3>El problema</h3><p>{p.problem}</p>
+          <h3>{p.cat === 'Diagnósticos' ? 'Qué propusimos' : 'Qué construimos'}</h3>
+          <ul>{p.built.map((b: string) => <li>{b}</li>)}</ul>
+          <p class="sp-pr">{p.proof}</p>
+        </div>
+      </article>
+    ))}
+    <details class="sp-l"><summary>Ver los {projects.length} proyectos en una lista</summary>
+      <div>{projects.map((p) => <button type="button" data-ir={p.id}><b>{p.title}</b><span>{p.subtitle}</span><em><i class={`ex-dot ${p.stateClass}`}></i>{p.state}</em></button>)}</div>
+    </details>
+  </div>
+</section>
+<style is:global>
+  .ex-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9AA6B8;flex:none}
+  .ex-dot.done{background:#4BE39A;box-shadow:0 0 10px #4BE39A}.ex-dot.prototype{background:#00C8FF;box-shadow:0 0 10px #00C8FF}.ex-dot.build{background:#F5B94B;box-shadow:0 0 10px #F5B94B}.ex-dot.diagnosis{background:#A98BFF;box-shadow:0 0 10px #A98BFF}.ex-dot.own{background:#BFEFFF;box-shadow:0 0 10px #BFEFFF}
+  .sp{scroll-margin-top:90px;padding-bottom:40px}
+  .sp-f{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+  .sp-f button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:var(--tx2);font:500 14px var(--sans);cursor:pointer;transition:.25s}.sp-f button:hover{color:#fff}
+  .sp-f small{color:#9AA4B2;font-size:12px}.sp-f [aria-pressed=true]{color:#fff;background:linear-gradient(135deg,rgba(0,123,255,.75),rgba(0,200,255,.4));box-shadow:inset 0 0 0 1px rgba(0,200,255,.6),0 0 30px -10px var(--s)}.sp-f [aria-pressed=true] small{color:#DDF6FF}
+  .sp button:focus-visible,.sp summary:focus-visible{outline:2px solid var(--s);outline-offset:3px}
+  .sp-s{--w:min(560px,76vw);position:relative;height:calc(var(--w)*.625 + 190px);perspective:1500px;perspective-origin:50% 42%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+  .sp-s:active{cursor:grabbing}
+  .sp-s::before{content:"";position:absolute;left:50%;bottom:14px;width:min(1100px,120vw);height:210px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,140,255,.38),transparent);pointer-events:none}
+  .sp-r{position:absolute;left:50%;top:44px;transform-style:preserve-3d}
+  .sp-p{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);padding:0;border:0;border-radius:20px;background:none;cursor:inherit;will-change:transform;-webkit-box-reflect:below 10px linear-gradient(transparent 66%,rgba(0,0,0,.24))}
+  .sp-i{position:relative;display:block;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#08111F;text-align:left;box-shadow:0 0 0 1px rgba(0,200,255,.28),0 0 60px -14px rgba(0,120,255,.75);transition:box-shadow .5s}.sp-i img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+  .sp-p.on .sp-i{box-shadow:0 0 0 1.5px rgba(0,200,255,.95),0 0 100px -10px rgba(0,160,255,.95)}
+  .sp-n{display:flex;justify-content:center;align-items:center;gap:18px;margin:-34px 0 22px;position:relative;font-size:14px;color:var(--tx2)}.sp-n span{min-width:64px;text-align:center}
+  .sp-n button{width:46px;height:46px;border:0;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;background:rgba(12,24,44,.9);box-shadow:inset 0 0 0 1px rgba(0,200,255,.4);transition:.25s}.sp-n button:hover{background:rgba(0,123,255,.6)}
+  .sp-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;padding:34px;animation:spIn .5s var(--ease)}.sp.js .sp-d:not(.on){display:none}.sp-d+.sp-d{margin-top:14px}.sp.js .sp-d+.sp-d{margin-top:0}
+  @keyframes spIn{from{opacity:0;transform:translateY(12px)}}
+  .sp-d h2{margin:14px 0 6px;font-size:clamp(24px,2.7vw,34px);line-height:1.12}.sp-d p{margin:0 0 20px;color:var(--tx2);font-size:16px}.sp-d .sp-sub{color:var(--sl);font-size:14.5px;margin-bottom:16px}
+  .sp-e{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:99px;font-size:13px!important;color:var(--tx)!important;margin:0!important;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+  .sp-d h3{margin:0 0 8px;font-size:15px;letter-spacing:0;color:var(--tx)}.sp-d ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sp-d li{font-size:13.5px;padding:7px 13px;border-radius:12px;color:#DDEBF7;background:rgba(0,200,255,.08);box-shadow:inset 0 0 0 1px rgba(0,200,255,.22)}
+  .sp-d .sp-pr{margin:0;font-size:13.5px;color:#9AA4B2}
+  .sp-l{margin-top:16px}.sp-l summary{min-height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sl);font-size:14.5px;list-style:none}.sp-l summary::-webkit-details-marker{display:none}
+  .sp-l button{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:52px;padding:10px 14px;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:var(--tx);font:400 14.5px/1.35 var(--sans);text-align:left;cursor:pointer}.sp-l button:hover{background:rgba(0,200,255,.07)}.sp-l b{font-weight:500}.sp-l span{color:#9AA4B2;font-size:13.5px}.sp-l em{display:flex;align-items:center;gap:8px;font-style:normal;font-size:13px;color:var(--tx2)}
+  @media(max-width:760px){.sp-s{height:calc(var(--w)*.625 + 130px)}.sp-r{top:26px}.sp-d{grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 18px}.sp-l button{grid-template-columns:minmax(0,1fr);gap:4px}.sp-n{margin-top:-24px}}
+</style>
+<script>import '../../scripts/sala.js';</script>

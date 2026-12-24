@@ -296,7 +296,7 @@
   "subtitle": "Transporte y logística · Klüver",
   "state": "Diagnóstico + diseño de solución",
   "stateClass": "diagnosis",
-  "image": "/experiencia/images/kluver-card.webp",
+  "image": "",
   "summary": "Diseño de una cadena de custodia para saber qué se recibió, qué se transfirió, quién lo confirmó y cuál fue el último punto comprobado.",
   "problem": "Evitar reconstruir el recorrido de una carga mediante llamadas cuando cambia de base, vehículo o responsable.",
   "built": [
@@ -308,7 +308,40 @@
    "Integración futura a validar"
   ],
   "proof": "Diagnóstico y arquitectura propuesta. No presentado como sistema instalado.",
-  "access": "private"
+  "access": "private",
+  "proto": {
+   "app": "Cargas",
+   "nav": [
+    "Remitos",
+    "Lotes",
+    "Manifiestos",
+    "Transferencias",
+    "Incidencias"
+   ],
+   "activo": 3,
+   "kicker": "CUSTODIA / ENTRE BASES",
+   "titulo": "Cargas en tránsito",
+   "num": "18",
+   "numLabel": "CON ÚLTIMO PUNTO",
+   "num2": "1",
+   "num2Label": "CON INCIDENCIA",
+   "pasos": [
+    [
+     "Transferencia entre bases",
+     "Quién entrega"
+    ],
+    [
+     "Recepción confirmada",
+     "Quién recibe"
+    ]
+   ],
+   "estado": "Diseño de solución",
+   "movil": {
+    "k": "TRANSFERENCIA",
+    "t": "Confirmar recepción",
+    "b": "6 bultos"
+   }
+  }
  },
  {
   "id": "acesur",
