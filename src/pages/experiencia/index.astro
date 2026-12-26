@@ -15,7 +15,7 @@ const ETAPAS: [string, string, string[]][] = [
   ['Diagnóstico empresarial', 'Procesos, fricciones, excepciones, impacto y retorno potencial.', ['Procesos', 'Excepciones', 'Retorno']],
   ['GENIDEIA hoy', 'Diagnóstico + diseño + implementación progresiva para empresas.', ['Diagnóstico', 'Diseño', 'Implementación']],
 ];
-const KLUVER = [
+const CARGAS = [
   ['Remito', 'Qué se recibió y de quién'],
   ['Lote / bulto', 'Cada pieza con su identificador'],
   ['Manifiesto', 'Qué sale en cada vehículo'],
@@ -76,21 +76,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <div class="ex-diag">
         <article class="px-win ex-kl px-rv">
-          <div class="px-win-top"><i></i><i></i><i></i><span>Klüver · cadena de custodia</span><b class="px-live"><span></span>esquema</b></div>
+          <div class="px-win-top"><i></i><i></i><i></i><span>Logística · cadena de custodia</span><b class="px-live"><span></span>esquema</b></div>
           <div class="ex-kl-b">
             <span class="px-tag">Diagnóstico + diseño de solución</span>
             <h3>Saber dónde está cada carga, sin llamar a nadie.</h3>
             <div class="ex-chain" id="exChain">
               <i class="ex-chain-line"><b></b></i>
-              {KLUVER.map((k, i) => <button data-k={i}><span>{pad(i + 1)}</span><b>{k[0]}</b></button>)}
+              {CARGAS.map((k, i) => <button data-k={i}><span>{pad(i + 1)}</span><b>{k[0]}</b></button>)}
             </div>
-            <div class="ex-kl-info"><b id="exKlT">{KLUVER[0][0]}</b><span id="exKlD">{KLUVER[0][1]}</span></div>
+            <div class="ex-kl-info"><b id="exKlT">{CARGAS[0][0]}</b><span id="exKlD">{CARGAS[0][1]}</span></div>
             <ul class="ex-log" id="exLog" aria-live="off"></ul>
-            <div class="ex-row"><small>Propuesta de diseño. No presentada como sistema instalado.</small><button class="px-btn g sm" type="button" data-ir="kluver">Ver ficha</button></div>
+            <div class="ex-row"><small>Propuesta de diseño. No presentada como sistema instalado.</small><button class="px-btn g sm" type="button" data-ir="cargas">Ver ficha</button></div>
           </div>
         </article>
         <article class="px-win ex-ac px-rv">
-          <div class="px-win-top"><i></i><i></i><i></i><span>Acesur · visibilidad operativa</span><b class="px-live"><span></span>esquema</b></div>
+          <div class="px-win-top"><i></i><i></i><i></i><span>Distribución · visibilidad operativa</span><b class="px-live"><span></span>esquema</b></div>
           <div class="ex-kl-b">
             <span class="px-tag">Diagnóstico realizado</span>
             <h3>Ver antes lo que hoy se descubre tarde.</h3>
@@ -114,7 +114,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <text x="225" y="112" class="ct">Vista de</text><text x="225" y="126" class="ct">estados</text>
             </svg>
             <div class="ex-alerts" id="exAlerts"><span class="ok">Pedido #A-102 despachado</span></div>
-            <div class="ex-row"><small>Agrega visibilidad sin reemplazar lo que ya funciona.</small><button class="px-btn g sm" type="button" data-ir="acesur">Ver ficha</button></div>
+            <div class="ex-row"><small>Agrega visibilidad sin reemplazar lo que ya funciona.</small><button class="px-btn g sm" type="button" data-ir="pedidos">Ver ficha</button></div>
           </div>
         </article>
       </div>
@@ -189,9 +189,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function visible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
 
-  /* Klüver: cadena de custodia (ejemplo ilustrativo) */
+  /* Cadena de custodia (ejemplo ilustrativo) */
   var K = [['Remito', 'Qué se recibió y de quién'], ['Lote / bulto', 'Cada pieza con su identificador'], ['Manifiesto', 'Qué sale en cada vehículo'], ['Transferencias', 'Quién entrega y quién confirma'], ['Incidencias', 'Faltantes, daños o demoras'], ['Historial', 'Último punto comprobado']];
-  var LOG = ['Remito R-2207 recibido en base Montevideo', 'Lote L-14 · 6 bultos etiquetados', 'Manifiesto M-88 asignado a unidad 03', 'Transferencia confirmada por base Paysandú', 'Incidencia: 1 bulto con demora', 'Último punto comprobado: base Salto'];
+  var LOG = ['Remito R-2207 recibido en base 1', 'Lote L-14 · 6 bultos etiquetados', 'Manifiesto M-88 asignado a unidad 03', 'Transferencia confirmada por base 2', 'Incidencia: 1 bulto con demora', 'Último punto comprobado: base 3'];
   var chain = document.getElementById('exChain'), kb = chain.querySelectorAll('button'), kt = document.getElementById('exKlT'), kd = document.getElementById('exKlD'), log = document.getElementById('exLog'), ki = 0, kAuto = true, hh = 9, mm = 2;
   function kSet(i, write) {
     ki = i; kb.forEach(function (b, j) { b.classList.toggle('done', j <= i); b.classList.toggle('cur', j === i); });
@@ -202,7 +202,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   kSet(0, true);
   setInterval(function () { if (!kAuto || reduce || !visible(chain)) return; if (ki === K.length - 1) { log.innerHTML = ''; hh = 9; mm = 2; kSet(0, true); } else kSet(ki + 1, true); }, 1800);
 
-  /* Acesur: eventos de ejemplo */
+  /* Eventos de ejemplo */
   var AL = [['ok', 'Pedido #A-102 despachado'], ['ok', 'WhatsApp → pedido #A-117 confirmado'], ['bad', 'Excepción: devolución sin motivo cargado'], ['ok', 'Email → pedido #A-121 en depósito'], ['bad', 'Excepción: pedido #A-109 sin despacho hace 48 h'], ['ok', 'Teléfono → pedido #A-124 ingresado']], ai = 1, al = document.getElementById('exAlerts');
   setInterval(function () { if (reduce || !visible(al)) return; var a = AL[ai++ % AL.length], s = document.createElement('span'); s.className = a[0]; s.textContent = a[1]; al.prepend(s); while (al.children.length > 3) al.lastChild.remove(); }, 2100);
 })();

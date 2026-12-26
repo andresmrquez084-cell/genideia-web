@@ -7,7 +7,7 @@ import ProtoCover from '../ProtoCover.astro';
 const projects = PROJECTS as any[];
 const CATS = ['Todos', 'E-commerce', 'Gestión interna', 'Diagnósticos', 'Soluciones propias', 'Presencia digital'];
 const count = (c: string) => (c === 'Todos' ? projects.length : projects.filter((p) => p.cat === c).length);
-const INICIO = 'vanzza-web';
+const INICIO = 'ventas';
 ---
 <section class="sp" id="proyectos" data-sala data-inicio={INICIO}>
   <div class="px-shell sp-f" role="group" aria-label="Filtrar proyectos por tipo">
