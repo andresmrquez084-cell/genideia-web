@@ -1,12 +1,12 @@
 [
  {
-  "id": "donhers",
+  "id": "tienda",
   "cat": "E-commerce",
   "title": "Tienda online con catálogo, carrito y cobro digital",
-  "subtitle": "Relojes y accesorios · Donher's",
+  "subtitle": "Comercio electrónico",
   "state": "Proyecto desarrollado",
   "stateClass": "done",
-  "image": "/experiencia/images/donhers-card.webp",
+  "image": "",
   "summary": "Tienda propia con catálogo, fichas de producto, carrito y pagos con Mercado Pago.",
   "problem": "Vender online con una experiencia de marca propia, sin depender de un catálogo genérico.",
   "built": [
@@ -15,17 +15,49 @@
    "Checkout con Mercado Pago",
    "Diseño orientado a conversión"
   ],
-  "proof": "Capturas de la tienda desarrollada.",
-  "access": "private"
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
+  "access": "private",
+  "proto": {
+   "app": "Tienda online",
+   "nav": [
+    "Catálogo",
+    "Pedidos",
+    "Pagos",
+    "Descuentos"
+   ],
+   "activo": 1,
+   "kicker": "PEDIDOS / HOY",
+   "titulo": "Ventas de la tienda",
+   "num": "12",
+   "numLabel": "PEDIDOS NUEVOS",
+   "num2": "3",
+   "num2Label": "POR DESPACHAR",
+   "pasos": [
+    [
+     "Compra en la web",
+     "Carrito y pago"
+    ],
+    [
+     "Pedido confirmado",
+     "Aviso al cliente"
+    ]
+   ],
+   "estado": "Preparando envíos",
+   "movil": {
+    "k": "PEDIDO",
+    "t": "Compra confirmada",
+    "b": "Pago aprobado"
+   }
+  }
  },
  {
-  "id": "hcea",
+  "id": "galeria",
   "cat": "E-commerce",
   "title": "Galería y canal de venta online para artistas",
-  "subtitle": "Curaduría de arte uruguayo · Hecho con el Alma",
+  "subtitle": "Arte y cultura",
   "state": "Proyecto desarrollado",
   "stateClass": "done",
-  "image": "/experiencia/images/hcea-card.webp",
+  "image": "",
   "summary": "Plataforma que presenta artistas y obras, y ordena la consulta y la venta.",
   "problem": "Vender piezas de autor online sin que pierdan su valor ni su contexto.",
   "built": [
@@ -34,17 +66,49 @@
    "Curaduría visual",
    "Flujo de consulta y venta"
   ],
-  "proof": "Capturas de diseño y experiencia.",
-  "access": "private"
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
+  "access": "private",
+  "proto": {
+   "app": "Galería online",
+   "nav": [
+    "Obras",
+    "Artistas",
+    "Consultas",
+    "Ventas"
+   ],
+   "activo": 0,
+   "kicker": "OBRAS / CATÁLOGO",
+   "titulo": "Obras publicadas",
+   "num": "36",
+   "numLabel": "DISPONIBLES",
+   "num2": "5",
+   "num2Label": "CONSULTAS NUEVAS",
+   "pasos": [
+    [
+     "Ficha de la obra",
+     "Historia y medidas"
+    ],
+    [
+     "Consulta recibida",
+     "Con la obra indicada"
+    ]
+   ],
+   "estado": "Consulta por responder",
+   "movil": {
+    "k": "OBRA",
+    "t": "Consultar por la pieza",
+    "b": "Disponible"
+   }
+  }
  },
  {
-  "id": "vanzza-web",
+  "id": "ventas",
   "cat": "Gestión interna",
   "title": "Pedidos, puntos y comisiones para una red de vendedoras",
-  "subtitle": "Venta directa · Vanzza",
+  "subtitle": "Venta directa",
   "state": "Sistema / web desarrollada",
   "stateClass": "done",
-  "image": "/experiencia/images/vanzza-card.webp",
+  "image": "",
   "summary": "Tienda conectada con pedidos, vendedoras, puntos y comisiones en un panel administrativo.",
   "problem": "Pasar de un catálogo a una operación comercial con trazabilidad de cada pedido y cada comisión.",
   "built": [
@@ -53,17 +117,50 @@
    "Puntos por vendedora",
    "Base para comisiones y liquidaciones"
   ],
-  "proof": "Capturas del dashboard y flujo comercial.",
-  "access": "private"
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
+  "access": "private",
+  "proto": {
+   "app": "Venta directa",
+   "nav": [
+    "Resumen",
+    "Productos",
+    "Pedidos",
+    "Vendedoras",
+    "Liquidaciones"
+   ],
+   "activo": 2,
+   "kicker": "PEDIDOS / COMISIONES",
+   "titulo": "Pedidos de la semana",
+   "num": "27",
+   "numLabel": "CONFIRMADOS",
+   "num2": "4",
+   "num2Label": "POR LIQUIDAR",
+   "pasos": [
+    [
+     "Pedido entregado",
+     "Suma puntos"
+    ],
+    [
+     "Comisión calculada",
+     "Lista para liquidar"
+    ]
+   ],
+   "estado": "Cierre del período",
+   "movil": {
+    "k": "VENDEDORA",
+    "t": "Comisión acreditada",
+    "b": "Pedido entregado"
+   }
+  }
  },
  {
   "id": "tms",
   "cat": "Gestión interna",
   "title": "Gestión de viajes, flota y documentación para transporte",
-  "subtitle": "Sistema sectorial · GENIDEIA TMS",
+  "subtitle": "Transporte",
   "state": "Demo · acceso a pedido",
   "stateClass": "prototype",
-  "image": "/experiencia/images/kluver-card.webp",
+  "image": "",
   "summary": "Sistema adaptable para solicitudes, viajes, unidades, conductores, mantenimiento y documentación.",
   "problem": "Dar una vista común de la operación sin convertir WhatsApp y planillas en el sistema central.",
   "built": [
@@ -74,14 +171,47 @@
    "Mantenimiento",
    "Seguimiento del cliente"
   ],
-  "proof": "Demo sectorial navegable. Se muestra completa en reunión.",
-  "access": "private"
+  "proof": "La pantalla es una versión de ejemplo.",
+  "access": "private",
+  "proto": {
+   "app": "Transporte",
+   "nav": [
+    "Solicitudes",
+    "Viajes",
+    "Unidades",
+    "Documentación",
+    "Mantenimiento"
+   ],
+   "activo": 1,
+   "kicker": "VIAJES / HOY",
+   "titulo": "Viajes en curso",
+   "num": "9",
+   "numLabel": "EN RUTA",
+   "num2": "1",
+   "num2Label": "CON AVISO",
+   "pasos": [
+    [
+     "Viaje asignado",
+     "Unidad y conductor"
+    ],
+    [
+     "Libreta verificada",
+     "Antes de salir"
+    ]
+   ],
+   "estado": "Documentación al día",
+   "movil": {
+    "k": "VIAJE",
+    "t": "Tu carga está en camino",
+    "b": "Unidad asignada"
+   }
+  }
  },
  {
-  "id": "cevven",
+  "id": "gimnasio",
   "cat": "Gestión interna",
   "title": "Gestión de socios, membresías y acceso para gimnasios",
-  "subtitle": "Prototipo funcional · Cevven",
+  "subtitle": "Gimnasios",
   "state": "Prototipo funcional",
   "stateClass": "prototype",
   "image": "",
@@ -97,7 +227,7 @@
    "Automatizaciones y reportes",
    "Portal del socio con membresía, clases y perfil"
   ],
-  "proof": "Portada construida a partir del HTML real del prototipo de Cevven proporcionado para este portfolio.",
+  "proof": "La pantalla es una versión de ejemplo del prototipo.",
   "access": "private",
   "proto": {
    "app": "Gimnasio",
@@ -237,10 +367,10 @@
   }
  },
  {
-  "id": "agcontent",
+  "id": "propiedades",
   "cat": "Gestión interna",
   "title": "Biblioteca de propiedades y producción de contenido",
-  "subtitle": "Inmobiliaria · AG-CONTENT",
+  "subtitle": "Inmobiliarias",
   "state": "Sistema privado",
   "stateClass": "private",
   "image": "",
@@ -252,10 +382,8 @@
    "Piezas y formatos",
    "Flujo de publicación"
   ],
-  "proof": "Portada representativa del sistema privado, basada en su función y estructura de uso.",
-  "access": "public",
-  "url": "https://drive.google.com/file/d/1E5MVehS-mHx3quEMXBEt3JwhYqeNw_fb/view?usp=sharing",
-  "actionLabel": "Ver explicación →",
+  "proof": "La pantalla es una versión de ejemplo del sistema privado.",
+  "access": "private",
   "proto": {
    "app": "Inmobiliaria",
    "nav": [
@@ -290,10 +418,10 @@
   }
  },
  {
-  "id": "kluver",
+  "id": "cargas",
   "cat": "Diagnósticos",
   "title": "Trazabilidad de cargas y encomiendas entre bases",
-  "subtitle": "Transporte y logística · Klüver",
+  "subtitle": "Logística",
   "state": "Diagnóstico + diseño de solución",
   "stateClass": "diagnosis",
   "image": "",
@@ -344,13 +472,13 @@
   }
  },
  {
-  "id": "acesur",
+  "id": "pedidos",
   "cat": "Diagnósticos",
   "title": "Visibilidad de pedidos, excepciones y despacho",
-  "subtitle": "Distribución · Acesur",
+  "subtitle": "Distribución",
   "state": "Diagnóstico realizado",
   "stateClass": "diagnosis",
-  "image": "/experiencia/images/acesur-card.webp",
+  "image": "",
   "summary": "Análisis de una operación consolidada para detectar excepciones, demoras y trabajo manual sin reemplazar sus sistemas.",
   "problem": "La empresa ya tenía sistemas: la oportunidad era ver antes lo que hoy se descubre tarde.",
   "built": [
@@ -360,13 +488,45 @@
    "Hipótesis + puntos a validar"
   ],
   "proof": "Diagnóstico y propuesta de solución. Implementación pendiente de validación.",
-  "access": "private"
+  "access": "private",
+  "proto": {
+   "app": "Distribución",
+   "nav": [
+    "Pedidos",
+    "Depósito",
+    "Despacho",
+    "Devoluciones"
+   ],
+   "activo": 2,
+   "kicker": "DESPACHO / EXCEPCIONES",
+   "titulo": "Pedidos con demora",
+   "num": "4",
+   "numLabel": "PARA REVISAR",
+   "num2": "31",
+   "num2Label": "DESPACHADOS",
+   "pasos": [
+    [
+     "Pedido sin despacho",
+     "Aviso al responsable"
+    ],
+    [
+     "Devolución",
+     "Falta el motivo"
+    ]
+   ],
+   "estado": "Diagnóstico realizado",
+   "movil": {
+    "k": "EXCEPCIÓN",
+    "t": "Revisar pedido",
+    "b": "Sin despacho"
+   }
+  }
  },
  {
-  "id": "healthy-grains",
+  "id": "prospeccion",
   "cat": "Diagnósticos",
   "title": "Agentes de IA para prospección compartida entre empresas",
-  "subtitle": "Grupo de seis empresas · Healthy Grains",
+  "subtitle": "Grupos de empresas",
   "state": "Relevamiento técnico en curso",
   "stateClass": "diagnosis",
   "image": "",
@@ -393,10 +553,10 @@
    "activo": 0,
    "kicker": "PROSPECTOS / ASIGNACIÓN",
    "titulo": "Prospectos compartidos",
-   "num": "6",
-   "numLabel": "EMPRESAS DEL GRUPO",
-   "num2": "8",
-   "num2Label": "PREGUNTAS RELEVADAS",
+   "num": "18",
+   "numLabel": "PROSPECTOS ASIGNADOS",
+   "num2": "3",
+   "num2Label": "PARA UNA PERSONA",
    "pasos": [
     [
      "Prospecto asignado",
@@ -528,10 +688,10 @@
   "access": "private"
  },
  {
-  "id": "sara",
+  "id": "estetica",
   "cat": "Presencia digital",
   "title": "Web de servicios con reservas por WhatsApp",
-  "subtitle": "Centro estético · Sara",
+  "subtitle": "Estética",
   "state": "Proyecto desarrollado",
   "stateClass": "done",
   "image": "",
@@ -543,7 +703,7 @@
    "WhatsApp como canal central",
    "Contenido y branding"
   ],
-  "proof": "Proyecto de presencia digital. Acceso público a la web del cliente.",
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
   "access": "private",
   "proto": {
    "app": "Centro estético",
@@ -580,10 +740,10 @@
   }
  },
  {
-  "id": "lorena",
+  "id": "asesoras",
   "cat": "Presencia digital",
   "title": "Landing comercial para asesoras inmobiliarias",
-  "subtitle": "Inmobiliaria · Imperium",
+  "subtitle": "Inmobiliarias",
   "state": "Proyecto privado",
   "stateClass": "private",
   "image": "",
@@ -595,7 +755,7 @@
    "Prueba y CTA",
    "Adaptación mobile"
   ],
-  "proof": "Ficha de proyecto. El acceso completo no es público.",
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
   "access": "private",
   "proto": {
    "app": "Asesora inmobiliaria",
@@ -631,10 +791,10 @@
   }
  },
  {
-  "id": "tbo",
+  "id": "cadeteria",
   "cat": "Presencia digital",
   "title": "Web comercial para cadetería y última milla",
-  "subtitle": "Logística · TBO Express",
+  "subtitle": "Cadetería y última milla",
   "state": "Proyecto privado",
   "stateClass": "private",
   "image": "",
@@ -646,7 +806,7 @@
    "Arquitectura de servicios",
    "Base para futura operación digital"
   ],
-  "proof": "Ficha de proyecto y documentación de negocio.",
+  "proof": "La pantalla es una versión de ejemplo, sin datos del cliente.",
   "access": "private",
   "proto": {
    "app": "Cadetería",
@@ -683,13 +843,13 @@
   }
  },
  {
-  "id": "campero",
+  "id": "captacion",
   "cat": "Presencia digital",
   "title": "Web de captación para empresa de transporte",
-  "subtitle": "Transporte · Campero",
+  "subtitle": "Transporte",
   "state": "Prototipo desarrollado",
   "stateClass": "prototype",
-  "image": "/experiencia/images/campero-card.webp",
+  "image": "",
   "summary": "Experiencia web orientada a servicios, cobertura y contacto directo.",
   "problem": "Hacer entendible la operación de transporte y facilitar la consulta desde una sola página.",
   "built": [
@@ -698,7 +858,39 @@
    "Secciones comerciales",
    "Asistente de consulta"
   ],
-  "proof": "Captura del prototipo desarrollado.",
-  "access": "private"
+  "proof": "La pantalla es una versión de ejemplo del prototipo.",
+  "access": "private",
+  "proto": {
+   "app": "Web de transporte",
+   "nav": [
+    "Inicio",
+    "Servicios",
+    "Cobertura",
+    "Consultas"
+   ],
+   "activo": 3,
+   "kicker": "CONSULTAS / ORIGEN",
+   "titulo": "Pedidos de cotización",
+   "num": "7",
+   "numLabel": "NUEVOS",
+   "num2": "3",
+   "num2Label": "RESPONDIDOS",
+   "pasos": [
+    [
+     "Visita a la web",
+     "Servicio y destino"
+    ],
+    [
+     "Consulta por WhatsApp",
+     "Con la carga indicada"
+    ]
+   ],
+   "estado": "Cotización por enviar",
+   "movil": {
+    "k": "COTIZACIÓN",
+    "t": "Pedir presupuesto",
+    "b": "Origen y destino"
+   }
+  }
  }
 ]
