@@ -1,22 +1,23 @@
 ---
 // Proyectos reales del portfolio (misma fuente que /experiencia). Se recorre de costado.
 import P from '../../data/experiencia.json';
+import ProtoCover from '../ProtoCover.astro';
 import { RECORTES } from '../../data/recortes';
-const IDS = ['vanzza-web', 'tms', 'donhers', 'genideiaos', 'hcea', 'contentos', 'campero'];
-const lista = IDS.map((id) => (P as any[]).find((p) => p.id === id)).filter((p) => p?.image);
+const IDS = ['ventas', 'tms', 'tienda', 'genideiaos', 'gimnasio', 'bot', 'contentos'];
+const lista = IDS.map((id) => (P as any[]).find((p) => p.id === id)).filter((p) => p?.image || p?.proto);
 ---
 <section class="px-sec pp" id="proyectos">
   <div class="px-shell px-head"><div><p class="px-eb">Lo que ya construimos</p><h2 class="px-split">Trabajo real, <em>con su estado real.</em></h2></div><a class="px-btn g" href="/experiencia/">Ver los {P.length} proyectos</a></div>
   <div class="pp-t" tabindex="0" aria-label="Proyectos, se desplaza de costado">
     {lista.map((p) => (
-      <a class="pp-c" href={`/experiencia/#p-${p.id}`}><span class="pp-i"><img src={RECORTES[p.id] || p.image} alt="" width="900" height="560" loading="lazy" decoding="async" /></span><span class="pp-x"><small>{p.state}</small><b>{p.title}</b><span>{p.subtitle}</span></span></a>
+      <a class="pp-c" href={`/experiencia/#p-${p.id}`}><span class="pp-i">{RECORTES[p.id] || p.image ? <img src={RECORTES[p.id] || p.image} alt="" width="900" height="560" loading="lazy" decoding="async" /> : <ProtoCover p={p.proto} />}</span><span class="pp-x"><small>{p.state}</small><b>{p.title}</b><span>{p.subtitle}</span></span></a>
     ))}
   </div>
 </section>
 <style>
   .pp{padding-bottom:20px}.pp-t{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px max(16px,calc(50vw - 580px)) 110px;margin-bottom:-60px;perspective:1500px;scrollbar-width:thin;scrollbar-color:rgba(0,200,255,.4) transparent}.pp-t:focus-visible{outline:2px solid var(--s)}
   .pp-c{position:relative;flex:none;width:min(560px,84vw);scroll-snap-align:center;color:inherit;text-decoration:none;border-radius:26px;overflow:hidden;background:#0d1828;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 90px -50px rgba(0,110,255,.9);transition:box-shadow .4s}
-  .pp-i{display:block;aspect-ratio:16/10;overflow:hidden}.pp-i img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .9s var(--ease)}
+  .pp-i{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}.pp-i img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .9s var(--ease)}
   .pp-c:hover{box-shadow:inset 0 0 0 1px rgba(0,200,255,.6),0 60px 110px -46px rgba(0,150,255,1)}.pp-c:hover img{transform:scale(1.045)}.pp-c:focus-visible{outline:2px solid var(--s);outline-offset:4px}
   .pp-x{display:block;padding:20px 22px 24px;border-top:1px solid rgba(0,200,255,.18)}.pp-x small{display:inline-flex;padding:4px 11px;border-radius:99px;font-size:12px;color:var(--sl);background:rgba(0,200,255,.1);box-shadow:inset 0 0 0 1px rgba(0,200,255,.3)}
   .pp-x b{display:block;margin:12px 0 4px;font:600 20px/1.25 var(--display);letter-spacing:-.02em}.pp-x>span{color:var(--tx2);font-size:14.5px}
