@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Maqueta3D from '../components/premium/Maqueta3D.astro';
-import Probalo from '../components/premium/Probalo.astro';
+import ArmaTuSistema from '../components/premium/ArmaTuSistema.astro';
 import ProyectosPortada from '../components/premium/ProyectosPortada.astro';
 import AntesDespues from '../components/premium/AntesDespues.astro';
 import Cinta from '../components/premium/Cinta.astro';
@@ -68,7 +68,7 @@ const external = (h: string) => h.startsWith('http');
         <p class="px-lead px-rv">Diseñamos automatizaciones y soluciones a medida para reducir tareas manuales, ordenar operaciones y mejorar el seguimiento dentro de tu empresa.</p>
         <div class="px-cta px-rv">
           <a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a>
-          <a class="px-btn g" href="/experiencia/">Ver lo que construimos</a>
+          <a class="px-btn g" href="#arma">Armalo con tu negocio</a>
         </div>
         <p class="hm-pista px-rv">Tocá un edificio y usá su sistema</p>
       </div>
@@ -76,6 +76,14 @@ const external = (h: string) => h.startsWith('http');
   </section>
 
   <Cinta />
+
+  <div class="px-shell">
+    <ArmaTuSistema />
+    <section class="px-card px-close px-spot px-rv">
+      <div><p class="px-eb">Probá nuestros sistemas</p><h2>Diez sistemas para usar ahora.</h2><p>Uno por sector, con datos inventados: ventas, turnos, viajes, cargas, socios, pedidos y más.</p></div>
+      <a class="px-btn p" href="/sistemas/">Ver los diez</a>
+    </section>
+  </div>
 
   <ProyectosPortada />
 
@@ -94,8 +102,6 @@ const external = (h: string) => h.startsWith('http');
         ))}
       </div>
     </section>
-
-    <Probalo />
 
     <section class="px-sec" id="como">
       <div class="px-head"><div><p class="px-eb">Cómo trabajamos</p><h2 class="px-split">Cuatro pasos, siempre <em>sobre tu operación.</em></h2></div></div>
