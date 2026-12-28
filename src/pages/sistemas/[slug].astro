@@ -1,0 +1,50 @@
+---
+// Prototipo real de un lado y su video explicativo del otro. En celular el prototipo ocupa la pantalla y el video se abre con un botón.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROTOTIPOS, pedirlo, type Prototipo } from '../../data/prototipos';
+export function getStaticPaths() { return PROTOTIPOS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Prototipo };
+const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug);
+---
+<BaseLayout title={`${p.nombre} · GENIDEIA Company`} description={`Prototipo navegable para ${p.sector.toLowerCase()}: probalo desde el celular o la computadora, con el video que lo explica.`} path={`/sistemas/${p.slug}/`}>
+  <section class="pt" style={`--pc:${p.color}`}>
+    <header class="pt-h"><div><p>{p.sector}</p><h1>{p.nombre}</h1></div><button type="button" class="px-btn p pt-ver" aria-haspopup="dialog">Ver el video</button></header>
+    <div class="pt-g">
+      <div class="pt-f" data-ancho={p.ancho}><iframe src={p.app} title={`Prototipo: ${p.nombre}`} allow="fullscreen" loading="eager"></iframe></div>
+      <aside class="pt-v" aria-label="Video explicativo">
+        <div class="pt-vh"><b>Cómo funciona</b><button type="button" class="pt-x" aria-label="Cerrar el video">×</button></div>
+        <video controls playsinline preload="none" poster={p.videos[0].poster} src={p.videos[0].src}></video>
+        {p.videos.length > 1 && <div class="pt-l">{p.videos.map((v, i) => <button type="button" data-src={v.src} data-poster={v.poster} aria-pressed={i === 0 ? 'true' : 'false'}>{v.titulo}</button>)}</div>}
+        <div class="pt-t"><b>Probá esto</b><ul>{p.probar.map((x) => <li>{x}</li>)}</ul></div>
+      </aside>
+    </div>
+    <div class="pt-t pt-tm"><b>Probá esto</b><ul>{p.probar.map((x) => <li>{x}</li>)}</ul></div>
+    <footer class="pt-p"><p>Prototipo hecho por GENIDEIA, con un negocio y datos inventados. Lo que toques se borra al recargar.</p><div><a href={p.app}>Abrirlo en pantalla completa</a>{otros.map((o) => <a href={`/sistemas/${o.slug}/`}>{o.sector}: {o.nombre[0].toLowerCase() + o.nombre.slice(1)}</a>)}</div></footer>
+    <section class="px-card px-close px-spot pt-c"><div><h2>Este ya está creado. Lo adaptamos a tu negocio.</h2><p>Lo dejamos con {p.adapta}.</p></div><div class="pt-dos"><a class="px-btn p" href={pedirlo(p)} target="_blank" rel="noopener noreferrer">Quiero adaptarlo</a><a class="px-btn g" href="/sistemas/#a-medida">Necesito otra cosa</a></div></section>
+  </section>
+</BaseLayout>
+<style is:global>
+  .pt{padding:14px 24px 80px;max-width:1720px;margin:auto}.pt-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.pt-h p{margin:0;color:var(--sl);font-size:15px}.pt-h h1{font-size:clamp(26px,2.6vw,38px);line-height:1.1;margin:0}.pt .pt-ver,.pt-x{display:none}
+  .pt-g{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;height:max(620px,calc(100dvh - 176px))}.pt-f{border-radius:16px;overflow:hidden;position:relative;background:var(--pc);box-shadow:0 0 0 1px rgba(0,200,255,.28),0 50px 110px -50px rgba(0,110,255,.9)}.pt-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:0 0}
+  .pt-v{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#2b4a6b transparent}.pt-v video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;flex:none;display:block}.pt-vh{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+  .pt-l{display:grid;flex:none}.pt-l button{border:0;border-top:1px solid var(--line);background:none;color:var(--tx2);font:500 15px var(--sans);text-align:left;padding:11px 0;min-height:44px;cursor:pointer}.pt-l button[aria-pressed=true]{color:var(--s);font-weight:600}
+  .pt-t{font-size:15px;line-height:1.45;color:var(--tx2)}.pt-t b{color:var(--tx)}.pt-t ul{margin:6px 0 0;padding-left:18px;list-style:disc}.pt-t li{margin-bottom:5px}
+  .pt-p{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;margin:18px 0 60px;font-size:15px;color:var(--tx2)}.pt-p p{margin:0}.pt-p div{display:flex;flex-wrap:wrap;gap:8px 24px}.pt-p a{color:var(--s);padding:4px 0}.pt .pt-c{max-width:1160px;margin:0 auto}.pt-dos{display:flex;flex-wrap:wrap;gap:10px}.pt-tm{display:none}
+  @media(max-width:1099px){
+    .pt{padding:0 0 70px}.pt-h{padding:8px 14px 10px;margin:0;align-items:center}.pt-h h1{font-size:19px}.pt-h p{font-size:14px;line-height:1.3}.pt .pt-ver{display:inline-flex;height:44px;padding:0 15px;flex:none;font-size:14px}
+    .pt-g{display:block;height:calc(100dvh - 152px);min-height:560px}.pt-f{height:100%;border-radius:0}.pt-p,.pt .pt-c{margin-inline:16px}.pt-p{margin-bottom:40px}.pt-tm{display:block;margin:20px 16px 0}
+    .pt-v{position:fixed;inset:0;z-index:200;background:#0A0F1A;padding:14px 18px 30px;visibility:hidden;opacity:0;transition:opacity .2s}.pt-v.on{visibility:visible;opacity:1}.pt-v video{width:auto;height:min(66dvh,640px);max-width:100%;margin:auto}.pt-x{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+  }
+</style>
+<script>
+  const f = document.querySelector<HTMLElement>('.pt-f')!, fr = f.querySelector('iframe')!, v = document.querySelector<HTMLElement>('.pt-v')!, vid = v.querySelector('video')!, ver = document.querySelector<HTMLButtonElement>('.pt-ver')!;
+  // En laptop el prototipo conserva su versión de escritorio: se achica como mucho un 22 %.
+  const fit = () => { const w = f.clientWidth, a = +f.dataset.ancho!, k = innerWidth < 1100 ? 1 : Math.min(1, Math.max(0.78, w / a)); fr.style.width = w / k + 'px'; fr.style.height = f.clientHeight / k + 'px'; fr.style.transform = k < 1 ? `scale(${k})` : ''; };
+  new ResizeObserver(fit).observe(f); fit();
+  const cerrar = () => { v.classList.remove('on'); vid.pause(); document.body.style.overflow = ''; ver.focus(); };
+  ver.onclick = () => { v.classList.add('on'); document.body.style.overflow = 'hidden'; vid.play().catch(() => {}); v.querySelector<HTMLElement>('.pt-x')!.focus(); };
+  v.querySelector<HTMLElement>('.pt-x')!.onclick = cerrar;
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && v.classList.contains('on')) cerrar(); });
+  const bs = [...v.querySelectorAll<HTMLButtonElement>('.pt-l button')];
+  bs.forEach((b) => (b.onclick = () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); vid.poster = b.dataset.poster!; vid.src = b.dataset.src!; vid.play().catch(() => {}); }));
+</script>
