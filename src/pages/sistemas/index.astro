@@ -2,12 +2,11 @@
 // Sistemas ya creados, por rubro, listos para adaptar. Al final, el armador para quien necesita otra cosa.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArmaTuSolucion from '../../components/premium/ArmaTuSolucion.astro';
-import { PROTOTIPOS, captura, pedirlo } from '../../data/prototipos';
-const sectores = [...new Set(PROTOTIPOS.map((p) => p.sector))].map((n) => ({ n, id: n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-'), l: PROTOTIPOS.filter((p) => p.sector === n) }));
+import { SECTORES as sectores, captura, pedirlo } from '../../data/prototipos';
 ---
-<BaseLayout title="Sistemas listos para adaptar a tu negocio · GENIDEIA Company" description="Sistemas que ya creamos para restaurantes, gimnasios, odontología, talleres, exportadoras, estudios jurídicos y aduanas. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
+<BaseLayout title="Sistemas que hemos desarrollado · GENIDEIA Company" description="Sistemas que hemos desarrollado para restaurantes, gimnasios, odontología, talleres, exportadoras, estudios jurídicos y aduanas. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
   <div class="px-shell sl">
-    <header class="sl-h"><h1 class="px-split">Sistemas que ya creamos, <em>listos para adaptar a tu negocio.</em></h1><p class="px-lead px-rv">Probalos ahora. Si tu negocio está acá, adaptamos esa misma solución a tu caso. Si necesitás otra, armala abajo y la hacemos.</p></header>
+    <header class="sl-h"><h1 class="px-split">Sistemas que hemos desarrollado, <em>listos para adaptar a tu negocio.</em></h1><p class="px-lead px-rv">Probalos ahora. Si el tuyo no está, contanos qué necesitás al final.</p></header>
     <div class="sl-todos"><nav class="sl-n" aria-label="Elegí tu rubro">{sectores.map((s) => <a href={`#${s.id}`}>{s.n}</a>)}<a href="#a-medida" class="o">Necesito otra cosa</a></nav>
     {sectores.map((s) => (
       <section class="sl-s" id={s.id}><h2>{s.n}</h2>
