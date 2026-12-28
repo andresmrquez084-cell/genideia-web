@@ -7,6 +7,7 @@ export type Prototipo = {
   videos: { titulo: string; src: string; poster: string }[];
 };
 const taller = (n: string, titulo: string) => ({ titulo, src: `/videos/presentacion/taller/${n}.mp4`, poster: `/videos/presentacion/taller/${n}-poster.jpg` });
+const vid = (n: string, titulo: string) => ({ titulo, src: `/videos/sistemas/${n}.mp4`, poster: `/videos/sistemas/${n}.jpg` });
 export const PROTOTIPOS: Prototipo[] = [
   {
     slug: 'menu-restaurante', sector: 'Restaurantes', nombre: 'Menú digital con platos en 3D', app: '/prototipos/menu/index.html', ancho: 1080, color: '#4a1531',
@@ -49,6 +50,24 @@ export const PROTOTIPOS: Prototipo[] = [
     que: 'Cada auto con su orden, su presupuesto y su historial. El cliente sigue el trabajo desde un código QR.', adapta: 'tus puestos, tus proveedores y tus servicios',
     probar: ['Escribí el nombre de tu taller y elegí un color.', 'Tocá un auto del piso y avanzá su orden.', 'Sacá un turno por WhatsApp y mirá la agenda.', 'En Bitácora QR, mirá qué ve el cliente.'],
     videos: [taller('01-presentacion', 'Presentación'), taller('02-atencion', 'Atención y turnos'), taller('03-organizacion', 'Organización del taller'), taller('04-presupuestos', 'Presupuestos y proveedores'), taller('05-historial', 'Historial y recordatorios')],
+  },
+  {
+    slug: 'agroexportadora', sector: 'Agroexportadoras', nombre: 'Embarques, papeles y cobros', app: '/prototipos/agro/index.html', ancho: 1080, color: '#14402a',
+    que: 'Cada venta al exterior con su barco en el mapa, sus papeles, su contenedor y su cobro. Si algo falta o se atrasa, te enterás antes.', adapta: 'tus productos, tus mercados y los papeles que te piden',
+    probar: ['Escribí el nombre de tu empresa y miralo en el contenedor.', 'Simulá una demora y mandale el aviso al comprador.', 'Subí el certificado que falta y mirá qué encuentra.', 'Completá la carga de miel y girá el contenedor.'],
+    videos: [vid('agro-1', 'Embarques y documentos'), vid('agro-2', 'Mercados y compradores'), vid('agro-3', 'Cobros e inventario'), vid('agro-4', 'Panel general y permisos')],
+  },
+  {
+    slug: 'estudio-juridico', sector: 'Estudios jurídicos', nombre: 'Correos, asuntos y honorarios', app: '/prototipos/juridico/index.html', ancho: 1080, color: '#3a3d44',
+    que: 'Lee cada correo, arma la tarea y deja la respuesta escrita. Junta los papeles del cliente nuevo y las horas para facturar. Siempre aprueba un abogado.', adapta: 'tus áreas, tus modelos de contrato y tu forma de cobrar',
+    probar: ['Escribí el nombre de tu estudio y elegí un color.', 'Leé un correo, cambiá la respuesta y mandala.', 'Verificá la fecha de la audiencia en Asuntos.', 'En Honorarios, sumá la hora que nadie anotó.'],
+    videos: [vid('juridico-1', 'Correos y tareas'), vid('juridico-2', 'Documentos y clientes nuevos'), vid('juridico-3', 'Asuntos y vencimientos'), vid('juridico-4', 'Honorarios y cobranzas')],
+  },
+  {
+    slug: 'despachante-aduana', sector: 'Aduanas', nombre: 'Papeles y operaciones de aduana', app: '/prototipos/aduanas/index.html', ancho: 1080, color: '#1e2861',
+    que: 'Lee los papeles que llegan por correo, los compara y marca lo que no coincide. Y les contesta a tus clientes cómo viene su carga.', adapta: 'tus documentos, tus clientes y los sistemas que ya usás',
+    probar: ['Escribí el nombre de tu agencia y elegí un color.', 'Leé los tres papeles y encontrá la diferencia.', 'En Clientes, preguntá cuánto vas a pagar de impuestos.', 'En Consultar, preguntá qué vence esta semana.'],
+    videos: [vid('aduanas-1', 'Lectura de documentos'), vid('aduanas-2', 'Control de documentos'), vid('aduanas-3', 'Correos ordenados'), vid('aduanas-4', 'Seguimiento de operaciones'), vid('aduanas-5', 'Atención a clientes'), vid('aduanas-6', 'Pedidos de presupuesto'), vid('aduanas-7', 'Asistente para el equipo'), vid('aduanas-8', 'Cómo trabajamos')],
   },
 ];
 
