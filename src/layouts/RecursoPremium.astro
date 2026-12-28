@@ -8,6 +8,8 @@ interface Props {
   tipo?: string;
   barLabel?: string;
   palabraClave?: string;
+  /** Idioma de los textos fijos. En inglés se ocultan el grupo y el bloque de empresas, que son en español. */
+  idioma?: 'es' | 'en';
   chips?: string[];
   indice?: { id: string; label: string }[];
   mclassUrl?: string;
@@ -19,6 +21,7 @@ const {
   tipo = 'Guía',
   barLabel = 'Guía · @andresalbornoz.ai',
   palabraClave,
+  idioma = 'es',
   chips = [],
   indice = [],
   mclassUrl,
@@ -30,6 +33,10 @@ const {
   ],
 } = Astro.props;
 
+const en = idioma === 'en';
+const L = en
+  ? { pdf: 'Save as PDF', dm: 'DM keyword', indice: 'In this guide', cerrar: 'Close all answers', abrir: 'Open all answers', copiado: 'Copied!', sel: 'Selected: copy with Cmd/Ctrl+C' }
+  : { pdf: 'Guardar en PDF', dm: 'palabra clave del DM', indice: 'En esta guía', cerrar: 'Cerrar todas las respuestas', abrir: 'Abrir todas las respuestas', copiado: '¡Copiado!', sel: 'Seleccionado: copiá con Cmd/Ctrl+C' };
 const WA = '59892302941';
 const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola Andrés, vi "${titulo}" y quiero preguntarte algo. Te cuento:`)}`;
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? 'recurso';
@@ -37,7 +44,7 @@ const empresaUrl = `https://andres.genideiacompany.com/?utm_source=recurso&utm_m
 const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={idioma} data-cerrar={L.cerrar} data-abrir={L.abrir} data-copiado={L.copiado} data-sel={L.sel}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -219,7 +226,7 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
 
   <header class="bar">
     <a class="bb" href="https://andres.genideiacompany.com/"><img src="/img/symbol-gii.png" alt="" width="32" height="32" /><span>{barLabel}</span></a>
-    <button type="button" onclick="window.print()">Guardar en PDF</button>
+    <button type="button" onclick="window.print()">{L.pdf}</button>
   </header>
 
   <main class="wrap">
@@ -227,13 +234,13 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
       <div class="kicker">{tipo} · GENIDEIA</div>
       <h1><slot name="titulo">{titulo}</slot></h1>
       <p class="lead"><slot name="lead">{descripcion}</slot></p>
-      <div class="by">Andrés Albornoz{palabraClave && (<Fragment> · palabra clave del DM: <b>{palabraClave}</b></Fragment>)}</div>
+      <div class="by">Andrés Albornoz{palabraClave && (<Fragment> · {L.dm}: <b>{palabraClave}</b></Fragment>)}</div>
       {chips.length > 0 && (<div class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</div>)}
     </section>
 
     {indice.length > 0 && (
-      <nav class="toc" aria-label="Índice de la guía">
-        <b>En esta guía</b>
+      <nav class="toc" aria-label={L.indice}>
+        <b>{L.indice}</b>
         <ol>{indice.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ol>
       </nav>
     )}
@@ -241,7 +248,7 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
     <article class="doc">
       <slot />
 
-      <section class="mclass big">
+      {!en && (<Fragment><section class="mclass big">
         <div class="badge">Comunidad gratuita</div>
         <h3>Sumate a la comunidad de Claude</h3>
         <p class="sub">Recursos, clases grabadas y dudas resueltas — todo gratis, todo en el grupo.</p>
@@ -256,7 +263,7 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
           <p>Si no sabés si estás perdiendo dinero con las operaciones que se llevan a cabo, tengo algo para vos.</p>
         </div>
         <a class="btn g" href={empresaUrl}>Ver solución →</a>
-      </aside>
+      </aside></Fragment>)}
     </article>
   </main>
   <p class="foot"><a href="https://genideiacompany.com/">GENIDEIA Company</a> · Montevideo, Uruguay</p>
@@ -318,7 +325,7 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
         b.addEventListener('click', function () {
           var all = document.querySelectorAll('details'); var open = !(all[0] && all[0].open);
           all.forEach(function (d) { d.open = open; });
-          b.textContent = open ? 'Cerrar todas las respuestas' : 'Abrir todas las respuestas';
+          b.textContent = open ? doc.dataset.cerrar : doc.dataset.abrir;
         });
       });
       // Botón "Copiar" de los bloques de código.
@@ -326,10 +333,10 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
         btn.addEventListener('click', function () {
           var code = btn.parentElement.querySelector('code');
           var txt = code ? code.innerText : '';
-          function ok() { var prev = btn.textContent; btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = prev; }, 1800); }
+          function ok() { var prev = btn.textContent; btn.textContent = doc.dataset.copiado; setTimeout(function () { btn.textContent = prev; }, 1800); }
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { sel(code); });
           else sel(code);
-          function sel(node) { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Seleccionado: copiá con Cmd/Ctrl+C'; }
+          function sel(node) { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = doc.dataset.sel; }
         });
       });
     })();
