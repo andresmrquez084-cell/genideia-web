@@ -1,0 +1,87 @@
+---
+// Lead magnet en inglés · palabra clave: CONNECT (reel "4 connectors", versión en inglés de "4 conectores").
+// URL pública: /recursos/claude-connectors · versión en español: /recursos/conectores-mcp
+// Mismos comandos, probados el 27/12/2026 con Claude Code 2.1.267: context7, playwright y firecrawl conectan;
+// composio queda en "Needs authentication" hasta autorizarlo con /mcp (ese inicio de sesión no se probó).
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const indice = [
+{id:'what',label:'What each connector does'},{id:'before',label:'Before you start'},{id:'install',label:'Step 1 · All 4 in one message'},{id:'authorize',label:'Step 2 · Authorize Composio'},{id:'try',label:'Step 3 · Try them'},{id:'manual',label:'Install them manually'},{id:'app',label:'If you use the Claude app'},{id:'safety',label:'Stay safe'},{id:'help',label:'If something fails'}];
+const pEasy = `I want you to set up 4 connectors (MCP servers) in Claude Code.
+Do them one at a time, show me each command before running it, and tell me if any of them fails.
+
+1) Context7: up-to-date documentation for libraries and tools.
+   claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp@latest
+
+2) Firecrawl: pull information from web pages (free access, no key).
+   claude mcp add --scope user --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
+
+3) Playwright: control a real browser.
+   claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
+
+4) Composio: connect to my apps and take action in them.
+   claude mcp add --scope user --transport http composio https://connect.composio.dev/mcp
+
+When you finish:
+- Run "claude mcp list" and show me the status of all 4.
+- It's normal for Composio to say "Needs authentication": remind me that I authorize it myself with /mcp.
+- Remind me to close and reopen Claude Code so they load.
+Don't ask me for keys or passwords in the chat, and don't install anything else.`;
+const cmd = [
+['Context7','claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp@latest'],
+['Firecrawl','claude mcp add --scope user --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp'],
+['Playwright','claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest'],
+['Composio','claude mcp add --scope user --transport http composio https://connect.composio.dev/mcp'],
+['Check the status of all four','claude mcp list']];
+const tests = [
+['Context7','Use Context7 to look up the current documentation for [LIBRARY] and tell me how to [WHAT YOU NEED]. Tell me which version you are looking at.'],
+['Firecrawl','Use Firecrawl to read this page: [LINK]. Pull the product names, prices and availability, and put them in a table.'],
+['Playwright','Use Playwright to open [LINK], search for [SOMETHING] in the site’s search box, and tell me step by step what you did and what you found.'],
+['Composio','Use Composio to look at today’s emails in my Gmail and summarize the 3 most important ones. Don’t reply to or delete anything.']];
+---
+<RecursoPremium idioma="en" titulo="4 connectors for Claude: install them with one message" descripcion="Context7, Firecrawl, Playwright and Composio. Paste one message into Claude Code and it sets them up, with no keys to paste. Includes a test for each one and fixes if something fails." tipo="Guide" barLabel="Guide · Andrés Albornoz" palabraClave="CONNECT" chips={['No keys to paste','One message','Tested commands','3 steps']} indice={indice}>
+<Fragment slot="titulo">4 connectors for Claude: install them with <em>one message</em></Fragment>
+<Fragment slot="lead">A connector (MCP) gives Claude a new ability: checking current documentation, reading web pages, controlling a browser or using your apps. This message sets up all four.</Fragment>
+
+<h2 id="what"><span class="n">1</span>What each connector does</h2>
+<div class="grid2"><div class="mini"><b>Context7</b><p>Gives Claude up-to-date documentation, so it doesn’t work with outdated information.</p></div><div class="mini"><b>Firecrawl</b><p>Pulls the content of web pages so Claude can organize it and work on it.</p></div><div class="mini"><b>Playwright</b><p>Controls a real browser: it clicks, fills in fields and navigates.</p></div><div class="mini"><b>Composio</b><p>Connects Claude to more than 1,000 apps, such as Gmail, Notion or Slack, and takes action in them.</p></div></div>
+
+<h2 id="before"><span class="n">2</span>Before you start</h2>
+<ul class="check"><li><div><b>Claude Code installed</b>With your Claude account. It’s also in the Claude app, under the Code tab.</div></li><li><div><b>Node.js 20 or newer</b>Context7 and Playwright need it. Not sure if you have it? Ask Claude.</div></li><li><div><b>Google Chrome</b>It’s the browser Playwright uses by default.</div></li><li><div><b>A free Composio account</b>You create it on the spot when you authorize the connector.</div></li></ul>
+<div class="note ok"><div><b>No keys to paste.</b> Firecrawl offers free access without a key, with usage limits, and Composio is authorized by signing in from your browser.</div></div>
+
+<h2 id="install"><span class="n">3</span>Step 1 · All 4 in one message</h2>
+<p>Open Claude Code, paste this message and approve each command:</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pEasy}</code></pre></div>
+<p>When it’s done, <b>close and reopen Claude Code</b>. Context7, Firecrawl and Playwright should show as connected.</p>
+
+<h2 id="authorize"><span class="n">4</span>Step 2 · Authorize Composio</h2>
+<ol class="steps"><li><div><b>Type /mcp</b> inside Claude Code.</div></li><li><div><b>Choose composio</b> and the option to authenticate.</div></li><li><div><b>Sign in</b> from the browser window that opens and accept the permission.</div></li></ol>
+<p>You connect each app later, the first time you use it: Composio gives you a link to authorize it.</p>
+
+<h2 id="try"><span class="n">5</span>Step 3 · Try them</h2>
+<p>The message installs the connectors. They become useful when you ask for something specific:</p>
+{tests.map(([n, x]) => <><h3>{n}</h3><div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{x}</code></pre></div></>)}
+
+<h2 id="manual"><span class="n">6</span>Install them manually</h2>
+<p>If you prefer the terminal, run the commands one at a time:</p>
+{cmd.map(([n, x]) => <><h3>{n}</h3><div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{x}</code></pre></div></>)}
+<p>To remove one: <b>claude mcp remove --scope user</b> followed by the connector’s name.</p>
+
+<h2 id="app"><span class="n">7</span>If you use the Claude app</h2>
+<p>You can also add Composio without the terminal, right from the chat:</p>
+<ol class="steps"><li><div><b>Click the + button</b> in the message box and open Connectors.</div></li><li><div><b>Add a custom connector</b> and name it Composio.</div></li><li><div><b>Paste the address</b> https://connect.composio.dev/mcp and authorize it.</div></li></ol>
+<p>Playwright runs on your computer, so you install it with Claude Code.</p>
+
+<h2 id="safety"><span class="n">8</span>Stay safe</h2>
+<ul class="check"><li><div><b>Ask to see the plan first</b>With Composio and Playwright, Claude can send, buy or delete. Always add: “show me the plan and wait for my OK.”</div></li><li><div><b>Only connect what you’ll use</b>Every app you authorize gives access to your data. You can remove it from your Composio account.</div></li><li><div><b>Never paste keys into a chat</b>If a tool needs one, enter it yourself where it belongs.</div></li><li><div><b>Respect each site’s rules</b>Not every page allows its content to be extracted.</div></li></ul>
+
+<h2 id="help"><span class="n">9</span>If something fails</h2>
+<button type="button" class="expand" data-expand-all>Open all answers</button>
+<details><summary>Composio says “Needs authentication”</summary><div><p>That’s expected until you authorize it. Type <b>/mcp</b>, choose composio and sign in.</p></div></details>
+<details><summary>Context7 or Playwright won’t connect</summary><div><p>It’s usually Node.js. Run <b>node -v</b>: it should say v20 or higher. The first time takes a little longer because they need to download.</p></div></details>
+<details><summary>Playwright doesn’t open the browser</summary><div><p>Check that Google Chrome is installed. If it isn’t, ask Claude to install the Playwright browser.</p></div></details>
+<details><summary>It says the connector already exists</summary><div><p>You already had it installed. Remove it with <b>claude mcp remove --scope user</b> and its name, then run the command again.</p></div></details>
+<details><summary>Firecrawl hits a usage limit</summary><div><p>Access without a key is limited. A free account at firecrawl.dev gives you more usage and more features; follow their guide for Claude Code.</p></div></details>
+<details><summary>Is it free?</summary><div><p>You can use Context7, Playwright and Firecrawl without paying; the two that run in the cloud have limits. Composio has a free plan. Claude Code requires your own plan.</p></div></details>
+<details><summary>Do I have to install them for every project?</summary><div><p>No. With <b>--scope user</b> they’re available in all your projects.</p></div></details>
+</RecursoPremium>
