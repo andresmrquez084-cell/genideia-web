@@ -26,6 +26,36 @@
       "permanent": true
     },
     {
+      "source": "/ejemplos",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejemplos/",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/potenciabilidad",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/potenciabilidad/",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/sistemaclientes",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/sistemaclientes/",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
       "source": "/empresa",
       "destination": "https://andres.genideiacompany.com/",
       "permanent": true
