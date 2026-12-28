@@ -1,0 +1,44 @@
+---
+// Sistemas ya creados, por rubro, listos para adaptar. Al final, el armador para quien necesita otra cosa.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArmaTuSolucion from '../../components/premium/ArmaTuSolucion.astro';
+import { PROTOTIPOS, captura, pedirlo } from '../../data/prototipos';
+const sectores = [...new Set(PROTOTIPOS.map((p) => p.sector))].map((n) => ({ n, id: n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-'), l: PROTOTIPOS.filter((p) => p.sector === n) }));
+---
+<BaseLayout title="Sistemas listos para adaptar a tu negocio · GENIDEIA Company" description="Sistemas que ya creamos para restaurantes, gimnasios, odontología y talleres. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
+  <div class="px-shell sl">
+    <header class="sl-h"><h1 class="px-split">Sistemas que ya creamos, <em>listos para adaptar a tu negocio.</em></h1><p class="px-lead px-rv">Probalos ahora. Si tu negocio está acá, adaptamos esa misma solución a tu caso. Si necesitás otra, armala abajo y la hacemos.</p></header>
+    <div class="sl-todos"><nav class="sl-n" aria-label="Elegí tu rubro">{sectores.map((s) => <a href={`#${s.id}`}>{s.n}</a>)}<a href="#a-medida" class="o">Necesito otra cosa</a></nav>
+    {sectores.map((s) => (
+      <section class="sl-s" id={s.id}><h2>{s.n}</h2>
+        <div class="sl-g">{s.l.map((p, i) => (
+          <article class:list={['sl-c', 'px-rv', s.l.length % 2 && i === 0 && 'a']} style={`--pc:${p.color}`}>
+            <a class="sl-f" href={`/sistemas/${p.slug}/`} tabindex="-1" aria-hidden="true"><img class="d" src={`${captura(p)}.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="m" src={`${captura(p)}-cel.webp`} alt="" width="480" height="985" loading="lazy" decoding="async" /></a>
+            <div class="sl-t"><h3>{p.nombre}</h3><p>{p.que}</p><p class="ad"><b>Lo adaptamos con</b> {p.adapta}.</p><div class="sl-b"><a class="px-btn p" href={`/sistemas/${p.slug}/`} aria-label={`Probar ${p.nombre}`}>Probarlo</a><a class="px-btn g" href={pedirlo(p)} target="_blank" rel="noopener noreferrer" aria-label={`Quiero adaptar ${p.nombre}`}>Quiero adaptarlo</a></div></div>
+          </article>))}
+        </div>
+      </section>))}
+    <p class="sl-nota">Los negocios, las personas y los números que ves en cada sistema son inventados. Lo que toques se borra al recargar.</p></div>
+    <ArmaTuSolucion />
+  </div>
+</BaseLayout>
+<style is:global>
+  .sl{padding:56px 0 110px}.sl-h{max-width:1080px}.sl-h h1{font-size:clamp(36px,5.6vw,76px);line-height:1.03;margin:0 0 22px}.sl-h .px-lead{max-width:62ch}
+  .sl-n{position:sticky;top:92px;z-index:20;display:flex;gap:6px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:38px 0 20px;padding:6px;border-radius:999px;background:rgba(9,17,32,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px -25px #000}
+  .sl-n a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--tx);text-decoration:none;font:500 15px var(--sans);transition:background .2s}.sl-n a:hover{background:rgba(255,255,255,.08)}.sl-n a.on{background:linear-gradient(135deg,#0070e8,#0098d8);color:#fff}.sl-n a.o{color:var(--sl)}.sl-n a.o.on{color:#fff}.sl-n a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+  .sl-s{padding-top:56px;scroll-margin-top:110px}.sl-s>h2{font-size:clamp(27px,3.2vw,42px);margin:0 0 24px}.sl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .sl-c{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)),#0c1626;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column}.sl-c.a{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:center}
+  .sl-f{position:relative;display:block;aspect-ratio:1.5;overflow:hidden;background:radial-gradient(120% 100% at 30% 0,color-mix(in srgb,var(--pc) 72%,#5aa9ff 28%),color-mix(in srgb,var(--pc) 70%,#050b16))}.sl-c.a .sl-f{height:100%;aspect-ratio:auto;min-height:470px}
+  .sl-f img{position:absolute;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,.75);transition:transform .7s cubic-bezier(.2,.8,.2,1)}.sl-f .d{left:6%;top:11%;width:78%;height:auto;border-radius:12px}.sl-f .m{right:6%;bottom:-9%;width:21.5%;height:auto;border-radius:16px;border:4px solid #0b0d11}.sl-c.a .d{top:50%;translate:0 -54%}.sl-c.a .m{bottom:7%;width:20%}
+  @media(hover:hover){.sl-c:hover .d{transform:translate3d(-1%,-1.4%,0) scale(1.015)}.sl-c:hover .m{transform:translate3d(-4%,-5%,0)}}
+  .sl-t{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}.sl-c.a .sl-t{padding:34px 38px;flex:none}.sl-t h3{font-size:clamp(21px,2vw,27px);line-height:1.18;margin:0 0 10px}.sl-t p{margin:0 0 12px;color:var(--tx2);font-size:16px;line-height:1.55}.sl-t .ad b{color:var(--tx);font-weight:600}.sl-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+  .sl-nota{margin:34px 0 0;color:#9AA4B2;font-size:14.5px}
+  @media(max-width:900px){.sl{padding-top:26px}.sl-n{top:76px;margin:26px -16px 6px;max-width:none;width:auto;border-radius:0;padding:6px 16px}.sl-n a{padding:0 14px}.sl-s{padding-top:38px;scroll-margin-top:130px}.sl-g,.sl-c.a{grid-template-columns:minmax(0,1fr)}.sl-g{gap:18px}.sl-c.a{display:flex;align-items:stretch}.sl-f,.sl-c.a .sl-f{aspect-ratio:1.28;height:auto;min-height:0}.sl-c .sl-f .d{left:5%;top:9%;translate:none;width:84%}.sl-c .sl-f .m{width:29%;right:5%;bottom:-14%;border-width:3px;border-radius:13px}.sl-t,.sl-c.a .sl-t{padding:20px 18px 22px}.sl-b .px-btn{flex:1 1 auto}}
+</style>
+<script>
+  // El rubro que se está mirando queda marcado en la barra.
+  const as = [...document.querySelectorAll<HTMLAnchorElement>('.sl-n a')], nav = document.querySelector<HTMLElement>('.sl-n')!;
+  const secs = as.map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!)!);
+  let act = -1; const mira = () => { let n = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.42) n = i; }); if (n === act) return; act = n; as.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) { a.setAttribute('aria-current', 'true'); nav.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', mira, { passive: true }); mira();
+</script>
