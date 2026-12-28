@@ -72,5 +72,11 @@ export const PROTOTIPOS: Prototipo[] = [
 ];
 
 export const captura = (p: Prototipo) => '/img/sistemas/' + p.app.split('/')[2];
+// Los rubros en orden, cada uno con sus sistemas. `href` va directo al sistema si el rubro tiene uno solo.
+export const SECTORES = [...new Set(PROTOTIPOS.map((p) => p.sector))].map((n) => {
+  const l = PROTOTIPOS.filter((p) => p.sector === n), id = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-');
+  return { n, id, l, href: l.length === 1 ? `/sistemas/${l[0].slug}/` : `/sistemas/#${id}` };
+});
 export const wa = (texto: string) => 'https://wa.me/59892302941?text=' + encodeURIComponent(texto);
 export const pedirlo = (p: Prototipo) => wa(`Hola Andrés, probé en la web el sistema "${p.nombre}" (${p.sector.toLowerCase()}) y quiero adaptarlo a mi negocio.`);
+export const DIAGNOSTICO = wa('Hola Andrés, vi la web y quiero agendar un diagnóstico para mi empresa.');

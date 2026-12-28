@@ -59,7 +59,7 @@ describe('visitante sin sesión', () => {
     }
   });
   test('páginas comerciales siguen públicas', async () => {
-    for (const p of ['/', '/academy/', '/academy/1a1/', '/academy/grupal/', '/academy/acceso/', '/empresa/']) {
+    for (const p of ['/', '/academy/', '/academy/1a1/', '/academy/grupal/', '/academy/acceso/', '/sistemas/']) {
       const r = await call(p);
       assert.equal(r.status, 200, p);
       assert.equal(leaks(r), true, p);

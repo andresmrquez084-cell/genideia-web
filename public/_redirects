@@ -1,5 +1,8 @@
 # Generado desde vercel.json (reglas por ruta). Las reglas por host van en Cloudflare Redirect Rules.
 /crm /crm/ 301
-/experiencia /experiencia/ 301
+/experiencia /sistemas/ 301
+/experiencia/ /sistemas/ 301
+/feed /sistemas/ 301
+/feed/ /sistemas/ 301
 /empresa https://andres.genideiacompany.com/ 301
 /empresa/ https://andres.genideiacompany.com/ 301

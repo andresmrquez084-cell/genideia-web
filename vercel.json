@@ -7,7 +7,22 @@
     },
     {
       "source": "/experiencia",
-      "destination": "/experiencia/",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/experiencia/",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/sistemas/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/sistemas/",
       "permanent": true
     },
     {

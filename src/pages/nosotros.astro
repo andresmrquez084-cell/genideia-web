@@ -1,14 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { DIFERENCIALES } from '../data/soluciones';
-import Cinta from '../components/premium/Cinta.astro';
-import HorasPerdidas from '../components/premium/HorasPerdidas.astro';
+import { DIAGNOSTICO } from '../data/prototipos';
 
 const socios = [
   {
     nombre: 'Andrés Albornoz',
     rol: 'Fundador · Sistemas y automatización',
-    desc: 'Andrés diagnostica el proceso, diseña el sistema y lo construye. Es con quien hablás primero.',
     ig: 'https://instagram.com/andresalbornoz.ai',
     handle: '@andresalbornoz.ai',
     linkedin: 'https://www.linkedin.com/in/andres-albornoz-b498823a4',
@@ -18,31 +15,23 @@ const socios = [
 ];
 
 const bloques = [
-  ['Somos', 'Andrés, fundador de GENIDEIA, trabajando desde Montevideo, Uruguay con empresas de Latinoamérica y todo el mundo.'],
-  ['Te ofrecemos', 'Sistemas a medida de tu operación: seguimiento comercial, gestión de personal, paneles internos, logística, automatización de tareas repetitivas. Construimos alrededor de cómo funciona tu empresa hoy.'],
-  ['Cómo empezar', 'Un diagnóstico gratis para ver dónde se pierde tiempo. Si hay algo para construir, te lo cotizamos y lo hacemos.'],
+  ['Qué hacemos', 'Sistemas a medida: paneles internos, seguimiento comercial, asistentes que contestan mensajes, control de papeles y automatización de tareas repetidas.'],
+  ['Cómo trabajamos', 'Primero entendemos el problema y después diseñamos el sistema. Usamos IA, automatización e integraciones solo cuando tienen sentido.'],
+  ['Cómo empezar', 'Con un diagnóstico gratis para ver dónde se pierde tiempo. Si hay algo para construir, te lo cotizamos y lo hacemos.'],
 ];
-const roles = [
-  ['Automatización y diagnóstico', 'Andrés lidera el análisis de procesos, el diseño de la solución y la automatización con IA.'],
-  ['Adquisición y creatividad', 'Estrategia de contenidos, anuncios y piezas comerciales asistidas por IA.'],
-  ['Desarrollo técnico', 'Perfiles que se incorporan según el proyecto: interfaces, backend, integraciones e infraestructura.'],
-];
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <BaseLayout
   title="Nosotros · GENIDEIA Company"
-  description="GENIDEIA diseña sistemas alrededor de cómo funciona cada empresa. Consultoría operativa, no agencia."
+  description="GENIDEIA diseña y construye sistemas alrededor de cómo funciona cada empresa, desde Montevideo."
   path="/nosotros"
 >
   <div class="px-shell">
     <section class="ns-hero">
       <div>
-        <p class="px-eb">Quiénes somos</p>
         <h1 class="px-split">Sistemas pensados <em>desde tu operación.</em></h1>
-        <p class="px-lead px-rv">Consultoría operativa, no agencia. Primero entendemos cómo trabaja tu empresa y después construimos lo que hace falta.</p>
-        <p class="ns-desc px-rv">{socios[0].desc}</p>
-        <div class="px-cta px-rv"><a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a><a class="px-btn g" href="/experiencia/">Ver lo que construimos</a></div>
+        <p class="px-lead px-rv">GENIDEIA es una empresa uruguaya dedicada al diseño e implementación de sistemas digitales y automatizaciones para empresas. Trabajamos desde Montevideo con empresas de Latinoamérica y Europa.</p>
+        <div class="px-cta px-rv"><a class="px-btn p" href={DIAGNOSTICO} target="_blank" rel="noopener noreferrer">Agendá tu diagnóstico</a><a class="px-btn g" href="/sistemas/">Ver los sistemas</a></div>
       </div>
       {socios.map((s) => (
         <article class="ns-r px-rv">
@@ -63,51 +52,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       ))}
     </section>
   </div>
-  <Cinta />
   <div class="px-shell">
-    <section class="px-sec">
-      <div class="px-grid c3">
-        {bloques.map((b, i) => (
-          <article class="px-card px-spot px-rv" data-n={pad(i + 1)} style={`transition-delay:${i * 0.07}s`}>
-            <span class="px-k">{b[0]}</span>
-            <p class="ns-txt">{b[1]}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <HorasPerdidas />
-
-    <section class="px-sec">
-      <div class="px-head"><div><p class="px-eb">Qué nos diferencia</p><h2 class="px-split">Primero el problema, <em>después la tecnología.</em></h2></div></div>
-      <div class="px-grid c2">
-        <article class="px-card px-rv">
-          <span class="px-k">Lo que no hacemos</span>
-          <ul class="px-list no">{DIFERENCIALES.no.map((item) => <li>{item}</li>)}</ul>
-        </article>
-        <article class="px-card feat px-rv" style="transition-delay:.08s">
-          <span class="px-k">Cómo trabajamos</span>
-          <ul class="px-list">{DIFERENCIALES.si.map((item) => <li>{item}</li>)}</ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="px-sec" id="equipo">
-      <div class="px-head"><div><p class="px-eb">Cómo trabajamos hoy</p><h2 class="px-split">Un modelo <em>por especialidades.</em></h2></div><p class="px-side">Cada proyecto se arma con los perfiles necesarios para analizar, construir y sostener la solución.</p></div>
-      <div class="px-grid c3">{roles.map((r, i) => <article class="px-card px-spot px-rv" style={`transition-delay:${i * 0.07}s`}><h3>{r[0]}</h3><p>{r[1]}</p></article>)}</div>
-    </section>
-
-    <section class="px-card px-close px-spot px-rv">
-      <div><p class="px-eb">El siguiente paso</p><h2>¿Tiene sentido trabajar juntos?</h2><p>Coordinamos un diagnóstico y lo vemos sobre tu caso.</p></div>
-      <a class="px-btn p" href="https://andres.genideiacompany.com">Agendá tu diagnóstico</a>
-    </section>
+    <section class="ns-b">{bloques.map((b) => <article class="px-rv"><h2>{b[0]}</h2><p>{b[1]}</p></article>)}</section>
   </div>
 </BaseLayout>
 
 <style>
   .ns-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:center;padding:54px 0 56px}
   .ns-hero h1{font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0 0 22px}
-  .ns-desc{margin:16px 0 0;color:var(--sl);font-size:16px;max-width:500px}
   .ns-r{position:relative;perspective:1300px}
   .ns-r::before{content:"";position:absolute;inset:-14%;background:radial-gradient(closest-side,rgba(0,130,255,.6),transparent)}
   .ns-m{position:relative;max-width:420px;margin-left:auto;transform-style:preserve-3d;transform:rotateY(calc(-9deg + var(--ty,0deg))) rotateX(calc(3deg + var(--tx3d,0deg)));transition:transform .5s var(--ease)}
@@ -117,8 +69,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .ns-d h2{margin:0;font-size:28px}.ns-d p{margin:2px 0 12px;color:var(--sl);font-size:14.5px}
   .ns-links{display:flex;flex-wrap:wrap;gap:4px 18px}.ns-links a{font-size:14px;line-height:34px;color:#fff;text-decoration:underline;text-decoration-color:rgba(0,200,255,.6);text-underline-offset:4px}.ns-links a:hover{color:var(--s)}
   .ns-t{position:absolute;padding:10px 16px;border-radius:99px;font-size:13.5px;color:#fff;white-space:nowrap;background:rgba(8,18,36,.88);box-shadow:inset 0 0 0 1px rgba(0,200,255,.5),0 18px 40px -14px #000}.ns-t.t1{left:-46px;top:11%;transform:translateZ(60px)}
-  .ns-txt{margin-top:12px!important;font-size:16px!important;color:var(--tx)!important;line-height:1.7!important}
-  @media(max-width:980px){.ns-hero{grid-template-columns:minmax(0,1fr);gap:46px;padding-top:44px}.ns-m{margin:auto;max-width:min(380px,84vw);transform:none}.ns-t.t1{left:-14px}}
+  .ns-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding:50px 0 120px}.ns-b h2{font-size:clamp(23px,2.2vw,30px);line-height:1.15;margin:0 0 12px}.ns-b p{margin:0;color:var(--tx2);font-size:17px;line-height:1.65}
+  @media(max-width:980px){.ns-b{grid-template-columns:minmax(0,1fr);gap:34px;padding:40px 0 80px}.ns-hero{grid-template-columns:minmax(0,1fr);gap:46px;padding-top:44px}.ns-m{margin:auto;max-width:min(380px,84vw);transform:none}.ns-t.t1{left:-14px}.ns-m::before{inset:14px -10px -14px 10px;transform:none;z-index:-1}.ns-r::before{inset:-10% 0;z-index:-1}}
 </style>
 <script>
   const m = document.querySelector('[data-tilt]') as HTMLElement;

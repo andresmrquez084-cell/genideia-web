@@ -3,10 +3,9 @@
 // Cada link lleva directo a su página real, sin contenido duplicado (pedido de Andrés, 17/09).
 const navLinks = [
   { href: '/nosotros', label: 'Nosotros' },
-  { href: '/sistemas', label: 'Sistemas listos' },
+  { href: '/sistemas/', label: 'Sistemas desarrollados' },
   { href: '/academy', label: 'Genideia Academy' },
   { href: '/recursos', label: 'Recursos' },
-  { href: 'https://andres.genideiacompany.com', label: 'Agendá tu diagnóstico' },
 ];
 const here = Astro.url.pathname.replace(/\/$/, '');
 ---
@@ -17,7 +16,7 @@ const here = Astro.url.pathname.replace(/\/$/, '');
     <span><b>GENIDEIA <em>COMPANY</em></b><small>Sistemas y automatización</small></span>
   </a>
   <nav class="px-links" aria-label="Secciones">
-    {navLinks.map((l) => <a href={l.href} aria-current={here && l.href === here ? 'page' : undefined}>{l.label}</a>)}
+    {navLinks.map((l) => <a href={l.href} aria-current={here && l.href.replace(/\/$/, '') === here ? 'page' : undefined}>{l.label}</a>)}
   </nav>
   <a class="px-btn p sm" href="https://wa.me/59892302941" target="_blank" rel="noopener noreferrer">Hablemos</a>
   <button class="px-burger" id="px-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="px-menu"><span></span><span></span><span></span></button>
