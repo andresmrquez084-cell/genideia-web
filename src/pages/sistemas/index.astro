@@ -5,7 +5,7 @@ import ArmaTuSolucion from '../../components/premium/ArmaTuSolucion.astro';
 import { PROTOTIPOS, captura, pedirlo } from '../../data/prototipos';
 const sectores = [...new Set(PROTOTIPOS.map((p) => p.sector))].map((n) => ({ n, id: n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-'), l: PROTOTIPOS.filter((p) => p.sector === n) }));
 ---
-<BaseLayout title="Sistemas listos para adaptar a tu negocio · GENIDEIA Company" description="Sistemas que ya creamos para restaurantes, gimnasios, odontología y talleres. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
+<BaseLayout title="Sistemas listos para adaptar a tu negocio · GENIDEIA Company" description="Sistemas que ya creamos para restaurantes, gimnasios, odontología, talleres, exportadoras, estudios jurídicos y aduanas. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
   <div class="px-shell sl">
     <header class="sl-h"><h1 class="px-split">Sistemas que ya creamos, <em>listos para adaptar a tu negocio.</em></h1><p class="px-lead px-rv">Probalos ahora. Si tu negocio está acá, adaptamos esa misma solución a tu caso. Si necesitás otra, armala abajo y la hacemos.</p></header>
     <div class="sl-todos"><nav class="sl-n" aria-label="Elegí tu rubro">{sectores.map((s) => <a href={`#${s.id}`}>{s.n}</a>)}<a href="#a-medida" class="o">Necesito otra cosa</a></nav>
