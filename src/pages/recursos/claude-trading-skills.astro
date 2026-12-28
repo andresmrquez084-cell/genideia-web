@@ -1,0 +1,82 @@
+---
+// Lead magnet en inglés · palabra clave: TRADE (reel de trading, versión en inglés).
+// URL pública: /recursos/claude-trading-skills · versión en español: /recursos/skill-trading-claude
+// Fuente verificada el 28/12/2026: github.com/Jakeschincariol/day-trader-skill (MIT, sin registro ni API key, Python 3.8+).
+// Instalación como plugin probada ese día en una configuración aislada: v2.0.0, 11 skills. No se probaron los datos ni el bróker.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const repo = 'https://github.com/Jakeschincariol/day-trader-skill';
+const indice = [
+{id:'what',label:'What it is'},{id:'before',label:'Before you start'},{id:'install',label:'Step 1 · Install it'},{id:'first',label:'Step 2 · Your first analysis'},{id:'time',label:'The time machine, explained'},{id:'skills',label:'The 11 skills'},{id:'manual',label:'Install it manually'},{id:'safety',label:'Safety rules'},{id:'help',label:'If something fails'}];
+const pEasy = `https://github.com/Jakeschincariol/day-trader-skill
+
+Install these 11 skills in Claude Code for all my projects.
+1. First read the README and the skills, and tell me in simple words what they do and what they access.
+2. Check that I have Python 3.8 or newer.
+3. Show me each command and wait for my OK before running it.
+4. When you finish, list the 11 installed skills and remind me to restart Claude Code.
+Don't connect any broker, don't ask me for keys or passwords in the chat, and leave paper trading (practice mode) on.`;
+const pFirst = `Use trader-timemachine to simulate this trade before I risk anything:
+- US stock: [TICKER]
+- Entry price: [PRICE]
+- Stop: [PRICE]
+- Target: [PRICE]
+Give me the odds of hitting the target first, hitting the stop first, or neither.
+Explain in simple words what the simulation does not take into account. Don't place any order.`;
+const more = [
+['Look for setups','Use trader-scanner to look for opening-range breakouts in these stocks: [YOUR LIST]. Show me the data behind each one.'],
+['Check the news','Use trader-news to show me the latest headlines for [TICKER] and which ones may be moving the price. Include the source and time of each one.'],
+['Size a position','Use trader-budget to tell me how big the position would be if my account is [AMOUNT] and I don’t want to lose more than [AMOUNT] per trade.']];
+const manual = [
+['As a plugin, inside Claude Code','/plugin marketplace add Jakeschincariol/day-trader-skill\n/plugin install day-trader-skill@day-trader-skill'],
+['As folders, from the terminal','mkdir -p ~/.claude/skills\ngit clone https://github.com/Jakeschincariol/day-trader-skill.git\ncp -r day-trader-skill/trader-* ~/.claude/skills/']];
+const skills = [
+['trader-scanner','Scans thousands of charts for setups.'],['trader-news','Tracks news on the stocks you watch.'],['trader-entry','Watches a setup bar by bar and flags the entry.'],['trader-exit','Sets your stop and target before you enter.'],['trader-timemachine','Simulates a trade 10,000 times and checks past cases.'],['trader-risk','Checks each trade against your limits.'],['trader-budget','Sizes each position to your budget.'],['trader-broker','Prepares approved orders. Practice mode by default.'],['trader-alerts','Tells you when a price, stop or market open hits.'],['trader-analyst','Reads earnings reports and sums up what changed.'],['trader-pelosi','Reads public stock-trade disclosures from Congress.']];
+---
+<RecursoPremium idioma="en" titulo="Claude trading skills: install all 11" descripcion="11 free skills that help Claude scan charts, follow the news and simulate a trade 10,000 times. Installation, your first analysis and the safety rules." tipo="Guide" barLabel="Guide · Andrés Albornoz" palabraClave="TRADE" chips={['11 free skills','No API key','Practice mode','US stocks']} indice={indice}>
+<Fragment slot="titulo">Claude trading skills: <em>install all 11</em></Fragment>
+<Fragment slot="lead">They scan charts, follow the news and simulate a trade 10,000 times before you risk a dollar. Here’s how to install them and run your first analysis without risking money.</Fragment>
+
+<div class="note warn"><div><b>This is not financial advice.</b> It’s software that reads public data and does math. It doesn’t know your situation and can’t see the future. Most people who day trade lose money. Start in practice mode and talk to a licensed professional if you need advice.</div></div>
+
+<h2 id="what"><span class="n">1</span>What it is</h2>
+<p>An open-source pack of 11 skills by Jake Schincariol. It’s free, with an MIT license, no signup and no API key. It reads public data on US stocks: Yahoo Finance charts, Nasdaq lists, the SEC and the House of Representatives.</p>
+<p><a href={repo} target="_blank" rel="noopener noreferrer">Official repository →</a></p>
+
+<h2 id="before"><span class="n">2</span>Before you start</h2>
+<ul class="check"><li><div><b>Claude Code</b>With your Claude account. It’s also in the Claude app, under the Code tab.</div></li><li><div><b>Python 3.8 or newer</b>Not sure if you have it? The message below asks Claude to check.</div></li><li><div><b>No broker connected</b>You don’t need one to analyze or simulate.</div></li></ul>
+
+<h2 id="install"><span class="n">3</span>Step 1 · Install it</h2>
+<p>Open Claude Code, paste this message and approve each step:</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pEasy}</code></pre></div>
+<p>When it’s done, <b>restart Claude Code</b> so the skills load.</p>
+
+<h2 id="first"><span class="n">4</span>Step 2 · Your first analysis</h2>
+<p>Fill in the brackets and run the time machine:</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pFirst}</code></pre></div>
+{more.map(([n, x]) => <><h3>{n}</h3><div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{x}</code></pre></div></>)}
+
+<h2 id="time"><span class="n">5</span>The time machine, explained</h2>
+<p>It takes the stock’s recent 5-minute bars, about 60 days, and simulates the rest of the session 10,000 times. It also checks what happened every time that same setup appeared in those days.</p>
+<div class="grid2"><div class="mini"><b>What it tells you</b><p>How often the target came first, how often the stop came first, and how often neither did.</p></div><div class="mini"><b>What it can’t know</b><p>An earnings report, a trading halt or news that those 60 days didn’t include.</p></div></div>
+<p>In the project’s own example, the result was close to a coin flip. That’s the point: finding out before you risk money.</p>
+
+<h2 id="skills"><span class="n">6</span>The 11 skills</h2>
+<div class="grid2">{skills.map(([n, d]) => <div class="mini"><b>{n}</b><p>{d}</p></div>)}</div>
+
+<h2 id="manual"><span class="n">7</span>Install it manually</h2>
+<p>Choose one of the two:</p>
+{manual.map(([n, x]) => <><h3>{n}</h3><div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{x}</code></pre></div></>)}
+<p>As a plugin, the commands start with the pack’s name, such as <b>/day-trader-skill:trader-scanner</b>. As folders, they’re shorter: <b>/trader-scanner</b>.</p>
+
+<h2 id="safety"><span class="n">8</span>Safety rules</h2>
+<ul class="check"><li><div><b>No order without your yes</b>Only trader-broker can prepare one, after the risk check and your confirmation.</div></li><li><div><b>Keep practice mode on</b>Paper trading is the default. Leave it that way while you learn.</div></li><li><div><b>Use “Needs approval”</b>If you ever connect a broker, never set its permission to “Always allow.”</div></li><li><div><b>Never paste keys into the chat</b>Enter them yourself where they belong.</div></li><li><div><b>Check the data</b>It’s free and unofficial, so it can arrive late. Confirm it with your broker.</div></li><li><div><b>A stop is a plan, not a guarantee</b>In a fast market, an order can fill at a worse price.</div></li></ul>
+
+<h2 id="help"><span class="n">9</span>If something fails</h2>
+<button type="button" class="expand" data-expand-all>Open all answers</button>
+<details><summary>The skills don’t show up</summary><div><p>Restart Claude Code. If they’re still missing, ask Claude to list your installed skills and plugins.</p></div></details>
+<details><summary>It says Python is missing</summary><div><p>Install Python 3.8 or newer from python.org and try again. Nothing else needs to be installed.</p></div></details>
+<details><summary>The news or earnings skill asks for my name and email</summary><div><p>The SEC asks automated tools to identify themselves. The project keeps those details in a settings file on your computer and sends them with its requests to the SEC. You decide whether to use those skills.</p></div></details>
+<details><summary>Does it trade on its own?</summary><div><p>No. It analyzes and suggests. Orders need your approval, and practice mode is the default.</p></div></details>
+<details><summary>Does it work outside the US?</summary><div><p>You can use it from anywhere, but it’s built for US stocks.</p></div></details>
+<details><summary>Is it free?</summary><div><p>The 11 skills are. You need your own Claude plan to use Claude Code.</p></div></details>
+</RecursoPremium>
