@@ -41,7 +41,7 @@ export const PROTOTIPOS: Prototipo[] = [
   {
     slug: 'asistente-odontologico', sector: 'Odontología', nombre: 'Asistente de consultas y seguimiento', app: '/prototipos/consultas/index.html', ancho: 1080, color: '#35204f',
     que: 'Contesta consultas de WhatsApp, Instagram y llamadas, agenda la cita y le escribe solo a quien dejó de venir.', adapta: 'tus tratamientos, tu agenda y tu forma de hablar',
-    probar: ['Escribí el nombre de tu clínica y elegí un color.', 'Hacé entrar una consulta por Instagram o por teléfono.', 'Preguntá un precio y agendá una cita.', 'Pasá 6 meses y mirá en Recorrido quién volvió.'],
+    probar: ['Escribí el nombre de tu clínica y elegí un color.', 'Hacé entrar una consulta por Instagram o por teléfono.', 'Preguntá un precio y agendá una cita.', 'Pasá 6 meses y mirá en Pacientes quién volvió.'],
     videos: [{ titulo: 'Cómo funciona el asistente', src: '/videos/sistemas/odontologia-asistente.mp4', poster: '/videos/sistemas/odontologia-asistente.jpg' }],
   },
   {

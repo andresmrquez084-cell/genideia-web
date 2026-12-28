@@ -66,7 +66,7 @@ function unDia(yo) {
 function agendaSolo(p, l) { const d = proxDias(3)[p.id % 3]; if (d === undefined) return; p.sn = false; habla(p, `Sí, ¿tenés algo ${dia(d)}?`); if (p.q[0]) habla(p, p.q[0]); if (cita(p)) l.push(['ag', p]); }
 function sembrar() {
   HOY = 0; GE = []; CI = []; gid = 0; cid = 1; pozo = 0; const n = (nm, ch, tr, et, ult, ms, o) => { const p = persona(nm, ch, tr, et, o); ms.forEach(([k, t]) => p.ms.push({ d: -ult, k, t })); p.ult = -ult; return p; }, ci = (p, d, h, st = 'ok') => { while (!abre(d)) d += d < 0 ? -1 : 1; CI.push({ id: cid++, g: p.id, d, h, p: p.id % 2, t: 'Valoración', st }); if (st === 'fin') p.vino = d; };
-  const PQ = 'Depende de cada caso. Primero hacemos una valoración de 30 minutos y te vas con el presupuesto cerrado. ¿Qué día te sirve?';
+  const PQ = 'Hola, soy el asistente de {N}. Depende de cada caso: primero hacemos una valoración de 30 minutos y te vas con el presupuesto cerrado. ¿Qué día te sirve?';
   const a = n('Mariela Ongay', 'ad', 'Implante', 1, 0, [['nota', 'Llegó desde el anuncio "Implantes en un solo lugar"'], ['el', 'Hola, ¿cuánto sale un implante?'], ['yo', PQ]]); a.a = { ask: 'd' }; a.q = qd();
   n('Franco Isasa', 'wa', 'Ortodoncia', 1, 1, [['el', 'Buenas, ¿hacen ortodoncia para adultos?'], ['yo', 'Sí, hacemos. ¿Te busco un lugar para la valoración?'], ['el', 'Lo hablo en casa y te digo'], ['yo', 'Está bien. Cuando quieras retomarlo, seguimos desde acá.']]);
   n('sofi.larrauri', 'ig', 'Blanqueamiento', 0, 0, [['el', 'Hola, vi las fotos del blanqueamiento. ¿Sirve si tengo sensibilidad?'], ['yo', 'Eso prefiero que te lo conteste una persona. Ya le avisé a recepción.']], { sn: true, hum: true, nuevo: 1 });
