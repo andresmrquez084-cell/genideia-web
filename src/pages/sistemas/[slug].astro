@@ -4,9 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { PROTOTIPOS, pedirlo, type Prototipo } from '../../data/prototipos';
 export function getStaticPaths() { return PROTOTIPOS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Prototipo };
-const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug);
+// Solo los del mismo rubro: el link se comparte con un negocio puntual y no tiene que irse a otro sector.
+const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug && x.sector === p.sector);
 ---
-<BaseLayout title={`${p.nombre} · GENIDEIA Company`} description={`Prototipo navegable para ${p.sector.toLowerCase()}: probalo desde el celular o la computadora, con el video que lo explica.`} path={`/sistemas/${p.slug}/`}>
+<BaseLayout title={`${p.nombre} · GENIDEIA Company`} description={p.que} ogImage={`https://genideiacompany.com/img/sistemas/compartir/${p.slug}.jpg`} path={`/sistemas/${p.slug}/`}>
   <section class="pt" style={`--pc:${p.color}`}>
     <header class="pt-h"><div><p>{p.sector}</p><h1>{p.nombre}</h1></div><button type="button" class="px-btn p pt-ver" aria-haspopup="dialog">Ver el video</button></header>
     <div class="pt-g">
@@ -19,7 +20,7 @@ const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug);
       </aside>
     </div>
     <div class="pt-t pt-tm"><b>Probá esto</b><ul>{p.probar.map((x) => <li>{x}</li>)}</ul></div>
-    <footer class="pt-p"><p>Prototipo hecho por GENIDEIA, con un negocio y datos inventados. Lo que toques se borra al recargar.</p><div><a href={p.app}>Abrirlo en pantalla completa</a>{otros.map((o) => <a href={`/sistemas/${o.slug}/`}>{o.sector}: {o.nombre[0].toLowerCase() + o.nombre.slice(1)}</a>)}</div></footer>
+    <footer class="pt-p"><p>Prototipo hecho por GENIDEIA, con un negocio y datos inventados. Lo que toques se borra al recargar.</p><div><a href={p.app}>Abrirlo en pantalla completa</a>{otros.map((o) => <a href={`/sistemas/${o.slug}/`}>{o.nombre}</a>)}</div></footer>
     <section class="px-card px-close px-spot pt-c"><div><h2>Este ya está creado. Lo adaptamos a tu negocio.</h2><p>Lo dejamos con {p.adapta}.</p></div><div class="pt-dos"><a class="px-btn p" href={pedirlo(p)} target="_blank" rel="noopener noreferrer">Quiero adaptarlo</a><a class="px-btn g" href="/sistemas/#a-medida">Necesito otra cosa</a></div></section>
   </section>
 </BaseLayout>
