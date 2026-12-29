@@ -1,0 +1,118 @@
+---
+// Lead magnet en inglés · palabra clave: SCENE (reel "de juguete a película", cuenta de Agustín).
+// URL pública: /recursos/claude-3d-scene · versión en español: /recursos/escena-3d-claude
+// La escena se hizo con Claude Code + Blender 5.2 (29/12/2026). Los pedidos no se probaron de punta a punta en una sesión limpia.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const indice = [
+{id:'what',label:'What you’ll make'},{id:'before',label:'Before you start'},{id:'base',label:'Step 1 · The simple version'},{id:'prompts',label:'Step 2 · The 6 prompts'},{id:'one',label:'All in one message'},{id:'video',label:'Step 3 · Turn it into a video'},{id:'change',label:'Change the scene'},{id:'tips',label:'What improves the result most'},{id:'help',label:'If something fails'}];
+const pBase = `I want to create a 3D scene in Blender using a Python script.
+Scene: a two-story corner coffee shop, with a sidewalk and a street.
+1. Check whether Blender is installed and which version it is. If it isn't, tell me and don't install it yourself.
+2. Create a new folder for the project and save everything there, in a file called scene.py.
+3. First make a simple, toy-like version: basic shapes and flat colors, in daylight.
+4. Vertical 1080 x 1920 image. The camera looks at the corner diagonally and shows the whole building, with some space above it.
+5. Render a single image, open it, review it and fix anything wrong before you show it to me.
+Use the EEVEE engine. Don't download models or textures: everything has to come from the code.`;
+const prompts = [
+['More detail','The one that changes the most: without good shapes, lighting can’t save it.',`Keep the same camera and proportions, and rebuild the coffee shop with real detail:
+- Windows with frames and panes, and an interior you can see from outside: counter, shelves, lamps and tables.
+- A striped awning with some slope, a sign with raised letters, an iron balcony and shutters.
+- A sidewalk with a curb, tables, chairs, potted plants and a chalkboard.
+- Neighboring buildings and street lamps, so it doesn't stand alone.
+Bevel the edges. Keep flat colors for now. Render an image and fix anything that floats or overlaps.`],
+['Real textures','Materials made with nodes, with nothing to download.',`Replace the flat colors with procedural materials (nodes only, no images):
+- Brick with mortar lines, relief and damp stains.
+- Wood with visible grain.
+- Worn paint that shows the wood underneath in some spots.
+- Metal with rust, and rough asphalt.
+The size of each texture has to be believable for a two-story building. Render one close-up and one wide image.`],
+['Night lighting','Light should come from something you can see in the scene.',`Turn the scene into night:
+- Dark blue sky and a soft, cool light, so the front doesn't go black.
+- Warm light inside the shop, coming out through the windows.
+- Street lamps, string lights and the sign turned on, each with its own light.
+- Some neighboring windows lit and others dark.
+Check that no lamp blocks its own light and that the sign isn't overexposed.`],
+['Rain and reflections','A wet street doubles every light.',`Make it rain:
+- Wet asphalt with irregular puddles: very smooth in the puddles and rougher everywhere else.
+- Turn on EEVEE's ray tracing so the ground reflects the windows and the sign.
+- Thin, semi-transparent drops, with no rain inside the shop or right next to the camera.
+- Small ripples where the drops land.`],
+['Fog','It makes the light visible in the air.',`Add very soft volumetric fog:
+- I want to see cones of light under the street lamps and a glow around the sign.
+- The buildings in the background should fade a little.
+- If the image turns gray or washed out, lower the density.`],
+['Film color','The last step, and the fastest one.',`Give the image a film look:
+- Slightly blue shadows and warm lights.
+- A bit more contrast, without losing detail in the dark areas.
+- A soft glow around the lights and slightly darker edges.
+Show me the before and after, and keep a copy of the previous version.`]];
+const pAll = `I want to create a 3D scene in Blender with a Python script, using EEVEE.
+Scene: a two-story corner coffee shop, at night and in the rain.
+First check whether Blender is installed; if it isn't, tell me and don't install it yourself. Work in a new folder.
+
+Do it in this order, always with the same vertical 1080 x 1920 camera. At each stage, render an image, open it, review it and fix it before moving on:
+1. Simple version: basic shapes and flat colors.
+2. Detail: windows with a visible interior, awning, raised sign, balcony, tables, plants, street lamps and neighboring buildings.
+3. Node-based textures: brick, wood, worn paint, metal and asphalt.
+4. Night lighting: warm interior, street lamps and sign on, soft cool light so nothing goes black.
+5. Rain and a wet street with puddles that reflect the lights.
+6. Soft fog with cones of light under the street lamps.
+7. Film color: blue shadows, warm lights, contrast and glow.
+
+Save the image from each stage with its number, so I can compare the before and after. Don't download models or textures.`;
+const pVideo = `Turn the scene into a 6-second vertical video at 24 frames per second:
+- The camera moves very slowly around the corner, with no jumps.
+- The rain falls and the sign flickers slightly.
+Before rendering everything, join the objects that don't move into a single mesh, render two test frames and tell me how long it will take.
+If it's more than 30 minutes, suggest what to lower. Save the individual frames so you can resume if it stops, and build the MP4 at the end.`;
+const ideas = [['An old bookstore','at night, with snow on the sidewalk'],['A fishing boat','in the harbor, during a storm'],['A car repair shop','at sunset, with the garage door open'],['A train station','before dawn, in the fog']];
+---
+<RecursoPremium idioma="en" titulo="From toy to film: the 6 prompts for Claude" descripcion="The six prompts that take Claude from a basic 3D scene to one that looks like a film, ready to copy. With Blender, which is free." tipo="Guide" barLabel="Guide · GENIDEIA" palabraClave="SCENE" chips={['6 prompts','Ready to copy','Blender is free','No 3D skills needed']} indice={indice}>
+<Fragment slot="titulo">From toy to film: <em>the 6 prompts</em> for Claude</Fragment>
+<Fragment slot="lead">If you just ask it to “make me a coffee shop”, Claude gives you something basic. With these six prompts, the same scene gains detail, light, rain and film color.</Fragment>
+
+<h2 id="what"><span class="n">1</span>What you’ll make</h2>
+<p>A 3D scene made with code: Claude writes the script and Blender draws it. You don’t need to know 3D or programming.</p>
+<div class="par"><figure class="cmp"><img src="/img/recursos/scene/before.jpg" alt="Coffee shop with simple shapes and flat colors" width="540" height="960" loading="lazy" /><figcaption>The first prompt</figcaption></figure><figure class="cmp"><img src="/img/recursos/scene/after.jpg" alt="The same coffee shop at night, with rain and lights reflected on the ground" width="540" height="960" loading="lazy" /><figcaption>Six prompts later</figcaption></figure></div>
+<div class="note"><div><b>Your result will be different.</b> Claude never builds the same scene twice. The one in the video took several rounds of fixes at each stage, and the titles and the ring of light were added in editing.</div></div>
+
+<h2 id="before"><span class="n">2</span>Before you start</h2>
+<ul class="check"><li><div><b>Claude Code</b>With your Claude account. It’s also in the Claude app, under the Code tab.</div></li><li><div><b>Blender</b>It’s free. Download it from <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">blender.org</a> and install it like any other program. You don’t need to open it.</div></li><li><div><b>A computer with 8 GB of memory or more</b>Close other heavy programs while the image renders.</div></li></ul>
+
+<h2 id="base"><span class="n">3</span>Step 1 · The simple version</h2>
+<p>Open Claude Code and paste this. It’s the base the six prompts build on:</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pBase}</code></pre></div>
+
+<h2 id="prompts"><span class="n">4</span>Step 2 · The 6 prompts</h2>
+<p>Paste them <b>one at a time</b>, in the same conversation. Look at the image before moving on to the next one.</p>
+{prompts.map(([n, d, x], i) => <><h3>{i + 1}. {n}</h3><p>{d}</p><div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{x}</code></pre></div></>)}
+
+<h2 id="one"><span class="n">5</span>All in one message</h2>
+<p>The easy way: Claude works through the stages on its own and leaves you an image of each one. It’s more convenient, but going one at a time gives you more control.</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pAll}</code></pre></div>
+
+<h2 id="video"><span class="n">6</span>Step 3 · Turn it into a video</h2>
+<p>Once you like the image, ask for the movement:</p>
+<div class="codewrap"><button type="button" class="copy">Copy</button><pre class="code"><code>{pVideo}</code></pre></div>
+<div class="note warn"><div><b>Video takes time.</b> Every second is 24 images. On a Mac with 8 GB, the scene in the reel took about 7 seconds per image.</div></div>
+
+<h2 id="change"><span class="n">7</span>Change the scene</h2>
+<p>The prompts work for any place. Change the line that starts with “Scene:” and adapt the objects in prompt 1.</p>
+<div class="grid2">{ideas.map(([n, d]) => <div class="mini"><b>{n}</b><p>{d}</p></div>)}</div>
+
+<h2 id="tips"><span class="n">8</span>What improves the result most</h2>
+<ul class="check"><li><div><b>Have Claude look at its own image</b>Ask it to open and critique the image before showing it to you. That’s where it catches most mistakes.</div></li><li><div><b>Name objects, not adjectives</b>“Make it realistic” says nothing. “Puddles that reflect the windows” does.</div></li><li><div><b>Always the same camera</b>That way you can compare each change and build the before and after.</div></li><li><div><b>Send it a reference photo</b>A photo you took of a similar place clarifies the light and the proportions.</div></li></ul>
+
+<h2 id="help"><span class="n">9</span>If something fails</h2>
+<button type="button" class="expand" data-expand-all>Open all answers</button>
+<details><summary>Claude says it can’t find Blender</summary><div><p>Open Blender once to confirm it’s installed. If that doesn’t help, tell Claude which folder you put it in.</p></div></details>
+<details><summary>The image comes out black or very dark</summary><div><p>Ask it to check whether the lamps are trapped inside another object, and to add a soft, cool fill light.</p></div></details>
+<details><summary>It takes too long</summary><div><p>Ask it to join the objects that don’t move, lower the shadow and fog quality, and run tests at half size. In our scene, that took each image from more than 30 seconds to about 7.</p></div></details>
+<details><summary>It still looks like a cartoon</summary><div><p>It’s almost always missing detail in the shapes, not light. Go back to prompt 1 and name the objects that are missing.</p></div></details>
+<details><summary>Does it work in the regular Claude chat?</summary><div><p>The chat can write the script for you, but to run Blender and review the image on its own you need Claude Code.</p></div></details>
+<details><summary>Is it free?</summary><div><p>Blender is. For Claude Code you need a Claude plan that includes it, and a scene like this uses a fair amount of your limit.</p></div></details>
+</RecursoPremium>
+<style>
+.codewrap pre.code,.codewrap pre.code code{white-space:pre-wrap;overflow-wrap:anywhere}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.cmp{margin:0}.cmp img{width:100%;height:auto;border-radius:16px;display:block}.cmp figcaption{margin-top:8px;font-size:14px;opacity:.75;text-align:center}
+</style>
