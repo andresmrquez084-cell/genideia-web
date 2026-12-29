@@ -6,20 +6,26 @@ export function getStaticPaths() { return PROTOTIPOS.map((p) => ({ params: { slu
 const { p } = Astro.props as { p: Prototipo };
 // Solo los del mismo rubro: el link se comparte con un negocio puntual y no tiene que irse a otro sector.
 const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug && x.sector === p.sector);
+// Un video por área, o un solo video partido en áreas: en los dos casos se elige qué mirar.
+const a = p.areas, varios = a[0].src !== a[1].src;
+const min = (s: number) => { const r = Math.round(s); return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`; };
 ---
 <BaseLayout title={`${p.nombre} · GENIDEIA Company`} description={p.que} ogImage={`https://genideiacompany.com/img/sistemas/compartir/${p.slug}.jpg`} path={`/sistemas/${p.slug}/`}>
   <section class="pt" style={`--pc:${p.color}`}>
-    <header class="pt-h"><div><p>{p.sector}</p><h1>{p.nombre}</h1></div><button type="button" class="px-btn p pt-ver" aria-haspopup="dialog">Ver el video</button></header>
+    <header class="pt-h"><div><p>{p.sector}</p><h1>{p.nombre}</h1></div><button type="button" class="px-btn p pt-ver" aria-haspopup="dialog">{varios ? 'Ver los videos' : 'Ver el video'}</button></header>
     <div class="pt-g">
       <div class="pt-f" data-ancho={p.ancho}><iframe src={p.app} title={`Prototipo: ${p.nombre}`} allow="fullscreen" loading="eager"></iframe></div>
       <aside class="pt-v" aria-label="Video explicativo">
-        <div class="pt-vh"><b>Cómo funciona</b><button type="button" class="pt-x" aria-label="Cerrar el video">×</button></div>
-        <video controls playsinline preload="none" poster={p.videos[0].poster} src={p.videos[0].src}></video>
-        {p.videos.length > 1 && <div class="pt-l">{p.videos.map((v, i) => <button type="button" data-src={v.src} data-poster={v.poster} aria-pressed={i === 0 ? 'true' : 'false'}>{v.titulo}</button>)}</div>}
+        <div class="pt-vh"><b class="pt-ti">{varios ? a[0].titulo : 'Cómo funciona'}</b><button type="button" class="pt-x" aria-label="Cerrar el video">×</button></div>
+        <video controls playsinline preload="none" poster={a[0].poster} src={a[0].src}></video>
+        <div class="pt-l" role="group" aria-label="Elegí el área">{a.map((v, i) => <button type="button" data-area={v.id} data-src={v.src} data-poster={v.poster} data-desde={v.desde} data-t={v.titulo} aria-pressed={varios && i === 0 ? 'true' : 'false'}><span>{v.titulo}</span><i>{min(varios ? v.dura : v.desde)}</i></button>)}</div>
         <div class="pt-t"><b>Probá esto</b><ul>{p.probar.map((x) => <li>{x}</li>)}</ul></div>
       </aside>
     </div>
     <div class="pt-t pt-tm"><b>Probá esto</b><ul>{p.probar.map((x) => <li>{x}</li>)}</ul></div>
+    <section class="pt-a" id="areas"><h2>Mirá el área que te interesa</h2><p>{varios ? `${a.length} videos cortos, uno por área.` : 'Tocá una y el video arranca en esa parte.'}</p>
+      <div class={`pt-ag${a.length === 6 ? ' tres' : ''}`} style={`--n:${a.length === 6 ? 6 : a.length === 5 ? 5 : 4}`}>{a.map((v) => <button type="button" data-ir={v.id}><span class="pt-ai"><img src={`/img/sistemas/areas/${v.id}.jpg`} alt="" width="720" height="518" loading="lazy" decoding="async" />{varios ? <i>{min(v.dura)}</i> : <i class="solo"></i>}</span><b>{v.titulo}</b><small>{v.detalle}</small></button>)}</div>
+    </section>
     <footer class="pt-p"><p>Prototipo hecho por GENIDEIA, con un negocio y datos inventados. Lo que toques se borra al recargar.</p><div><a href={p.app}>Abrirlo en pantalla completa</a>{otros.map((o) => <a href={`/sistemas/${o.slug}/`}>{o.nombre}</a>)}</div></footer>
     <section class="px-card px-close px-spot pt-c"><div><h2>Este ya está creado. Lo adaptamos a tu negocio.</h2><p>Lo dejamos con {p.adapta}.</p></div><div class="pt-dos"><a class="px-btn p" href={pedirlo(p)} target="_blank" rel="noopener noreferrer">Quiero adaptarlo</a><a class="px-btn g" href="/sistemas/#a-medida">Necesito otra cosa</a></div></section>
   </section>
@@ -28,13 +34,22 @@ const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug && x.sector === p.secto
   .pt{padding:14px 24px 80px;max-width:1720px;margin:auto}.pt-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.pt-h p{margin:0;color:var(--sl);font-size:15px}.pt-h h1{font-size:clamp(26px,2.6vw,38px);line-height:1.1;margin:0}.pt .pt-ver,.pt-x{display:none}
   .pt-g{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;height:max(620px,calc(100dvh - 176px))}.pt-f{border-radius:16px;overflow:hidden;position:relative;background:var(--pc);box-shadow:0 0 0 1px rgba(0,200,255,.28),0 50px 110px -50px rgba(0,110,255,.9)}.pt-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:0 0}
   .pt-v{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#2b4a6b transparent}.pt-v video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;flex:none;display:block}.pt-vh{display:flex;justify-content:space-between;align-items:center;font-size:17px}
-  .pt-l{display:grid;flex:none}.pt-l button{border:0;border-top:1px solid var(--line);background:none;color:var(--tx2);font:500 15px var(--sans);text-align:left;padding:11px 0;min-height:44px;cursor:pointer}.pt-l button[aria-pressed=true]{color:var(--s);font-weight:600}
+  .pt-ti{min-width:0}.pt-l{display:grid;flex:none}.pt-l button{border:0;border-top:1px solid var(--line);background:none;color:var(--tx2);font:500 15px var(--sans);text-align:left;padding:11px 0;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}.pt-l i{font-style:normal;color:var(--sl);font-variant-numeric:tabular-nums}.pt-l button:hover{color:var(--tx)}.pt-l button[aria-pressed=true]{color:var(--s);font-weight:600}
   .pt-t{font-size:15px;line-height:1.45;color:var(--tx2)}.pt-t b{color:var(--tx)}.pt-t ul{margin:6px 0 0;padding-left:18px;list-style:disc}.pt-t li{margin-bottom:5px}
+  .pt-a{margin:56px 0 44px}.pt-a h2{font-size:clamp(24px,2.4vw,34px);margin:0}.pt-a>p{margin:6px 0 22px;color:var(--tx2);font-size:16px}.pt-ag{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:26px 20px}
+  .pt-ag button{border:0;background:none;padding:0;text-align:left;color:var(--tx);font-family:var(--sans);cursor:pointer;display:flex;flex-direction:column}.pt-ai{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,200,255,.22);margin-bottom:12px;transition:box-shadow .2s,transform .2s}.pt-ai img{display:block;width:100%;height:auto}.pt-ai i{position:absolute;right:8px;bottom:8px;background:rgba(6,11,20,.86);color:#fff;font:600 13px var(--sans);padding:4px 9px 4px 24px;border-radius:99px}.pt-ai i::before{content:"";position:absolute;left:10px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:8px solid var(--s);border-right:0}
+  .pt-ag button:hover .pt-ai{transform:translateY(-3px);box-shadow:0 0 0 2px var(--s),0 26px 50px -26px rgba(0,120,255,.9)}.pt-ag b{font-size:17px;line-height:1.25}.pt-ag small{font-size:15px;line-height:1.4;color:var(--tx2);margin-top:4px}
+  .pt-v.on{position:fixed;inset:0;z-index:200;background:#0A0F1A;overflow:auto}
+  @media(min-width:1100px){.pt-v.on{display:grid;grid-template:auto 1fr/auto 380px;gap:14px 44px;justify-content:center;padding:4dvh 24px}.pt-v.on video{grid-row:1/3;grid-column:1;width:auto;height:92dvh}.pt-v.on .pt-vh{grid-column:2;grid-row:1;font-size:26px;line-height:1.15}.pt-v.on .pt-l{grid-column:2;align-self:start}.pt-v.on .pt-l button{font-size:17px;padding:14px 0}.pt-v.on .pt-t{display:none}.pt-v.on .pt-x{display:grid}}
+  @media(max-width:1500px) and (min-width:1100px){.pt-ag.tres{--n:3!important}}
+  .pt-ai i.solo{padding:0;width:34px;height:34px}.pt-ai i.solo::before{left:14px}
+  .pt-x{place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer;flex:none}
   .pt-p{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;margin:18px 0 60px;font-size:15px;color:var(--tx2)}.pt-p p{margin:0}.pt-p div{display:flex;flex-wrap:wrap;gap:8px 24px}.pt-p a{color:var(--s);padding:4px 0}.pt .pt-c{max-width:1160px;margin:0 auto}.pt-dos{display:flex;flex-wrap:wrap;gap:10px}.pt-tm{display:none}
   @media(max-width:1099px){
     .pt{padding:0 0 70px}.pt-h{padding:8px 14px 10px;margin:0;align-items:center}.pt-h h1{font-size:19px}.pt-h p{font-size:14px;line-height:1.3}.pt .pt-ver{display:inline-flex;height:44px;padding:0 15px;flex:none;font-size:14px}
     .pt-g{display:block;height:calc(100dvh - 152px);min-height:560px}.pt-f{height:100%;border-radius:0}.pt-p,.pt .pt-c{margin-inline:16px}.pt-p{margin-bottom:40px}.pt-tm{display:block;margin:20px 16px 0}
-    .pt-v{position:fixed;inset:0;z-index:200;background:#0A0F1A;padding:14px 18px 30px;visibility:hidden;opacity:0;transition:opacity .2s}.pt-v.on{visibility:visible;opacity:1}.pt-v video{width:auto;height:min(66dvh,640px);max-width:100%;margin:auto}.pt-x{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+    .pt-v{position:fixed;inset:0;z-index:200;background:#0A0F1A;overflow:auto;padding:14px 18px 30px;visibility:hidden;opacity:0;transition:opacity .2s}.pt-v.on{visibility:visible;opacity:1}.pt-v video{width:auto;height:min(66dvh,640px);max-width:100%;margin:auto}.pt-x{display:grid}
+    .pt-a{margin:40px 16px 34px}.pt-ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.pt-ag b{font-size:16px}
   }
 </style>
 <script>
@@ -42,10 +57,25 @@ const otros = PROTOTIPOS.filter((x) => x.slug !== p.slug && x.sector === p.secto
   // En laptop el prototipo conserva su versión de escritorio: se achica como mucho un 22 %.
   const fit = () => { const w = f.clientWidth, a = +f.dataset.ancho!, k = innerWidth < 1100 ? 1 : Math.min(1, Math.max(0.78, w / a)); fr.style.width = w / k + 'px'; fr.style.height = f.clientHeight / k + 'px'; fr.style.transform = k < 1 ? `scale(${k})` : ''; };
   new ResizeObserver(fit).observe(f); fit();
-  const cerrar = () => { v.classList.remove('on'); vid.pause(); document.body.style.overflow = ''; ver.focus(); };
-  ver.onclick = () => { v.classList.add('on'); document.body.style.overflow = 'hidden'; vid.play().catch(() => {}); v.querySelector<HTMLElement>('.pt-x')!.focus(); };
-  v.querySelector<HTMLElement>('.pt-x')!.onclick = cerrar;
+  const bs = [...v.querySelectorAll<HTMLButtonElement>('.pt-l button')], ti = v.querySelector<HTMLElement>('.pt-ti')!, x = v.querySelector<HTMLElement>('.pt-x')!, uno = bs.every((b) => b.dataset.src === bs[0].dataset.src);
+  let volver: HTMLElement = ver;
+  const marca = (b?: HTMLButtonElement) => { bs.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); if (b) ti.textContent = b.dataset.t!; };
+  const poner = (b: HTMLButtonElement) => {
+    marca(b); const t = +b.dataset.desde!;
+    if (vid.getAttribute('src') !== b.dataset.src) { vid.poster = b.dataset.poster!; vid.src = b.dataset.src!; }
+    // Sin los datos del video todavía no se puede saltar: se espera a que lleguen.
+    if (vid.readyState) vid.currentTime = t; else if (t) vid.addEventListener('loadedmetadata', () => (vid.currentTime = t), { once: true });
+    vid.play().catch(() => {});
+  };
+  const abrir = (de: HTMLElement) => { volver = de; v.classList.add('on'); v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.scrollTop = 0; document.body.style.overflow = 'hidden'; x.focus(); };
+  const cerrar = () => { v.classList.remove('on'); v.removeAttribute('role'); v.removeAttribute('aria-modal'); vid.pause(); document.body.style.overflow = ''; volver.focus({ preventScroll: true }); };
+  ver.onclick = () => { abrir(ver); vid.play().catch(() => {}); };
+  x.onclick = cerrar;
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && v.classList.contains('on')) cerrar(); });
-  const bs = [...v.querySelectorAll<HTMLButtonElement>('.pt-l button')];
-  bs.forEach((b) => (b.onclick = () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); vid.poster = b.dataset.poster!; vid.src = b.dataset.src!; vid.play().catch(() => {}); }));
+  bs.forEach((b) => (b.onclick = () => poner(b)));
+  document.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((c) => (c.onclick = () => { abrir(c); poner(bs.find((b) => b.dataset.area === c.dataset.ir)!); }));
+  // En un video partido en áreas, la lista acompaña lo que se está viendo.
+  if (uno) vid.ontimeupdate = () => { if (vid.seeking) return; const b = bs.filter((o) => +o.dataset.desde! <= vid.currentTime + 0.2).pop(); if (b?.getAttribute('aria-pressed') !== 'true' || !b) marca(b); };
+  // /sistemas/taller/#presupuestos abre directo esa área: sirve para mandarle a cada negocio lo que preguntó.
+  const pedida = bs.find((b) => b.dataset.area === location.hash.slice(1)); if (pedida) { abrir(ver); poner(pedida); }
 </script>
