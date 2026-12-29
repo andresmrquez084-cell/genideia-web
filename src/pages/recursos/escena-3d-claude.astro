@@ -1,0 +1,118 @@
+---
+// Lead magnet · palabra clave: ESCENA (reel "de juguete a película", cuenta de Agustín)
+// URL pública: /recursos/escena-3d-claude · molde RecursoPremium.
+// La escena del video se hizo con Claude Code + Blender 5.2 (28/12/2026). Los textos y la barra de luz del reel son edición aparte.
+import RecursoPremium from '../../layouts/RecursoPremium.astro';
+const indice = [
+{id:'que',label:'Qué vas a armar'},{id:'preparar',label:'Antes de empezar'},{id:'base',label:'Paso 1 · La versión simple'},{id:'pedidos',label:'Paso 2 · Los 6 pedidos'},{id:'uno',label:'Todo en un solo mensaje'},{id:'video',label:'Paso 3 · Pasarlo a video'},{id:'cambiar',label:'Cambiar la escena'},{id:'trucos',label:'Lo que más mejora el resultado'},{id:'dudas',label:'Si algo falla'}];
+const pBase = `Quiero crear una escena 3D en Blender usando un script de Python.
+Escena: una cafetería de esquina de dos pisos, con vereda y calle.
+1. Fijate si tengo Blender instalado y qué versión es. Si no está, avisame y no lo instales vos.
+2. Creá una carpeta nueva para el proyecto y guardá todo ahí, en un archivo escena.py.
+3. Hacé primero una versión simple, como de juguete: formas básicas y colores planos, de día.
+4. Imagen vertical de 1080 x 1920. La cámara mira la esquina en diagonal y se ve el edificio entero, con aire arriba.
+5. Renderizá una sola imagen, abrila, revisala y corregí lo que esté mal antes de mostrármela.
+Usá el motor EEVEE. No descargues modelos ni texturas: todo tiene que salir del código.`;
+const pedidos = [
+['Más detalle','El que más cambia el resultado: sin buenas formas, la luz no alcanza.',`Mantené la misma cámara y las mismas proporciones, y rehacé la cafetería con detalle real:
+- Ventanas con marco y divisiones, y un interior que se vea desde afuera: barra, estantes, lámparas y mesas.
+- Toldo a rayas con caída, cartel con letras en relieve, balcón de hierro y persianas.
+- Vereda con cordón, mesas, sillas, macetas con plantas y una pizarra.
+- Edificios vecinos y farolas para que no quede sola.
+Biselá los bordes. Por ahora dejá colores planos. Renderizá una imagen y corregí lo que flote o se atraviese.`],
+['Texturas reales','Materiales hechos con nodos, sin descargar nada.',`Cambiá los colores planos por materiales procedurales (con nodos, sin imágenes):
+- Ladrillo con juntas, relieve y manchas de humedad.
+- Madera con veta.
+- Pintura gastada que deje ver la madera en algunas zonas.
+- Metal con óxido y asfalto con grano.
+El tamaño de cada textura tiene que ser creíble para un edificio de dos pisos. Renderizá una imagen de cerca y otra de lejos.`],
+['Luz de noche','La luz tiene que salir de algo que se vea en la escena.',`Pasá la escena a la noche:
+- Cielo azul oscuro y una luz fría y suave, para que la fachada no quede negra.
+- Luz cálida adentro del local que salga por las ventanas.
+- Farolas, guirnalda de lamparitas y cartel encendidos, cada uno con su propia luz.
+- Algunas ventanas vecinas prendidas y otras apagadas.
+Controlá que ninguna lámpara tape su propia luz y que el cartel no salga quemado.`],
+['Lluvia y reflejos','El piso mojado duplica todas las luces.',`Hacé que esté lloviendo:
+- Asfalto mojado con charcos irregulares: muy lisos en los charcos y más ásperos en el resto.
+- Activá el trazado de rayos de EEVEE para que el piso refleje las ventanas y el cartel.
+- Gotas finas y semitransparentes, sin lluvia adentro del local ni pegada a la cámara.
+- Anillos chicos donde caen las gotas.`],
+['Niebla','Hace que la luz se vea en el aire.',`Agregá niebla volumétrica muy suave:
+- Que se vean conos de luz debajo de las farolas y un halo alrededor del cartel.
+- Los edificios del fondo se tienen que perder un poco.
+- Si la imagen queda gris o lavada, bajá la densidad.`],
+['Color de cine','El último paso, y el más rápido.',`Dale un acabado de película a la imagen:
+- Sombras apenas azules y luces cálidas.
+- Un poco más de contraste, sin perder detalle en lo oscuro.
+- Resplandor suave alrededor de las luces y bordes apenas más oscuros.
+Mostrame el antes y el después, y guardá una copia de la versión anterior.`]];
+const pTodo = `Quiero crear una escena 3D en Blender con un script de Python, usando EEVEE.
+Escena: una cafetería de esquina de dos pisos, de noche y con lluvia.
+Fijate primero si tengo Blender instalado; si no está, avisame y no lo instales vos. Trabajá en una carpeta nueva.
+
+Hacelo en este orden, siempre con la misma cámara vertical de 1080 x 1920. En cada etapa renderizá una imagen, abrila, revisala y corregila antes de pasar a la siguiente:
+1. Versión simple: formas básicas y colores planos.
+2. Detalle: ventanas con interior visible, toldo, cartel en relieve, balcón, mesas, plantas, farolas y edificios vecinos.
+3. Texturas con nodos: ladrillo, madera, pintura gastada, metal y asfalto.
+4. Luz de noche: interior cálido, farolas y cartel encendidos, luz fría suave para que nada quede negro.
+5. Lluvia y piso mojado con charcos que reflejen las luces.
+6. Niebla suave con conos de luz bajo las farolas.
+7. Color de cine: sombras azules, luces cálidas, contraste y resplandor.
+
+Guardá la imagen de cada etapa con su número, para comparar el antes y el después. No descargues modelos ni texturas.`;
+const pVideo = `Convertí la escena en un video vertical de 6 segundos a 24 cuadros por segundo:
+- La cámara gira muy despacio alrededor de la esquina, sin saltos.
+- La lluvia cae y el cartel parpadea apenas.
+Antes de renderizar todo, uní los objetos quietos en una sola malla, hacé dos cuadros de prueba y decime cuánto va a tardar.
+Si son más de 30 minutos, proponeme qué bajar. Guardá los cuadros sueltos, para poder seguir si se corta, y al final armá el MP4.`;
+const ideas = [['Una librería antigua','de noche, con nieve en la vereda'],['Un barco pesquero','en el puerto, con tormenta'],['Un taller mecánico','al atardecer, con el portón abierto'],['Una estación de tren','de madrugada, con niebla']];
+---
+<RecursoPremium titulo="De juguete a película: los 6 pedidos para Claude" descripcion="Los seis pedidos para que Claude pase de una escena 3D básica a una que parece de película, listos para copiar. Con Blender, que es gratis." tipo="Guía" barLabel="Guía · GENIDEIA" palabraClave="ESCENA" chips={['6 pedidos','Listos para copiar','Blender gratis','Sin saber 3D']} indice={indice}>
+<Fragment slot="titulo">De juguete a película: <em>los 6 pedidos</em> para Claude</Fragment>
+<Fragment slot="lead">Si solo le pedís “haceme una cafetería”, Claude te da algo básico. Con estos seis pedidos, la misma escena gana detalle, luz, lluvia y color de cine.</Fragment>
+
+<h2 id="que"><span class="n">1</span>Qué vas a armar</h2>
+<p>Una escena 3D hecha con código: Claude escribe el script y Blender la dibuja. No hace falta saber 3D ni programar.</p>
+<div class="par"><figure class="cmp"><img src="/img/recursos/escena/antes.jpg" alt="Cafetería con formas simples y colores planos" width="540" height="960" loading="lazy" /><figcaption>El primer pedido</figcaption></figure><figure class="cmp"><img src="/img/recursos/escena/despues.jpg" alt="La misma cafetería de noche, con lluvia y luces reflejadas en el piso" width="540" height="960" loading="lazy" /><figcaption>Seis pedidos después</figcaption></figure></div>
+<div class="note"><div><b>Tu resultado va a ser distinto.</b> Claude no arma dos veces la misma escena. En la del video hubo varias rondas de corrección en cada etapa, y los títulos y la barra de luz se agregaron en la edición.</div></div>
+
+<h2 id="preparar"><span class="n">2</span>Antes de empezar</h2>
+<ul class="check"><li><div><b>Claude Code</b>Con tu cuenta de Claude. En la app también está, en la pestaña Code.</div></li><li><div><b>Blender</b>Es gratis. Descargalo de <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer">blender.org</a> e instalalo como cualquier programa. No hace falta que lo abras.</div></li><li><div><b>Una computadora con 8 GB de memoria o más</b>Cerrá otros programas pesados mientras se arma la imagen.</div></li></ul>
+
+<h2 id="base"><span class="n">3</span>Paso 1 · La versión simple</h2>
+<p>Abrí Claude Code y pegá esto. Es la base sobre la que trabajan los seis pedidos:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pBase}</code></pre></div>
+
+<h2 id="pedidos"><span class="n">4</span>Paso 2 · Los 6 pedidos</h2>
+<p>Pegalos <b>de a uno</b>, en la misma conversación. Mirá la imagen antes de pasar al siguiente.</p>
+{pedidos.map(([n, d, x], i) => <><h3>{i + 1}. {n}</h3><p>{d}</p><div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{x}</code></pre></div></>)}
+
+<h2 id="uno"><span class="n">5</span>Todo en un solo mensaje</h2>
+<p>El camino fácil: Claude hace las etapas solo y te deja una imagen de cada una. Es más cómodo, aunque de a uno tenés más control.</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pTodo}</code></pre></div>
+
+<h2 id="video"><span class="n">6</span>Paso 3 · Pasarlo a video</h2>
+<p>Cuando la imagen te guste, pedile el movimiento:</p>
+<div class="codewrap"><button type="button" class="copy">Copiar</button><pre class="code"><code>{pVideo}</code></pre></div>
+<div class="note warn"><div><b>El video tarda.</b> Cada segundo son 24 imágenes. En una Mac con 8 GB, la escena del reel llevó unos 7 segundos por imagen.</div></div>
+
+<h2 id="cambiar"><span class="n">7</span>Cambiar la escena</h2>
+<p>Los pedidos sirven para cualquier lugar. Cambiá la línea que empieza con “Escena:” y adaptá los objetos del pedido 1.</p>
+<div class="grid2">{ideas.map(([n, d]) => <div class="mini"><b>{n}</b><p>{d}</p></div>)}</div>
+
+<h2 id="trucos"><span class="n">8</span>Lo que más mejora el resultado</h2>
+<ul class="check"><li><div><b>Que Claude mire su propia imagen</b>Pedile que la abra y la critique antes de mostrártela. Ahí encuentra casi todos los errores.</div></li><li><div><b>Nombrá objetos, no adjetivos</b>“Hacelo realista” no dice nada. “Charcos que reflejen las ventanas” sí.</div></li><li><div><b>La misma cámara siempre</b>Así comparás cada cambio y podés armar el antes y después.</div></li><li><div><b>Mandale una foto de referencia</b>Una foto tuya de un lugar parecido le aclara la luz y las proporciones.</div></li></ul>
+
+<h2 id="dudas"><span class="n">9</span>Si algo falla</h2>
+<button type="button" class="expand" data-expand-all>Abrir todas las respuestas</button>
+<details><summary>Claude dice que no encuentra Blender</summary><div><p>Abrí Blender una vez para confirmar que está instalado. Si sigue igual, decile a Claude en qué carpeta lo pusiste.</p></div></details>
+<details><summary>La imagen sale negra o muy oscura</summary><div><p>Pedile que revise si las lámparas están encerradas dentro de otro objeto y que sume una luz fría y suave de relleno.</p></div></details>
+<details><summary>Tarda demasiado</summary><div><p>Pedile que una los objetos quietos, baje la calidad de sombras y niebla y haga las pruebas a la mitad del tamaño. En nuestra escena, eso bajó cada imagen de más de 30 segundos a unos 7.</p></div></details>
+<details><summary>Queda parecido a un dibujo</summary><div><p>Casi siempre falta detalle en las formas, no luz. Volvé al pedido 1 y nombrale los objetos que faltan.</p></div></details>
+<details><summary>¿Sirve en el chat común de Claude?</summary><div><p>El chat puede escribirte el script, pero para usar Blender y revisar la imagen por su cuenta necesitás Claude Code.</p></div></details>
+<details><summary>¿Es gratis?</summary><div><p>Blender sí. Para Claude Code necesitás un plan de Claude que lo incluya, y una escena así gasta bastante uso.</p></div></details>
+</RecursoPremium>
+<style>
+.codewrap pre.code,.codewrap pre.code code{white-space:pre-wrap;overflow-wrap:anywhere}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.cmp{margin:0}.cmp img{width:100%;height:auto;border-radius:16px;display:block}.cmp figcaption{margin-top:8px;font-size:14px;opacity:.75;text-align:center}
+</style>
