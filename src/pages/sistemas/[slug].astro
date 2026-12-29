@@ -60,11 +60,22 @@ const min = (s: number) => { const r = Math.round(s); return `${Math.floor(r / 6
   const bs = [...v.querySelectorAll<HTMLButtonElement>('.pt-l button')], ti = v.querySelector<HTMLElement>('.pt-ti')!, x = v.querySelector<HTMLElement>('.pt-x')!, uno = bs.every((b) => b.dataset.src === bs[0].dataset.src);
   let volver: HTMLElement = ver;
   const marca = (b?: HTMLButtonElement) => { bs.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); if (b) ti.textContent = b.dataset.t!; };
+  // Si el servidor no entrega el video por partes, el navegador no puede saltar: ahí se baja entero y se salta igual.
+  let pedido = 0;
+  const saltar = async (b: HTMLButtonElement) => {
+    const t = +b.dataset.desde!, n = ++pedido, q = vid.seekable;
+    if (!t || (q.length && q.end(q.length - 1) >= t)) { vid.currentTime = t; return; }
+    vid.poster = b.dataset.poster!; vid.removeAttribute('src'); vid.load(); // suelta la descarga anterior: si no, la nueva la espera
+    const c = await fetch(b.dataset.src!).then((x) => x.blob()).catch(() => null); if (n !== pedido || !v.classList.contains('on')) return;
+    vid.dataset.de = b.dataset.src!; vid.src = c ? URL.createObjectURL(c) : b.dataset.src!;
+    if (c) vid.addEventListener('loadedmetadata', () => (vid.currentTime = t), { once: true });
+    vid.play().catch(() => {});
+  };
   const poner = (b: HTMLButtonElement) => {
     marca(b); const t = +b.dataset.desde!;
-    if (vid.getAttribute('src') !== b.dataset.src) { vid.poster = b.dataset.poster!; vid.src = b.dataset.src!; }
+    if (vid.dataset.de !== b.dataset.src && vid.getAttribute('src') !== b.dataset.src) { vid.poster = b.dataset.poster!; vid.src = b.dataset.src!; delete vid.dataset.de; }
     // Sin los datos del video todavía no se puede saltar: se espera a que lleguen.
-    if (vid.readyState) vid.currentTime = t; else if (t) vid.addEventListener('loadedmetadata', () => (vid.currentTime = t), { once: true });
+    if (vid.readyState) saltar(b); else if (t) vid.addEventListener('loadedmetadata', () => saltar(b), { once: true });
     vid.play().catch(() => {});
   };
   const abrir = (de: HTMLElement) => { volver = de; v.classList.add('on'); v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.scrollTop = 0; document.body.style.overflow = 'hidden'; x.focus(); };
