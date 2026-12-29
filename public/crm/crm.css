@@ -258,3 +258,5 @@ details.src summary{cursor:pointer;font-size:13px}
 .mc-pick{display:grid;gap:6px;max-height:50vh;overflow:auto;margin:10px 0}
 .mc-pick .tog{height:auto;min-height:40px;padding:6px 12px}
 @media (max-width:640px){.mc-row{flex-direction:column;align-items:stretch}.mc-acts .px-btn{flex:1 1 auto}}
+#v-web .tbl td.num{text-align:left}
+#v-web #wb_c{width:260px;max-width:100%;min-width:0}

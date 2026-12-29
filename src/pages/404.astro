@@ -1,0 +1,17 @@
+---
+// Link mal escrito o página que ya no está: se avisa y se ofrece por dónde seguir.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SECTORES } from '../data/prototipos';
+---
+<BaseLayout title="No encontramos esa página · GENIDEIA Company" description="El link puede estar mal escrito o la página ya no está." path="/404" noindex>
+  <section class="px-shell ne" data-no-encontrada>
+    <h1>No encontramos <em>esa página.</em></h1>
+    <p class="px-lead">El link puede estar mal escrito o la página ya no está. Elegí tu rubro y seguí desde ahí.</p>
+    <nav aria-label="Sistemas por rubro">{SECTORES.map((s) => <a class="px-btn g" href={s.href}>{s.n}</a>)}</nav>
+    <a class="px-btn p" href="/">Ir al inicio</a>
+  </section>
+</BaseLayout>
+<style>
+  .ne{padding:90px 0 130px}.ne h1,.ne nav{max-width:980px}.ne h1{font-size:clamp(36px,5.6vw,72px);line-height:1.05;margin:0 0 20px}.ne nav{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 26px}
+  @media(max-width:700px){.ne{padding:44px 0 80px}}
+</style>
