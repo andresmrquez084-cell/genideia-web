@@ -139,6 +139,20 @@ export const PROTOTIPOS: Prototipo[] = [
       suelto('aduanas-8', 37, 'como-trabajamos', 'Cómo trabajamos', 'Podés empezar por una parte o tener todo junto.'),
     ],
   },
+  {
+    slug: 'transporte', sector: 'Transporte y logística', nombre: 'Viajes, rutas, flota y encomiendas', app: '/prototipos/transporte/index.html', ancho: 1240, color: '#2b2a1c',
+    que: 'Los pedidos se convierten en viajes con su camión, su conductor y sus papeles. Cada encomienda se sigue bulto por bulto y el cliente ve dónde está.', adapta: 'tus camiones, tus rutas y la forma en que ya trabajás',
+    probar: ['Escribí el nombre de tu empresa y elegí un color.', 'En Encomiendas, escaneá el bulto que falta.', 'En Rutas, elegí un camino y mirá qué camión no pasa.', 'Pasate a Conductor y completá un viaje.'],
+    areas: [
+      suelto('transporte-1', 25, 'transporte-general', 'Presentación', 'Lo que se puede ordenar en una empresa de transporte.'),
+      suelto('transporte-2', 26, 'solicitudes', 'Coordinación de solicitudes', 'Todos los pedidos en un lugar. El aprobado se vuelve viaje.'),
+      suelto('transporte-3', 51, 'rutas', 'Gestión de rutas', 'Alturas, cortes y lo que contó el último que pasó.'),
+      suelto('transporte-4', 34, 'mantenimiento', 'Mantenimiento de flota', 'Avisa el service por kilómetros y por fecha.'),
+      suelto('transporte-5', 35, 'remitos', 'Remitos digitales', 'El conductor manda la foto y queda en su viaje.'),
+      suelto('transporte-6', 22, 'historial-transporte', 'Historial completo', 'Quién hizo qué, cuándo y en qué viaje.'),
+      suelto('transporte-7', 40, 'encomiendas', 'Seguimiento de encomiendas', 'Cada bulto con su código, hasta la firma de quien recibe.'),
+    ],
+  },
 ];
 
 export const captura = (p: Prototipo) => '/img/sistemas/' + p.app.split('/')[2];

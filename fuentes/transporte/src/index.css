@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: block; src: url('./fuentes/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: block; src: url('./fuentes/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600 700; font-display: block; src: url('./fuentes/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 400 700; font-display: block; src: url('./fuentes/barlow-condensed-latin-500-normal.woff2') format('woff2'); }
+
+@theme {
+  --color-fondo: #eceeea;
+  --color-fondo-alt: #f5f6f3;
+  --color-panel: #ffffff;
+  --color-panel-2: #f7f8f5;
+  --color-hover: #eceeea;
+  --color-line: #d3d7cf;
+  --color-line-soft: #e3e6df;
+
+  /* La marca la elige quien prueba: cambia desde main.tsx. */
+  --color-marca: #f5b800;
+  --color-marca-t: #20221f;
+
+  --color-accent: #1f4a5c;
+  --color-cyan: #1f4a5c;
+  --color-ink: #20221f;
+  --color-ink-soft: #50564f;
+  --color-ink-faint: #676d65;
+
+  --color-ok: #1d6b3c;
+  --color-warn: #8f4a00;
+  --color-danger: #b3261e;
+
+  --font-sans: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--color-fondo); color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-marca); color: var(--color-marca-t); }
+  :focus-visible { outline: 2.5px solid var(--color-ink); outline-offset: 2px; }
+}
+
+@utility panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 8px; }
+/* Códigos y matrículas: angostos, como en una chapa. */
+@utility font-mono { font-family: var(--font-mono); font-size: 1.14em; letter-spacing: 0.015em; }
+@utility anim-in { animation: aparece 0.22s ease-out both; }
+@utility anim-pop { animation: sube 0.24s ease-out both; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes sube { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* Marca propia y recorrido (mecánica común de los prototipos) */
+body { --g-f: #20221f; --g-t: #fff; --g-m: #c3c8c0; --g-ok: var(--color-marca); --g-ot: var(--color-marca-t); --g-r: 10px; --g-r2: 6px; --g-l: #ffffff40; --g-i: #ffffff12; --g-h: 700 23px/1.2 'Barlow', sans-serif; }
+#g-ini, #g-bar { font-family: var(--font-sans); }
+body.g-guia, body.g-abre { --pie: 0px; }
+@media (max-width: 1023px) { body.g-guia #pie, body.g-abre #pie { display: none; } }
+body.g-guia .modal { padding-bottom: var(--hg); }
+body.g-guia .modal > [role='dialog'] { max-height: calc(100dvh - var(--hg) - 12px); }
+select.flecha { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2320221f' stroke-width='1.6'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E"); background-size: 13px; background-position: right 12px center; background-repeat: no-repeat; }

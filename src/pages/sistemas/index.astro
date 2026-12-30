@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArmaTuSolucion from '../../components/premium/ArmaTuSolucion.astro';
 import { SECTORES as sectores, captura, pedirlo } from '../../data/prototipos';
 ---
-<BaseLayout title="Sistemas que hemos desarrollado · GENIDEIA Company" description="Sistemas que hemos desarrollado para restaurantes, gimnasios, odontología, talleres, exportadoras, estudios jurídicos y aduanas. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
+<BaseLayout title="Sistemas que hemos desarrollado · GENIDEIA Company" description="Sistemas que hemos desarrollado para restaurantes, gimnasios, odontología, talleres, transporte, exportadoras, estudios jurídicos y aduanas. Probalos ahora y los adaptamos a tu negocio, o armá una solución distinta." path="/sistemas/">
   <div class="px-shell sl">
     <header class="sl-h"><h1 class="px-split">Sistemas que hemos desarrollado, <em>listos para adaptar a tu negocio.</em></h1><p class="px-lead px-rv">Probalos ahora. Si el tuyo no está, contanos qué necesitás al final.</p></header>
     <div class="sl-todos"><nav class="sl-n" aria-label="Elegí tu rubro">{sectores.map((s) => <a href={`#${s.id}`}>{s.n}</a>)}<a href="#a-medida" class="o">Necesito otra cosa</a></nav>
@@ -32,6 +32,7 @@ import { SECTORES as sectores, captura, pedirlo } from '../../data/prototipos';
   @media(hover:hover){.sl-c:hover .d{transform:translate3d(-1%,-1.4%,0) scale(1.015)}.sl-c:hover .m{transform:translate3d(-4%,-5%,0)}}
   .sl-t{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}.sl-c.a .sl-t{padding:34px 38px;flex:none}.sl-t h3{font-size:clamp(21px,2vw,27px);line-height:1.18;margin:0 0 10px}.sl-t p{margin:0 0 12px;color:var(--tx2);font-size:16px;line-height:1.55}.sl-t .ad b{color:var(--tx);font-weight:600}.sl-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
   .sl-nota{margin:34px 0 0;color:#9AA4B2;font-size:14.5px}
+  @media(min-width:1200px){.sl-n{--w:min(1360px,100vw - 40px);width:var(--w);max-width:none;margin-left:calc((100% - var(--w))/2)}.sl-n a{padding:0 13px}}
   @media(max-width:900px){.sl{padding-top:26px}.sl-n{top:76px;margin:26px -16px 6px;max-width:none;width:auto;border-radius:0;padding:6px 16px}.sl-n a{padding:0 14px}.sl-s{padding-top:38px;scroll-margin-top:130px}.sl-g,.sl-c.a{grid-template-columns:minmax(0,1fr)}.sl-g{gap:18px}.sl-c.a{display:flex;align-items:stretch}.sl-f,.sl-c.a .sl-f{aspect-ratio:1.28;height:auto;min-height:0}.sl-c .sl-f .d{left:5%;top:9%;translate:none;width:84%}.sl-c .sl-f .m{width:29%;right:5%;bottom:-14%;border-width:3px;border-radius:13px}.sl-t,.sl-c.a .sl-t{padding:20px 18px 22px}.sl-b .px-btn{flex:1 1 auto}}
 </style>
 <script>
