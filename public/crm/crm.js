@@ -845,6 +845,7 @@ $('#loginForm').addEventListener('submit',async function(e){e.preventDefault();$
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   if(window.GenideiaPanel)GenideiaPanel({sb:sb,views:VIEWS,$:$,esc:esc,table:table,kpi:kpi,opts:opts,modal:modal,guardar:guardar,q:q,toast:toast,closeModal:closeModal,show:show,fdt:fdt,view:function(){return view},me:function(){return me}});
   if(window.GenideiaMulticanal)GenideiaMulticanal({sb:sb,views:VIEWS,$:$,esc:esc,table:table,kpi:kpi,opts:opts,modal:modal,guardar:guardar,q:q,toast:toast,closeModal:closeModal,show:show,fdt:fdt,fd:fd,me:function(){return me}});
+  if(window.GenideiaWeb)GenideiaWeb({sb:sb,views:VIEWS,$:$,esc:esc,table:table,kpi:kpi,opts:opts,q:q,toast:toast});
   var s=await sb.auth.getSession();if(s.data.session)enter();else showLogin();
 })();
 })();

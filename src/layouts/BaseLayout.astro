@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   path?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -17,8 +18,10 @@ const {
   description = 'GENIDEIA — Diseñamos sistemas y automatizaciones a medida para empresas.',
   ogImage = 'https://genideiacompany.com/og-genideia.png',
   path = '',
+  noindex = false,
 } = Astro.props;
-const canonical = `https://genideiacompany.com${path}`;
+// La web sirve todo con barra final: el canónico apunta a la dirección definitiva.
+const canonical = `https://genideiacompany.com${path.replace(/\/?$/, '/')}`;
 ---
 
 <!DOCTYPE html>
@@ -27,7 +30,7 @@ const canonical = `https://genideiacompany.com${path}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
@@ -52,6 +55,6 @@ const canonical = `https://genideiacompany.com${path}`;
       <slot />
     </main>
     <Footer />
-    <script>import '../scripts/premium.js';</script>
+    <script>import '../scripts/premium.js'; import '../scripts/visitas.js';</script>
   </body>
 </html>
