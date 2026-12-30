@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* El código fuente de los prototipos tiene su propio Tailwind. */
+@source not "../../fuentes";
 
 @theme {
   --color-brand: #00C8FF;
