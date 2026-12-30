@@ -8,7 +8,7 @@ interface Props {
   tipo?: string;
   barLabel?: string;
   palabraClave?: string;
-  /** Idioma de los textos fijos. En inglés se ocultan el grupo y el bloque de empresas, que son en español. */
+  /** Idioma de los textos fijos. El grupo de WhatsApp se muestra siempre; el bloque de empresas, solo en español. */
   idioma?: 'es' | 'en';
   chips?: string[];
   indice?: { id: string; label: string }[];
@@ -24,21 +24,31 @@ const {
   idioma = 'es',
   chips = [],
   indice = [],
-  mclassUrl,
-  mclassBullets = [
-    'Guías y prompts nuevos, antes que en ningún lado',
-    'Clases grabadas para aprender Claude desde cero',
-    'Resuelvo dudas puntuales de lo que estés armando',
-    'Aviso primero de todo lo nuevo',
-  ],
+  // Sin mclassUrl, el botón va al grupo "Claude desde cero".
+  mclassUrl = 'https://chat.whatsapp.com/CWcuWdngHQ1FcrkQijYK1A?mode=gi_t',
+  mclassBullets,
 } = Astro.props;
 
 const en = idioma === 'en';
 const L = en
   ? { pdf: 'Save as PDF', dm: 'DM keyword', indice: 'In this guide', cerrar: 'Close all answers', abrir: 'Open all answers', copiado: 'Copied!', sel: 'Selected: copy with Cmd/Ctrl+C' }
   : { pdf: 'Guardar en PDF', dm: 'palabra clave del DM', indice: 'En esta guía', cerrar: 'Cerrar todas las respuestas', abrir: 'Abrir todas las respuestas', copiado: '¡Copiado!', sel: 'Seleccionado: copiá con Cmd/Ctrl+C' };
-const WA = '59892302941';
-const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(`Hola Andrés, vi "${titulo}" y quiero preguntarte algo. Te cuento:`)}`;
+const G = en
+  ? { badge: 'Free community', titulo: 'Join the Claude community', sub: 'Resources, recorded classes and answers to your questions. All free, all in one WhatsApp group.', boton: 'Join the group →', pie: 'The group is mostly in Spanish. You can ask in English too.' }
+  : { badge: 'Comunidad gratuita', titulo: 'Sumate a la comunidad de Claude', sub: 'Recursos, clases grabadas y dudas resueltas — todo gratis, todo en el grupo.', boton: 'Unirme al grupo →', pie: 'Es gratis — entrás y ya estás adentro.' };
+const bullets = mclassBullets ?? (en
+  ? [
+    'New guides and prompts before anyone else',
+    'Recorded classes to learn Claude from scratch',
+    'Help with whatever you’re building',
+    'First to hear about everything new',
+  ]
+  : [
+    'Guías y prompts nuevos, antes que en ningún lado',
+    'Clases grabadas para aprender Claude desde cero',
+    'Resuelvo dudas puntuales de lo que estés armando',
+    'Aviso primero de todo lo nuevo',
+  ]);
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? 'recurso';
 const empresaUrl = `https://andres.genideiacompany.com/?utm_source=recurso&utm_medium=lead-magnet&utm_content=${slug}`;
 const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
@@ -248,22 +258,22 @@ const canonical = `https://andres.genideiacompany.com${Astro.url.pathname}`;
     <article class="doc">
       <slot />
 
-      {!en && (<Fragment><section class="mclass big">
-        <div class="badge">Comunidad gratuita</div>
-        <h3>Sumate a la comunidad de Claude</h3>
-        <p class="sub">Recursos, clases grabadas y dudas resueltas — todo gratis, todo en el grupo.</p>
-        <ul class="learn">{mclassBullets.map((b) => <li>{b}</li>)}</ul>
-        <a class="btn xl" href={mclassUrl ?? waUrl} target="_blank" rel="noopener noreferrer">Unirme al grupo →</a>
-        <p class="fineprint">Es gratis — entrás y ya estás adentro.</p>
+      <section class="mclass big">
+        <div class="badge">{G.badge}</div>
+        <h3>{G.titulo}</h3>
+        <p class="sub">{G.sub}</p>
+        <ul class="learn">{bullets.map((b) => <li>{b}</li>)}</ul>
+        <a class="btn xl" href={mclassUrl} target="_blank" rel="noopener noreferrer">{G.boton}</a>
+        <p class="fineprint">{G.pie}</p>
       </section>
 
-      <aside class="cta2">
+      {!en && (<aside class="cta2">
         <div>
           <div class="q">¿Tenés una empresa?</div>
           <p>Si no sabés si estás perdiendo dinero con las operaciones que se llevan a cabo, tengo algo para vos.</p>
         </div>
         <a class="btn g" href={empresaUrl}>Ver solución →</a>
-      </aside></Fragment>)}
+      </aside>)}
     </article>
   </main>
   <p class="foot"><a href="https://genideiacompany.com/">GENIDEIA Company</a> · Montevideo, Uruguay</p>
