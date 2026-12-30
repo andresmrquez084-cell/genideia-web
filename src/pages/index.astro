@@ -1,7 +1,7 @@
 ---
 // Inicio en tres bloques: qué hacemos, ejemplos reales y quiénes somos. Nada más (pedido de Andrés, 28/12).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Maqueta3D from '../components/premium/Maqueta3D.astro';
+import Portada3D from '../components/premium/Portada3D.astro';
 import { SECTORES, DIAGNOSTICO, captura } from '../data/prototipos';
 ---
 <BaseLayout
@@ -10,7 +10,7 @@ import { SECTORES, DIAGNOSTICO, captura } from '../data/prototipos';
   path="/"
 >
   <section class="hm-hero">
-    <Maqueta3D />
+    <Portada3D />
     <div class="px-shell hm-in">
       <div class="hm-txt">
         <h1 class="px-split">Convertimos procesos <em>en sistemas.</em></h1>
@@ -67,6 +67,6 @@ import { SECTORES, DIAGNOSTICO, captura } from '../data/prototipos';
   .hm-q img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 0 0 1px rgba(0,200,255,.5),0 50px 100px -40px rgba(0,120,255,.9)}
   .hm-q h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px}.hm-q p{margin:0 0 28px;max-width:58ch;color:var(--tx2);font-size:18px;line-height:1.65}
   .hm-q .hm-fu{font-size:16px;line-height:1.45}.hm-fu b{display:block;color:var(--tx);font:600 19px/1.4 var(--display)}
-  @media(max-width:980px){.hm-hero{align-items:flex-start;min-height:1100px;padding-top:110px}.hm-in{margin-block:0}.hm-s{padding-top:30px}.hm-g{gap:14px}.hm-c{grid-column:span 6}}
-  @media(max-width:640px){.hm-hero{min-height:980px}.hm-hero h1{font-size:clamp(38px,11vw,52px)}.hm-c{grid-column:1/-1}.hm-f{aspect-ratio:2}.hm-t{padding:15px 18px 18px}.hm-q{grid-template-columns:minmax(0,1fr);gap:28px;margin:76px 0 80px}.hm-q img{aspect-ratio:1.1}}
+  @media(max-width:980px){.hm-hero{align-items:flex-start;min-height:1100px;padding-top:110px}.hm-in{align-self:flex-start;margin-block:0}.hm-s{padding-top:30px}.hm-g{gap:14px}.hm-c{grid-column:span 6}}
+  @media(max-width:640px){.hm-hero{min-height:1040px}.hm-hero h1{font-size:clamp(38px,11vw,52px)}.hm-c{grid-column:1/-1}.hm-f{aspect-ratio:2}.hm-t{padding:15px 18px 18px}.hm-q{grid-template-columns:minmax(0,1fr);gap:28px;margin:76px 0 80px}.hm-q img{aspect-ratio:1.1}}
 </style>
